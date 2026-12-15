@@ -1,5 +1,7 @@
 # grema-trace
 
+[![ci](https://github.com/kartikey54/grema-trace-public/actions/workflows/ci.yml/badge.svg)](https://github.com/kartikey54/grema-trace-public/actions/workflows/ci.yml)
+
 `grema-trace` scans a repository's code and infrastructure config for the third-party AI and
 data-handling services it sends data to (LLM APIs, speech-to-text, vector stores, tracing, error
 tracking, analytics, clouds and regions). It joins each one to a registry of 62 vendors' own published
