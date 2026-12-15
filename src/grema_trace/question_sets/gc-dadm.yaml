@@ -1,0 +1,204 @@
+# Curated by hand from the source document; format and sources in docs/question-sets.md.
+# Requirements are paraphrased in our own words; the source wording is not reproduced.
+# Every requirement of section 6 (6.1 to 6.5) is listed by its clause number. The seven rows of Appendix C
+# (Impact Level Requirements) are attached to the clause each row cites, as `levels` (what the row asks at each
+# impact level) or `impact_levels` (the levels at which the clause applies at all).
+set:
+  id: gc-dadm
+  name: Directive on Automated Decision-Making, section 6 and Appendix C (requirements)
+  publisher: Treasury Board of Canada Secretariat, Government of Canada
+  version: amended 2025-06-24
+  date: 2025-06
+  url: https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592
+  wording: paraphrased
+  assessment: five-state
+  reuse: Crown copyright (His Majesty the King in Right of Canada, represented by the President of the Treasury
+    Board). Requirements are referenced by clause number with a short paraphrase in our own words. Read the
+    original wording, including sub-clauses, in the source.
+questions:
+- id: 6.1.1
+  topic: Algorithmic Impact Assessment completed, approved and its final results published on the Open Government Portal before production
+  section: 6.1 Algorithmic impact assessment
+  answerability: declared
+  template: system_declaration
+  inputs: [system.aia_published]
+  result: declared
+  declares: aia_published
+- id: 6.1.2
+  topic: Apply the Appendix C requirements for the impact level the assessment determines
+  section: 6.1 Algorithmic impact assessment
+  answerability: policy
+- id: 6.1.3
+  topic: Review, approve and update the published assessment on a schedule, including when the system's functionality or scope changes
+  section: 6.1 Algorithmic impact assessment
+  answerability: evidence
+  template: change_control
+  inputs: [stats.ci_grema_trace]
+  result: ci_check
+- id: 6.2.1
+  topic: Notice in every service channel in use that the decision is made or assisted by an automated system (Appendix C, Notice)
+  section: 6.2 Transparency
+  answerability: policy
+  levels:
+    I: A plain-language notice in every service delivery channel in use (internet, in person, mail, telephone).
+    II: Same as level I.
+    III: As level I, and the notice points clients to the published general explanation (Explanation, level I).
+    IV: Same as level III.
+- id: 6.2.2
+  topic: Notices are prominent, in plain language and follow the Canada.ca Content Style Guide (6.2.2.1)
+  section: 6.2 Transparency
+  answerability: policy
+- id: 6.2.3
+  topic: A meaningful explanation to clients of how and why the decision was made (Appendix C, Explanation)
+  section: 6.2 Transparency
+  answerability: policy
+  levels:
+    I: Publish a plain-language explanation of how the system works in general (its role in the decision, input data and how it is collected, criteria and processing, review or audit results, outputs and how to read them, principal factors) on a discoverable departmental website, linked from the assessment, including recourse options.
+    II: The level I explanation is published, and a more detailed plain-language explanation (principal factors, how officers used the output) goes to the client with any decision that denies a benefit or service or involves regulatory action, with a link to the level I explanation.
+    III: Same as level II.
+    IV: Same as level II.
+- id: 6.2.4
+  topic: Decide the appropriate licence for software components, considering open source
+  section: 6.2 Transparency (access to components)
+  answerability: policy
+- id: 6.2.5
+  topic: Obtain and safeguard every released version of the software components the system uses
+  section: 6.2 Transparency (access to components)
+  answerability: policy
+- id: 6.2.6
+  topic: For proprietary components, keep the right to access, test and monitor every released version and to authorize external review and audit (6.2.6.1, 6.2.6.2)
+  section: 6.2 Transparency (access to components)
+  answerability: evidence
+  template: vendor_list
+  inputs: [vendors.evidence, vendors.category, vendors.status]
+  categories: [llm, speech, vector]
+- id: 6.2.7
+  topic: Document the decisions and assessments the system makes or assists, supporting testing, monitoring, data governance and reporting
+  section: 6.2 Transparency
+  answerability: policy
+- id: 6.3.1
+  topic: Before production, test the data, information and model for accuracy, unintended bias and other factors that may unfairly affect outcomes or rights
+  section: 6.3 Quality assurance
+  answerability: evidence
+  template: evaluation
+  inputs: [evaluation.metrics, evaluation.findings]
+  result: evaluation_tested
+- id: 6.3.2
+  topic: Monitor the system's outcomes on a schedule to guard against unintended or unfair outcomes and check compliance
+  section: 6.3 Quality assurance
+  answerability: evidence
+  template: evaluation
+  inputs: [evaluation.metrics, evaluation.findings]
+  result: evaluation_monitored
+- id: 6.3.3
+  topic: Testing and monitoring assess human rights consistently with the Charter, the Canadian Human Rights Act and the UN Declaration on the Rights of Indigenous Peoples Act
+  section: 6.3 Quality assurance
+  answerability: policy
+- id: 6.3.4
+  topic: Record client feedback, unexpected impacts, human overrides and failures, and use them to correct issues (6.3.4.1)
+  section: 6.3 Quality assurance
+  answerability: policy
+- id: 6.3.5
+  topic: Validate that training and input data are relevant, accurate, current and handled under the Policy on Service and Digital and the Privacy Act
+  section: 6.3 Quality assurance (data quality)
+  answerability: policy
+- id: 6.3.6
+  topic: Data the system uses and produces is traceable, protected, appropriately accessed, and lawfully collected, used, retained, disclosed and disposed of
+  section: 6.3 Quality assurance (data governance)
+  answerability: evidence
+  template: residency
+  inputs: [vendors.status, vendors.reasons, commitments.data_residency, commitments.ai_zero_retention, commitments.no_training]
+  result: vendor_status
+- id: 6.3.7
+  topic: Qualified experts review the system, the assessment and supporting documents; the review or a plain-language summary is published before production (Appendix C, Peer review)
+  section: 6.3 Quality assurance (peer review)
+  answerability: declared
+  template: system_declaration
+  inputs: [system.peer_review_published]
+  result: declared
+  declares: peer_review_published
+  impact_levels: [II, III, IV]
+  levels:
+    II: Consult at least one qualified expert of the listed kinds (government institution, post-secondary faculty, relevant NGO researcher, specialized contracted vendor, or a TBS-specified advisory board) and publish the review or a plain-language summary on a Government of Canada website.
+    III: Same as level II.
+    IV: Consult at least two qualified experts of the listed kinds, where experts from the NRC, Statistics Canada, CSE or SSC replace the general government-institution option, and publish the review or a plain-language summary on a Government of Canada website.
+- id: 6.3.8
+  topic: Complete a Gender-based Analysis Plus while developing or changing the system (Appendix C, GBA Plus)
+  section: 6.3 Quality assurance (GBA Plus)
+  answerability: declared
+  template: system_declaration
+  inputs: [system.gba_plus_completed]
+  result: declared
+  declares: gba_plus_completed
+  impact_levels: [II, III, IV]
+  levels:
+    II: GBA Plus done with the department's diversity and inclusion experts, assessing impacts on population groups (disaggregated data where possible, data gaps named) and measures for the risks found.
+    III: Same as level II.
+    IV: Same as level II.
+- id: 6.3.9
+  topic: Train every employee involved in developing, using or managing the system (Appendix C, Training)
+  section: 6.3 Quality assurance (training)
+  answerability: declared
+  template: system_declaration
+  inputs: [system.training_provided]
+  result: declared
+  declares: training_provided
+  levels:
+    I: Role-based training on using the system appropriately and explaining its functions at a high level.
+    II: Same as level I.
+    III: Recurring role-based training on managing, securing, using and explaining the system, covering its technical workings, privacy, fairness and human-rights impacts and how to detect them, and how to evaluate and override decisions.
+    IV: Same as level III.
+- id: 6.3.10
+  topic: Risk assessments during development and maintenance, with information management and IT security protections (Policy on Government Security, Policy on Service and Digital)
+  section: 6.3 Quality assurance (security)
+  answerability: policy
+- id: 6.3.11
+  topic: Measures that secure data and model integrity against tampering and unauthorized change
+  section: 6.3 Quality assurance (security)
+  answerability: policy
+- id: 6.3.12
+  topic: Consult the department's legal services from the concept stage
+  section: 6.3 Quality assurance (legal)
+  answerability: policy
+- id: 6.3.13
+  topic: The system allows for human involvement (Appendix C, Ensuring human involvement)
+  section: 6.3 Quality assurance (human involvement)
+  answerability: declared
+  template: system_declaration
+  inputs: [system.human_involvement]
+  result: declared
+  declares: human_involvement
+  levels:
+    I: The system may decide without direct human involvement; humans take part in quality assurance and can intervene where appropriate.
+    II: Same as level I.
+    III: A human makes the final decision, with clearly defined human involvement; humans review the system's decisions or recommendations and can intervene.
+    IV: Same as level III.
+- id: 6.3.14
+  topic: Obtain the required approval before production (Appendix C, Approval for the system to operate)
+  section: 6.3 Quality assurance (approval)
+  answerability: declared
+  template: system_declaration
+  inputs: [system.approval_obtained]
+  result: declared
+  declares: approval_obtained
+  levels:
+    I: Assistant deputy minister responsible for the program.
+    II: Same as level I.
+    III: Deputy head.
+    IV: Treasury Board.
+- id: 6.4.1
+  topic: Tell clients the recourse options to challenge the decision; the options are timely, effective and easy to access (6.4.1.1)
+  section: 6.4 Recourse
+  answerability: declared
+  template: system_declaration
+  inputs: [system.recourse_options]
+  result: declared
+  declares: recourse_options
+- id: 6.5.1
+  topic: Publish on the Open Government Portal how effective and efficient the system is in meeting program objectives
+  section: 6.5 Reporting
+  answerability: policy
+- id: 6.5.2
+  topic: Publish on the Open Government Portal how the system's use is fair and transparent and respects human rights and freedoms
+  section: 6.5 Reporting
+  answerability: policy

@@ -1,0 +1,175 @@
+{
+  "baseline_rows": 200,
+  "checks": [
+    {
+      "direction": "min",
+      "label": "Accuracy",
+      "metric": "accuracy",
+      "result": "within",
+      "rule": "EVAL-ACC",
+      "threshold": 0.85,
+      "value": 0.925
+    },
+    {
+      "direction": "min",
+      "label": "Precision",
+      "metric": "precision",
+      "result": "within",
+      "rule": "EVAL-PREC",
+      "threshold": 0.8,
+      "value": 0.929412
+    },
+    {
+      "direction": "min",
+      "label": "Recall",
+      "metric": "recall",
+      "result": "within",
+      "rule": "EVAL-REC",
+      "threshold": 0.8,
+      "value": 0.897727
+    },
+    {
+      "direction": "max",
+      "label": "Demographic-parity difference",
+      "metric": "demographic_parity_difference",
+      "result": "outside",
+      "rule": "EVAL-DPD",
+      "threshold": 0.1,
+      "value": 0.119048
+    },
+    {
+      "direction": "min",
+      "label": "Disparate-impact ratio",
+      "metric": "disparate_impact_ratio",
+      "result": "outside",
+      "rule": "EVAL-DI",
+      "threshold": 0.8,
+      "value": 0.74026
+    },
+    {
+      "direction": "max",
+      "label": "Population stability index (drift)",
+      "metric": "psi",
+      "result": "within",
+      "rule": "EVAL-PSI",
+      "threshold": 0.2,
+      "value": 0.080219
+    }
+  ],
+  "config": {
+    "baseline": "reference",
+    "data": "data/followup-decisions.csv",
+    "group": "language",
+    "label": "needed_followup",
+    "period": "window",
+    "positive": "1",
+    "prediction": "flagged",
+    "score": "score"
+  },
+  "confusion": {
+    "fn": 9,
+    "fp": 6,
+    "tn": 106,
+    "tp": 79
+  },
+  "current_rows": 200,
+  "data": "data/followup-decisions.csv",
+  "drift": {
+    "baseline_shares": [
+      0.075,
+      0.125,
+      0.175,
+      0.18,
+      0.07,
+      0.095,
+      0.085,
+      0.095,
+      0.055,
+      0.045
+    ],
+    "current_shares": [
+      0.085,
+      0.09,
+      0.21,
+      0.135,
+      0.055,
+      0.08,
+      0.145,
+      0.115,
+      0.055,
+      0.03
+    ],
+    "edges": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "psi": 0.080219
+  },
+  "findings": [
+    {
+      "direction": "max",
+      "label": "Demographic-parity difference",
+      "level": "gap",
+      "message": "Demographic-parity difference is 0.1190; the threshold is at most 0.1000.",
+      "metric": "demographic_parity_difference",
+      "result": "outside",
+      "rule": "EVAL-DPD",
+      "threshold": 0.1,
+      "value": 0.119048
+    },
+    {
+      "direction": "min",
+      "label": "Disparate-impact ratio",
+      "level": "gap",
+      "message": "Disparate-impact ratio is 0.7403; the threshold is at least 0.8000.",
+      "metric": "disparate_impact_ratio",
+      "result": "outside",
+      "rule": "EVAL-DI",
+      "threshold": 0.8,
+      "value": 0.74026
+    }
+  ],
+  "generator": {
+    "name": "grema-trace",
+    "version": "0.3.0"
+  },
+  "groups": {
+    "en": {
+      "accuracy": 0.923611,
+      "rows": 144,
+      "selection_rate": 0.458333
+    },
+    "fr": {
+      "accuracy": 0.928571,
+      "rows": 56,
+      "selection_rate": 0.339286
+    }
+  },
+  "metrics": {
+    "accuracy": 0.925,
+    "demographic_parity_difference": 0.119048,
+    "disparate_impact_ratio": 0.74026,
+    "precision": 0.929412,
+    "psi": 0.080219,
+    "recall": 0.897727
+  },
+  "note": "Computed natively by grema-trace in pure Python (no third-party evaluation or fairness libraries). The results describe this dataset only, not the system in general.",
+  "positive": "1",
+  "rows": 400,
+  "schema_version": "1.0",
+  "thresholds": {
+    "accuracy_min": 0.85,
+    "demographic_parity_diff_max": 0.1,
+    "disparate_impact_min": 0.8,
+    "precision_min": 0.8,
+    "psi_max": 0.2,
+    "recall_min": 0.8
+  }
+}

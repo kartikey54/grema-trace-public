@@ -1,0 +1,234 @@
+- id: deepgram
+  name: Deepgram
+  category: speech
+  detect:
+    packages: {python: [deepgram-sdk], npm: ["@deepgram/sdk"]}
+    imports: ["from deepgram", "import deepgram", "@deepgram/sdk"]
+    hosts: ["api.deepgram.com", "api.eu.deepgram.com", "api.au.deepgram.com", "api.in.deepgram.com"]
+    env: ["DEEPGRAM_API_KEY"]
+    terraform: []
+    k8s_images: ["deepgram/self-hosted"]
+  facts:
+    baa_available:
+      value: on_request
+      source_url: "https://developers.deepgram.com/trust-security/data-privacy-compliance"
+      checked: "2026-11-13"
+      note: 'Page says "To secure a BAA (Business Associate Agreement) with Deepgram, please contact us." No plan tier stated.'
+    zero_retention:
+      value: available
+      source_url: "https://developers.deepgram.com/trust-security/"
+      checked: "2026-11-13"
+      note: 'Per-request via mip_opt_out=true: "Opting out gives you zero data retention" and "Deepgram does not store your audio, text, transcripts, or synthesized audio." Usage logs still kept.'
+    default_retention:
+      value: "Audio and transcripts retained for model improvement by default (no period stated); request metadata and usage logs retrievable 90 days"
+      source_url: "https://developers.deepgram.com/trust-security/"
+      checked: "2026-11-13"
+      note: 'Default column: request audio "Retained to improve our models"; metadata "Retrievable for 90 days; summarized usage retained beyond 90 days".'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: "https://developers.deepgram.com/trust-security/"
+      checked: "2026-11-13"
+      note: '"Requests participate in the Model Improvement Program (MIP) by default, and Deepgram retains them." Opt out per request with mip_opt_out=true.'
+    regions:
+      value: ["global (default, location not stated)", "EU", "Australia", "India"]
+      source_url: "https://developers.deepgram.com/trust-security/"
+      checked: "2026-11-13"
+      note: '"api.deepgram.com is Deepgram''s global endpoint and the default for every API." Regional: api.eu, api.au, api.in. EU: "Within the EU; the specific country may change."'
+    canada_region:
+      value: "no"
+      source_url: "https://developers.deepgram.com/trust-security/"
+      checked: "2026-11-13"
+      note: 'Hosted regional endpoints listed are only EU (api.eu), Australia (api.au), India (api.in) plus global. Page points to Deepgram Dedicated or self-hosted for country-pinned processing.'
+    subprocessor_page:
+      value: "https://deepgram.com/privacy/subprocessors"
+      source_url: "https://deepgram.com/privacy/subprocessors"
+      checked: "2026-11-13"
+      note: 'Page title "Subprocessors": "The third parties that process data for Deepgram, what each one does, the data it handles and its privacy policy."'
+
+- id: assemblyai
+  name: AssemblyAI
+  category: speech
+  detect:
+    packages: {python: [assemblyai], npm: [assemblyai]}
+    imports: ["import assemblyai", "from assemblyai", "from 'assemblyai'"]
+    hosts: ["api.assemblyai.com", "api.eu.assemblyai.com", "streaming.assemblyai.com", "streaming.us.assemblyai.com", "streaming.eu.assemblyai.com", "llm-gateway.assemblyai.com", "llm-gateway.eu.assemblyai.com"]
+    env: ["ASSEMBLYAI_API_KEY"]
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "yes"
+      source_url: "https://www.assemblyai.com/docs/faq/can-you-sign-a-baa"
+      checked: "2026-11-13"
+      note: 'Paid plans only, self-serve "at no additional cost" from Data Controls. "Free accounts do not see the BAA controls". Some LLM Gateway providers excluded.'
+    zero_retention:
+      value: available
+      source_url: "https://assemblyai.com/docs/data-retention-and-model-training"
+      checked: "2026-11-13"
+      note: 'Streaming and LLM Gateway only, when opted out of training: "we offer zero data retention of audio and transcripts for our Streaming product." Pre-recorded has no ZDR (TTL instead).'
+    default_retention:
+      value: "Pre-recorded: audio deleted 24-48 hours, transcripts 30 days (no BAA); with BAA default 72 hours, TTL configurable down to 1 hour"
+      source_url: "https://assemblyai.com/docs/data-retention-and-model-training"
+      checked: "2026-11-13"
+      note: 'No BAA: transcripts "Deletion process begins at 30 days and is automatic thereafter." BAA: "Default deletion process begins at 72 hours (or can be set to as low as 1-hour)".'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: "https://assemblyai.com/docs/faq/how-to-opt-out-of-data-sharing-for-our-model-improvement-program"
+      checked: "2026-11-13"
+      note: '"Paid customers can opt out self-serve" and "Free users do not have the ability to opt out of the model improvement program." Signing a BAA auto opts out.'
+    regions:
+      value: ["US (us-east-1, us-east-2, us-west-2)", "EU (eu-central-1, eu-north-1, eu-west-1)"]
+      source_url: "https://www.assemblyai.com/docs/pre-recorded-audio/select-the-region"
+      checked: "2026-11-13"
+      note: '"Pre-recorded audio and transcription data is processed in AWS regions located in the United States and the European Union". Account and usage data stored in US.'
+    canada_region:
+      value: "no"
+      source_url: "https://www.assemblyai.com/docs/pre-recorded-audio/select-the-region"
+      checked: "2026-11-13"
+      note: 'Region list is only US (us-east-1, us-east-2, us-west-2) and EU (eu-central-1, eu-north-1, eu-west-1); Canada not listed.'
+    subprocessor_page:
+      value: "https://www.assemblyai.com/legal/subprocessors"
+      source_url: "https://www.assemblyai.com/legal/subprocessors"
+      checked: "2026-11-13"
+      note: 'Linked as "Subprocessors" in footer of assemblyai.com/security; URL 308-redirects to AssemblyAI Vanta trust center (app.vanta.com/assemblyai/trust/.../subprocessors).'
+
+- id: aws-transcribe
+  name: Amazon Transcribe (incl. Transcribe Medical)
+  category: speech
+  detect:
+    packages: {python: [boto3, amazon-transcribe], npm: ["@aws-sdk/client-transcribe", "@aws-sdk/client-transcribe-streaming"]}
+    imports: ["boto3.client('transcribe'", "from amazon_transcribe", "@aws-sdk/client-transcribe", "@aws-sdk/client-transcribe-streaming"]
+    hosts: ["transcribe.*.amazonaws.com", "transcribestreaming.*.amazonaws.com", "transcribe.*.api.aws", "transcribestreaming.*.api.aws"]
+    env: ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_REGION", "AWS_DEFAULT_REGION", "AWS_PROFILE"]
+    terraform: ["aws_transcribe_"]
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "yes"
+      source_url: "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/"
+      checked: "2026-11-13"
+      note: 'HIPAA eligible list includes "AWS Transcribe [Includes Healthscribe]". BAA accepted via AWS Artifact. Transcribe FAQ: "Is Amazon Transcribe Medical HIPAA eligible?" "Yes."'
+    zero_retention:
+      value: unknown
+      source_url: "https://aws.amazon.com/transcribe/faqs/"
+      checked: "2026-11-13"
+      note: 'No zero data retention offering stated. FAQ: "Amazon Transcribe may store and use voice inputs processed by the service solely to provide and maintain the service"; opt-out via AI services opt-out policy.'
+    default_retention:
+      value: "Batch transcripts in service-managed bucket deleted at 90-day job expiry; content may also be stored for service improvement unless opted out"
+      source_url: "https://docs.aws.amazon.com/transcribe/latest/dg/input.html"
+      checked: "2026-11-13"
+      note: '"If you opt for a default bucket, your transcript is deleted when your job expires (90 days)." Customer-bucket output stays until customer deletes it.'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      checked: "2026-11-13"
+      note: '"AWS AI services may use and store customer content for service improvement, such as ... model training." Amazon Transcribe is on the supported opt-out list.'
+    regions:
+      value: [us-east-1, us-east-2, us-west-1, us-west-2, af-south-1, ap-east-1, ap-south-1, ap-northeast-1, ap-northeast-2, ap-southeast-1, ap-southeast-2, ap-southeast-5, ap-southeast-7, ca-central-1, eu-central-1, eu-central-2, eu-west-1, eu-west-2, eu-west-3, eu-north-1, me-south-1, mx-central-1, sa-east-1, us-gov-east-1, us-gov-west-1]
+      source_url: "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+      checked: "2026-11-13"
+      note: 'Union of batch and streaming endpoint regions; availability differs per mode and for Medical/Call Analytics. FAQ: content "may be stored in another AWS region" unless opted out.'
+    canada_region:
+      value: "yes"
+      source_url: "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+      checked: "2026-11-13"
+      note: '"Canada (Central) | ca-central-1" listed for batch and streaming; Medical: "ca-central-1 (Canada, Central) | batch, streaming". Opt out of AI service improvement to avoid cross-region storage.'
+    subprocessor_page:
+      value: "https://aws.amazon.com/compliance/sub-processors/"
+      source_url: "https://aws.amazon.com/compliance/sub-processors/"
+      checked: "2026-11-13"
+      note: 'Page titled "AWS Sub-processors": "This page provides information about the sub-processors that AWS has engaged".'
+
+- id: google-speech-to-text
+  name: Google Cloud Speech-to-Text
+  category: speech
+  detect:
+    packages: {python: [google-cloud-speech], npm: ["@google-cloud/speech"]}
+    imports: ["from google.cloud import speech", "from google.cloud import speech_v2", "google.cloud.speech", "@google-cloud/speech"]
+    hosts: ["speech.googleapis.com", "us-speech.googleapis.com", "eu-speech.googleapis.com", "*-speech.googleapis.com"]
+    env: ["GOOGLE_APPLICATION_CREDENTIALS", "GOOGLE_CLOUD_PROJECT"]
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "yes"
+      source_url: "https://docs.cloud.google.com/docs/security/compliance/hipaa"
+      checked: "2026-11-13"
+      note: '"Speech-to-Text" is listed under Google Cloud supported services covered by the BAA. Customer must "Enter in to a Google Cloud BAA" (review and accept in console).'
+    zero_retention:
+      value: default
+      source_url: "https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq"
+      checked: "2026-11-13"
+      note: 'Sync/streaming only: "Google processes it in memory and does not store any customer data." Async transcripts kept about 5 days. Source is the V1 data usage FAQ.'
+    default_retention:
+      value: "Sync/streaming: not stored; async (long-running) transcript stored about 5 days; input audio not stored"
+      source_url: "https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq"
+      checked: "2026-11-13"
+      note: '"the resulting transcript is stored for a period of approximately 5 days to give you time to retrieve the transcript." V1 FAQ; V2 retention not separately stated.'
+    trains_on_inputs_default:
+      value: "no"
+      source_url: "https://docs.cloud.google.com/speech-to-text/docs/data-logging"
+      checked: "2026-11-13"
+      note: '"By default, Cloud Speech-to-Text does not log customer audio data or transcripts." Opt-in data logging program (discounted) lets Google use logged data.'
+    regions:
+      value: ["global", "us (multi-region)", "eu (multi-region)", "additional single regions in V2 per model (see Locations API)"]
+      source_url: "https://docs.cloud.google.com/speech-to-text/docs/endpoints"
+      checked: "2026-11-13"
+      note: 'Endpoints page lists eu-speech and us-speech: "all data will be confined to the specified region". Locations page: "In Cloud Speech-to-Text API V2, there are different availabilities in different regions."'
+    canada_region:
+      value: unknown
+      source_url: "https://docs.cloud.google.com/speech-to-text/docs/release-notes"
+      checked: "2026-11-13"
+      note: 'Release note (Nov 13, 2025) launched chirp_3 "in public preview" for "northamerica-northeast1", but Chirp 3 model page lists only us and eu multi-regions as GA. No GA Canada statement found.'
+    subprocessor_page:
+      value: "https://cloud.google.com/terms/subprocessors"
+      source_url: "https://cloud.google.com/terms/subprocessors"
+      checked: "2026-11-13"
+      note: 'Title "Google Cloud Platform Subprocessors". "Subprocessors performing Voice Transcription are only relevant to the Speech-to-Text service."'
+
+- id: azure-speech
+  name: Azure AI Speech
+  category: speech
+  detect:
+    packages: {python: [azure-cognitiveservices-speech], npm: [microsoft-cognitiveservices-speech-sdk]}
+    imports: ["import azure.cognitiveservices.speech", "azure.cognitiveservices.speech", "microsoft-cognitiveservices-speech-sdk"]
+    hosts: ["*.stt.speech.microsoft.com", "*.api.cognitive.microsoft.com", "*.cognitiveservices.azure.com"]
+    env: ["SPEECH_KEY", "SPEECH_REGION", "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"]
+    terraform: ["azurerm_cognitive_account"]
+    k8s_images: ["mcr.microsoft.com/azure-cognitive-services/speechservices"]
+  facts:
+    baa_available:
+      value: unknown
+      source_url: "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us"
+      checked: "2026-11-13"
+      note: 'Microsoft BAA is in Product Terms by default "for use of such in-scope Azure services", but the per-service scope list (ServiceTrust Appendix) needs sign-in; Speech inclusion not verified.'
+    zero_retention:
+      value: default
+      source_url: "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+      checked: "2026-11-13"
+      note: '"When doing real-time speech to text, fast transcription, pronunciation assessment, and speech translation, Microsoft does not retain or store the data provided by customers." Not batch.'
+    default_retention:
+      value: "Real-time/fast transcription: none; batch: audio in customer storage, transcripts in customer or Microsoft storage until deleted or timeToLive"
+      source_url: "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+      checked: "2026-11-13"
+      note: '"Generated transcription text may be stored either in customer''s own storage or Microsoft storage if no storage is specified." Default timeToLive value not stated on page.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+      checked: "2026-11-13"
+      note: 'STT data privacy page and transparency note do not explicitly address training on customer data; only says real-time data is not stored. Product Terms/DPA not checked.'
+    regions:
+      value: [southafricanorth, eastasia, southeastasia, australiaeast, centralindia, japaneast, japanwest, koreacentral, canadacentral, canadaeast, northeurope, westeurope, francecentral, germanywestcentral, italynorth, norwayeast, swedencentral, switzerlandnorth, switzerlandwest, uksouth, ukwest, uaenorth, brazilsouth, qatarcentral, centralus, eastus, eastus2, northcentralus, southcentralus, westcentralus, westus, westus2, westus3]
+      source_url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions"
+      checked: "2026-11-13"
+      note: '"Azure Speech stores and processes speech data in the region where you create your resource. Voice Live is an exception". Feature availability varies per region.'
+    canada_region:
+      value: "yes"
+      source_url: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions"
+      checked: "2026-11-13"
+      note: 'canadacentral and canadaeast support real-time and batch STT; data stored and processed in resource region. Exception: Voice Live mai-transcribe-2 in Canada is "Global" scope.'
+    subprocessor_page:
+      value: "https://go.microsoft.com/fwlink/?linkid=2096306"
+      source_url: "https://www.microsoft.com/en-us/trust-center/privacy/data-access"
+      checked: "2026-11-13"
+      note: '"The Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data". Link goes to Service Trust Portal document.'

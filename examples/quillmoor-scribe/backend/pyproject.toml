@@ -1,0 +1,22 @@
+[project]
+name = "scribe-api"
+version = "1.4.2"
+description = "Quillmoor Scribe API (fictional stub)"
+requires-python = ">=3.11"
+keywords = ["scribe", "openai", "llm"]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "boto3>=1.35",
+  "amazon-transcribe>=0.6",
+  "openai>=1.52",
+  "langfuse>=2.50",
+  "pinecone>=5.0",
+  "voyageai>=0.3",
+  "sentry-sdk[fastapi]>=2.14",
+  "posthog>=3.6",
+  "psycopg[binary]>=3.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]

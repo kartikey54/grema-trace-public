@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scribe-api
+  namespace: scribe
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: scribe-api}
+  template:
+    metadata:
+      labels: {app: scribe-api}
+    spec:
+      containers:
+        - name: api
+          image: 111122223333.dkr.ecr.ca-central-1.amazonaws.com/scribe-api:1.4.2
+          ports:
+            - containerPort: 8000
+          env:
+            - name: AWS_REGION
+              value: ca-central-1
+            - name: LANGFUSE_HOST
+              value: https://us.cloud.langfuse.com
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef: {name: scribe-secrets, key: openai}
+            - name: PINECONE_API_KEY
+              valueFrom:
+                secretKeyRef: {name: scribe-secrets, key: pinecone}
+            - name: SENTRY_DSN
+              valueFrom:
+                secretKeyRef: {name: scribe-secrets, key: sentry}

@@ -1,0 +1,103 @@
+# grema-trace 0.3.0: a real terminal session on the fictional demo repository
+#
+# Recorded 2026-11-13 in an empty working directory holding a copy of examples/quillmoor-scribe
+# (Python 3.12, macOS). Commands and output are real. Long output is trimmed where marked [...];
+# nothing else was edited. Nothing in this session made a network call.
+
+$ grema-trace --version
+grema-trace 0.3.0
+
+$ grema-trace scan quillmoor-scribe --out register
+9 vendors detected: 1 covered (1 of them rely on declarations), 3 verify, 5 gap. 3 unrecognized to review.
+Wrote register/vendor-register.md, register/vendor-register.json, register/data-flow.mmd
+
+$ sed -n '/^### OpenAI API/,/^Evidence/p' register/vendor-register.md
+### OpenAI API (LLM): gap
+
+Why:
+
+- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- gap, RES-5 (registry): A Canadian endpoint or region is in use, but the registry says Canada is storage only: processing happens elsewhere. Registry note: Support by region table: "Canada ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".
+- gap, RET-2 (declared): Zero-retention commitment, but zero retention is declared not enabled.
+- ok, TRN-1 (declared): Declared that inputs are not used for training.
+[... fact table with source URLs and check dates trimmed ...]
+
+Evidence (9):
+
+$ sed -n '/^### Sentry/,/^Evidence/p' register/vendor-register.md | grep -v '^|'
+### Sentry (error tracking): gap
+
+Why:
+
+- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- gap, RES-1 (detected): Data region outside the Canada commitment: United States.
+
+Settings that send more data to this vendor:
+
+- `backend/app/telemetry.py:10` Sends default PII (user details, cookies, headers) to the error tracker. `send_default_pii`
+- `backend/app/telemetry.py:10` Sends full request bodies to the error tracker. `max_request_body_size always`
+- `web/src/main.tsx:9` Session replay with text or input masking turned off. `replay masking off`
+
+Regions found: o0.ingest.us.sentry.io -> United States (hostname, `.env.example:10`); o0.ingest.us.sentry.io -> United States (hostname, `.env.example:13`)
+
+Declared in grema-trace.yaml: agreement_signed=true
+
+
+Evidence (15):
+
+$ sed -n '/^## Unrecognized, review/,$p' register/vendor-register.md
+## Unrecognized, review
+
+These look like AI or data-handling services but no registry entry matched, or the identifier is shared by several registry vendors. They are not in the table above.
+
+- env `VOYAGE_API_KEY`: `.env.example:6`, `backend/app/settings.py:9`
+- python-import `voyageai`: `backend/app/vectors.py:3`
+- python-package `voyageai`: `backend/pyproject.toml:15`
+
+## Region strings not attributed to a vendor
+
+Found in application code without a vendor identifier on the same line. Check which service they configure.
+
+- `us-east-1` (United States) at `backend/app/vectors.py:13`: `us-east-1`
+[... footer trimmed ...]
+
+$ grema-trace answers --list-sets
+chcanys-ai: CHCANYS AI Vendor Vetting (questions to ask vendors) (Community Health Care Association of New York State (CHCANYS), undated (retrieved 2026-11)) https://www.chcanys.org/sites/default/files/AI%20Vendor%20Vetting.pdf
+generic: Generic AI vendor due-diligence questions (grema-trace, 2026-11) https://github.com/kartikey54/grema-trace-public/blob/main/docs/question-sets.md
+hscc-ai: HSCC Third-Party AI Risk and Supply Chain Transparency Guide, Appendix G (AI vendor questions) (Health Sector Coordinating Council (HSCC) Cybersecurity Working Group, 2026-04) https://healthsectorcouncil.org/wp-content/uploads/2026/04/AI-Third-Party-Risk-Guide.pdf
+
+$ grema-trace answers quillmoor-scribe --set hscc-ai --out register
+Wrote register/answers-hscc-ai.md
+
+$ grep '^Coverage' register/answers-hscc-ai.md
+Coverage: 101 questions. 11 evidence-backed (drafted from scan evidence and registry facts), 5 declared (rely on grema-trace.yaml, **[needs human confirmation]**), 85 policy-only (not answerable from code).
+
+$ sed -n '/^## 2.10:/,/OpenAI API/p' register/answers-hscc-ai.md
+## 2.10: Retention periods for customer data, prompt logs and training data
+
+_Answerability: evidence (source Appendix G section 2, p. 76)._
+
+Draft: retention per vendor.
+- **AWS Bedrock** (LLM): Default retention: model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fable 5.x all traffic); source: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html (checked 2026-11-13); Zero-retention option: available; source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html (checked 2026-11-13)
+- **OpenAI API** (LLM): Default retention: up to 30 days (abuse monitoring logs); application state for stateful features until deleted; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-11-13); Zero-retention option: on request; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-11-13). Declared zero retention not enabled **[needs human confirmation]**
+
+$ grema-trace export quillmoor-scribe --set hscc-ai --hash-paths --out summary
+Wrote summary/grema-trace-summary.md, summary/grema-trace-summary.json (no code excerpts; see docs/local-run.md)
+
+$ grep -m 3 '^- `file-' summary/grema-trace-summary.md
+- `file-db3484a836.py:11` code-marker: `bedrock-runtime`
+- `file-a3046da0d1.example:3` env-file: `OPENAI_API_KEY`
+- `file-a3046da0d1.example:4` env-file: `OPENAI_BASE_URL`
+
+$ grema-trace diff --baseline register/vendor-register.json quillmoor-scribe; echo "exit $?"
+No new vendors or unrecognized items.
+Scanned: `quillmoor-scribe`. Scope: 19 files scanned; skipped: 0 ignored, 0 binary, 0 over 1 MB, 0 unreadable; no lines cut (limit 4096 characters). Ignore file: none. Registry: builtin (grema-trace 0.3.0, 62 vendors, facts checked 2026-11-13 to 2026-11-13).
+exit 0
+
+$ printf 'import anthropic\n' >> quillmoor-scribe/backend/app/llm.py   # a developer adds a new LLM vendor
+
+$ grema-trace diff --baseline register/vendor-register.json quillmoor-scribe; echo "exit $?"
+Changes not in the approved baseline (1):
++ anthropic (Anthropic API): new vendor, status gap
+Scanned: `quillmoor-scribe`. Scope: 19 files scanned; skipped: 0 ignored, 0 binary, 0 over 1 MB, 0 unreadable; no lines cut (limit 4096 characters). Ignore file: none. Registry: builtin (grema-trace 0.3.0, 62 vendors, facts checked 2026-11-13 to 2026-11-13).
+exit 1

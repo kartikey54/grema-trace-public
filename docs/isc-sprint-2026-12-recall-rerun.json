@@ -1,0 +1,269 @@
+{
+  "scanned_on": "2026-11-29",
+  "code": "isc-sprint branch (detection code unchanged from main 9696281)",
+  "method": "grema-trace scan --format json on GitHub tarballs of the commits in docs/recall-eval-2026-11.md; seconds include uv start-up",
+  "repositories": {
+    "phlox": {
+      "seconds": 1.7,
+      "files": 531,
+      "registry": [
+        "openai",
+        "openrouter"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "openrouter"
+      ]
+    },
+    "private-gpt": {
+      "seconds": 4.0,
+      "files": 997,
+      "registry": [
+        "anthropic",
+        "aws",
+        "openai",
+        "qdrant-cloud"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "langchain",
+        "llamaindex"
+      ]
+    },
+    "bolna": {
+      "seconds": 2.0,
+      "files": 355,
+      "registry": [
+        "anthropic",
+        "assemblyai",
+        "aws",
+        "aws-bedrock",
+        "azure-openai",
+        "azure-speech",
+        "cartesia",
+        "cohere",
+        "deepgram",
+        "deepseek",
+        "elevenlabs",
+        "exa",
+        "firecrawl",
+        "fireworks",
+        "gemini-api",
+        "google-cloud",
+        "google-speech-to-text",
+        "google-vertex-ai",
+        "groq",
+        "openai",
+        "openrouter",
+        "perplexity",
+        "together-ai",
+        "twilio"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "litellm"
+      ]
+    },
+    "dograh": {
+      "seconds": 3.6,
+      "files": 1704,
+      "registry": [
+        "anthropic",
+        "assemblyai",
+        "aws",
+        "aws-bedrock",
+        "azure-openai",
+        "azure-speech",
+        "cartesia",
+        "deepgram",
+        "deepseek",
+        "elevenlabs",
+        "gemini-api",
+        "google-analytics",
+        "google-cloud",
+        "google-speech-to-text",
+        "google-vertex-ai",
+        "groq",
+        "langfuse",
+        "openai",
+        "openrouter",
+        "pgvector",
+        "posthog",
+        "sentry",
+        "twilio",
+        "xai"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "langchain",
+        "openrouter",
+        "pipecat"
+      ]
+    },
+    "onyx": {
+      "seconds": 16.1,
+      "files": 9273,
+      "registry": [
+        "anthropic",
+        "aws",
+        "aws-bedrock",
+        "azure",
+        "azure-openai",
+        "azure-speech",
+        "braintrust",
+        "cohere",
+        "elevenlabs",
+        "exa",
+        "firecrawl",
+        "google-analytics",
+        "google-cloud",
+        "google-vertex-ai",
+        "langfuse",
+        "mistral",
+        "openai",
+        "openrouter",
+        "portkey",
+        "posthog",
+        "sentry",
+        "tavily",
+        "vercel-ai-gateway",
+        "zendesk"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "langchain",
+        "litellm",
+        "openrouter",
+        "vercel-ai-gateway"
+      ]
+    },
+    "LibreChat": {
+      "seconds": 15.7,
+      "files": 7733,
+      "registry": [
+        "anthropic",
+        "aws",
+        "aws-bedrock",
+        "azure",
+        "azure-openai",
+        "cohere",
+        "deepseek",
+        "elevenlabs",
+        "firecrawl",
+        "fireworks",
+        "gemini-api",
+        "google-analytics",
+        "google-cloud",
+        "google-vertex-ai",
+        "groq",
+        "langfuse",
+        "langsmith",
+        "mistral",
+        "openai",
+        "openrouter",
+        "perplexity",
+        "pgvector",
+        "tavily",
+        "together-ai",
+        "vercel-ai-gateway",
+        "xai"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "langchain",
+        "openai-compatible",
+        "openrouter",
+        "vercel-ai-gateway"
+      ]
+    },
+    "anything-llm": {
+      "seconds": 5.0,
+      "files": 1408,
+      "registry": [
+        "anthropic",
+        "aws",
+        "aws-bedrock",
+        "azure-openai",
+        "cohere",
+        "deepgram",
+        "deepseek",
+        "elevenlabs",
+        "exa",
+        "firecrawl",
+        "fireworks",
+        "gemini-api",
+        "google-cloud",
+        "google-vertex-ai",
+        "groq",
+        "mistral",
+        "openai",
+        "openrouter",
+        "perplexity",
+        "pgvector",
+        "pinecone",
+        "posthog",
+        "qdrant-cloud",
+        "tavily",
+        "together-ai",
+        "weaviate-cloud",
+        "xai"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "langchain",
+        "openrouter"
+      ]
+    },
+    "ai-chatbot": {
+      "seconds": 0.8,
+      "files": 168,
+      "registry": [
+        "deepseek",
+        "openai",
+        "vercel-ai-gateway",
+        "xai"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "vercel-ai-gateway",
+        "vercel-ai-sdk"
+      ]
+    },
+    "Perplexica": {
+      "seconds": 0.8,
+      "files": 184,
+      "registry": [
+        "anthropic",
+        "gemini-api",
+        "groq",
+        "openai"
+      ],
+      "detect_only": [],
+      "frameworks": []
+    },
+    "morphic": {
+      "seconds": 2.2,
+      "files": 638,
+      "registry": [
+        "anthropic",
+        "aws",
+        "deepseek",
+        "exa",
+        "firecrawl",
+        "gemini-api",
+        "langfuse",
+        "openai",
+        "posthog",
+        "supabase",
+        "tavily",
+        "vercel-ai-gateway"
+      ],
+      "detect_only": [],
+      "frameworks": [
+        "openai-compatible",
+        "vercel-ai-gateway",
+        "vercel-ai-sdk"
+      ]
+    }
+  }
+}

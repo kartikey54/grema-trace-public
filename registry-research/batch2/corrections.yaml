@@ -1,0 +1,60 @@
+- id: fullstory
+  facts:
+    baa_available:
+      value: on_request
+      source_url: https://help.fullstory.com/hc/en-us/articles/17635706856599-Business-Associate-Agreement-BAA
+      checked: '2026-11-13'
+      note: 'Paid plans only, via Account Manager. "Yes, Fullstory provides our BAA to support our Customer''s respective HIPAA obligations when using our services." and "If you are an existing customer on one of our paid plan offerings, please reach out to your Account Manager to discuss putting a BAA in place." Caveat: "Fullstory continues to prohibit customers from using Fullstory''s services to collect health data" (health data is Sensitive Data; names, emails, IPs allowed).'
+    default_retention:
+      value: Plan-dependent, set separately for session replay and product analytics (FullstoryFree is 1 year each); after termination deleted within 6 months
+      source_url: https://help.fullstory.com/hc/en-us/articles/4559287110039-Fullstory-Plan-Retention
+      checked: '2026-11-13'
+      note: '"Your plan determines which data is retained in Fullstory and for how long." For FullstoryFree customers: "Your plan provides one year of product analytics retention and one year of session replay retention." Terms 8.4.2 (fullstory.com/legal/terms-and-conditions): deletion "no later than six (6) months following the effective date of termination or expiration of the Agreement."'
+    regions:
+      value:
+      - US (NA1, GCP us-central1, default)
+      - EU (EU1, GCP europe-west3)
+      source_url: https://help.fullstory.com/hc/en-us/articles/8901113940375-Fullstory-Data-Residency
+      checked: '2026-11-13'
+      note: '"Fullstory uses Google Cloud Platform data centers to process and store data. The default data center for all customers is located in the US." Table lists NA1 us-central1 (US) and EU1 europe-west3 (EU). Sub-processor list adds OpenAI (optional) and Anthropic for AI features.'
+    canada_region:
+      value: 'no'
+      source_url: https://help.fullstory.com/hc/en-us/articles/8901113940375-Fullstory-Data-Residency
+      checked: '2026-11-13'
+      note: Only two data centers are listed (NA1 us-central1 "US", EU1 europe-west3 "EU"); no Canada option. "Data residency is fully based on the data center associated with your account."
+    subprocessor_page:
+      value: https://www.fullstory.com/legal/subprocessor-list/
+      source_url: https://www.fullstory.com/legal/subprocessor-list/
+      checked: '2026-11-13'
+      note: 'Page "Fullstory Sub-processor List", "Last Updated: June 2, 2026". Lists Google LLC ("Data storage and processing, security monitoring, and AI model inference for in-product AI features", United States; Germany), Fastly, Salesforce, Zendesk, Marketo, OpenAI (optional), Anthropic.'
+- id: azure-openai
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://servicetrust.microsoft.com/DocumentPage/7adf2d9e-d7b5-4e71-bad8-713e6a183cf3
+      checked: '2026-11-13'
+      note: 'Azure Compliance Offerings (September 2026) PDF, Appendix A "Azure Services in Audit Scope": row "Microsoft Foundry: Foundry Models" is checked in the "HIPAA BAA" column. Footnote: "the scope of certification for Microsoft Foundry Models is limited to Foundry Models sold by Azure. All components operated by third-party model providers, and externally managed APIs or services, are excluded from scope". Models sold by Azure "include all Azure OpenAI models" (learn.microsoft.com models-sold-directly-by-azure). BAA is in Product Terms by default (offering-hipaa-us).'
+- id: azure-speech
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://servicetrust.microsoft.com/DocumentPage/7adf2d9e-d7b5-4e71-bad8-713e6a183cf3
+      checked: '2026-11-13'
+      note: 'Azure Compliance Offerings (September 2026) PDF, Appendix A "Azure Services in Audit Scope": row "Microsoft Foundry: Azure Speech" is checked in the "HIPAA BAA" column. learn.microsoft.com cloud-services-in-audit-scope: "See Appendices A and B in Microsoft Azure Compliance Offerings for detailed insight into which cloud services are in scope for the following compliance offerings: ... HIPAA BAA". BAA is in Product Terms by default.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-encryption-of-data-at-rest
+      checked: '2026-11-13'
+      note: '"Microsoft does not use customer data to improve its Speech models." Same sentence on learn.microsoft.com/en-us/azure/ai-services/security-features. Custom models trained on your own data are for your use.'
+- id: mistral
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://trust.mistral.ai/resources
+      checked: '2026-11-13'
+      note: 'Trust Center resource card "HIPAA Compliance with Mistral AI": "Mistral AI supports customers that are subject to the U.S. Health Insurance Portability and Accountability Act (HIPAA) by offering a Business Associate Agreement (BAA) for qualifying services." Which services qualify is in a view-only document that did not render, so scope is unverified.'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+      checked: '2026-11-13'
+      note: 'Studio/API has an opt-out toggle: "Under the Anonymous improvement data section, disable the toggle to prevent API calls and related data from being used to improve Mistral''s services." Studio Free mode: "we may use your data (input and output) to train our artificial intelligence models"; pay-as-you-go: "Customers retain full control over this processing and have the right to opt out at any time." Commercial terms: no training except where customer "(ii) have not opted-out of training on a Mistral AI Product set to opt-in by default", plus Feedback and Labs/Preview Models (always trainable).'

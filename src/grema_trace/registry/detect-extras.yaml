@@ -1,0 +1,141 @@
+# Detection extras maintained with the code and merged into whichever registry
+# is loaded (only for vendor ids that exist in it). Facts never live here.
+aws:
+  cloud_regions: aws
+  actions: [aws-actions/]
+  imports: [pipecat.services.aws.tts]   # Amazon Polly
+google-cloud:
+  cloud_regions: gcp
+  actions: [google-github-actions/]
+  imports: [pipecat.services.google.tts]   # Google Cloud Text-to-Speech
+gcp:
+  cloud_regions: gcp
+  actions: [google-github-actions/]
+azure:
+  cloud_regions: azure
+  actions: [azure/]
+sentry:
+  actions: [getsentry/]
+
+# Framework-mediated provider identifiers (LangChain, LlamaIndex, Vercel AI SDK, pipecat). These
+# packages and modules exist only to call one provider, so they detect it as surely as its own SDK.
+# `providers` lists the names multi-provider frameworks use for the vendor: provider enum members,
+# provider: "x" settings, and LiteLLM-style "x/model" strings (the last only when a routing framework
+# is present). Merged into each vendor's detect block; facts are untouched.
+openai:
+  providers: [openai]
+  packages: {python: [langchain-openai, llama-index-llms-openai, llama-index-embeddings-openai],
+             npm: ["@ai-sdk/openai"]}
+  imports: [langchain_openai.ChatOpenAI, langchain_openai.OpenAIEmbeddings, langchain_openai.OpenAI,
+            llama_index.llms.openai, llama_index.embeddings.openai, pipecat.services.openai, "@ai-sdk/openai"]
+azure-openai:
+  providers: [azure, azure_openai, azure-openai, azureopenai, azure_ai]
+  # langchain-openai serves both OpenAI and Azure OpenAI; the imported class decides.
+  packages: {python: [langchain-openai, llama-index-llms-azure-openai, llama-index-embeddings-azure-openai],
+             npm: ["@ai-sdk/azure"]}
+  imports: [langchain_openai.AzureChatOpenAI, langchain_openai.AzureOpenAIEmbeddings, langchain_openai.AzureOpenAI,
+            llama_index.llms.azure_openai, llama_index.embeddings.azure_openai, pipecat.services.azure.llm,
+            "@ai-sdk/azure"]
+anthropic:
+  providers: [anthropic]
+  packages: {python: [langchain-anthropic, llama-index-llms-anthropic], npm: ["@ai-sdk/anthropic", "@langchain/anthropic"]}
+  imports: [langchain_anthropic, llama_index.llms.anthropic, pipecat.services.anthropic, "@ai-sdk/anthropic",
+            "@langchain/anthropic"]
+aws-bedrock:
+  providers: [bedrock, bedrock_converse, amazon-bedrock, amazon_bedrock, aws-bedrock, aws_bedrock]
+  packages: {python: [llama-index-llms-bedrock, llama-index-llms-bedrock-converse],
+             npm: ["@ai-sdk/amazon-bedrock", "@langchain/aws"]}
+  imports: [llama_index.llms.bedrock, llama_index.llms.bedrock_converse, pipecat.services.aws.llm,
+            pipecat.services.aws.nova_sonic, pipecat.services.aws_nova_sonic, "@ai-sdk/amazon-bedrock", "@langchain/aws"]
+aws-transcribe:
+  imports: [pipecat.services.aws.stt]
+google-vertex-ai:
+  providers: [vertex_ai, vertexai, vertex, google-vertex, google_vertex, vertex_ai_beta]
+  packages: {python: [langchain-google-vertexai, llama-index-llms-vertex], npm: ["@ai-sdk/google-vertex", "@langchain/google-vertexai"]}
+  imports: [langchain_google_vertexai, llama_index.llms.vertex, pipecat.services.google.llm_vertex,
+            pipecat.services.google.vertex, "@ai-sdk/google-vertex", "@langchain/google-vertexai"]
+google-speech-to-text:
+  imports: [pipecat.services.google.stt]
+azure-speech:
+  imports: [pipecat.services.azure.stt, pipecat.services.azure.tts]
+cohere:
+  providers: [cohere, cohere_chat]
+  packages: {python: [langchain-cohere, llama-index-llms-cohere, llama-index-embeddings-cohere],
+             npm: ["@ai-sdk/cohere", "@langchain/cohere"]}
+  imports: [langchain_cohere, llama_index.llms.cohere, llama_index.embeddings.cohere, "@ai-sdk/cohere", "@langchain/cohere"]
+mistral:
+  providers: [mistral, mistralai]
+  packages: {python: [langchain-mistralai, llama-index-llms-mistralai], npm: ["@ai-sdk/mistral", "@langchain/mistralai"]}
+  imports: [langchain_mistralai, llama_index.llms.mistralai, pipecat.services.mistral, "@ai-sdk/mistral",
+            "@langchain/mistralai"]
+groq:
+  providers: [groq]
+  packages: {python: [langchain-groq, llama-index-llms-groq], npm: ["@ai-sdk/groq", "@langchain/groq"]}
+  imports: [langchain_groq, llama_index.llms.groq, pipecat.services.groq, "@ai-sdk/groq", "@langchain/groq"]
+together-ai:
+  providers: [together, together_ai, togetherai, together-ai]
+  packages: {python: [langchain-together, llama-index-llms-together], npm: ["@ai-sdk/togetherai"]}
+  imports: [langchain_together, llama_index.llms.together, pipecat.services.together, "@ai-sdk/togetherai"]
+deepgram:
+  providers: [deepgram]
+  packages: {npm: ["@ai-sdk/deepgram"]}
+  imports: [pipecat.services.deepgram, "@ai-sdk/deepgram"]
+assemblyai:
+  providers: [assemblyai]
+  packages: {npm: ["@ai-sdk/assemblyai"]}
+  imports: [pipecat.services.assemblyai, "@ai-sdk/assemblyai"]
+pinecone:
+  providers: [pinecone]
+  packages: {python: [langchain-pinecone, llama-index-vector-stores-pinecone], npm: ["@langchain/pinecone"]}
+  imports: [langchain_pinecone, llama_index.vector_stores.pinecone, "@langchain/pinecone"]
+qdrant-cloud:
+  packages: {python: [langchain-qdrant, llama-index-vector-stores-qdrant], npm: ["@langchain/qdrant"]}
+  imports: [langchain_qdrant, llama_index.vector_stores.qdrant, "@langchain/qdrant"]
+weaviate-cloud:
+  packages: {python: [langchain-weaviate, llama-index-vector-stores-weaviate], npm: ["@langchain/weaviate"]}
+  imports: [langchain_weaviate, llama_index.vector_stores.weaviate, "@langchain/weaviate"]
+pgvector:
+  # Every pgvector deployment runs this statement, in a migration or in code.
+  patterns: ['(?i)\bcreate\s+extension\s+(?:if\s+not\s+exists\s+)?"?vector\b']
+google-analytics:
+  packages: {npm: [react-gtm-module]}
+  imports: [react-gtm-module, "<GoogleTagManager", "<GoogleAnalytics"]
+
+# Framework provider names for vendors merged from the former detect-only list and batch 2.
+gemini-api:
+  providers: [gemini, google_genai, google-genai, google_gemini]
+openrouter:
+  providers: [openrouter]
+elevenlabs:
+  providers: [elevenlabs]
+deepseek:
+  providers: [deepseek]
+xai:
+  providers: [xai]
+fireworks:
+  providers: [fireworks, fireworks_ai]
+perplexity:
+  providers: [perplexity]
+vercel-ai-gateway:
+  providers: [vercel_ai_gateway, vercel-ai-gateway]
+
+# Detection identifiers removed from the loaded registry because they would credit the wrong vendor.
+# Facts are untouched. Reported upstream to the registry research.
+remove:
+  aws:
+    hosts: [bedrock-runtime.ca-central-1.amazonaws.com]      # belongs to aws-bedrock
+  google-cloud:
+    hosts: [googleapis.com, northamerica-northeast1-aiplatform.googleapis.com]  # too broad / belongs to Vertex
+  azure:
+    hosts: [openai.azure.com]                                 # belongs to azure-openai
+  azure:
+    # Entra ID sign-in also serves Microsoft 365 and Graph integrations (Outlook, SharePoint).
+    hosts: [login.microsoftonline.com]
+  arize:
+    # OpenInference is open-source instrumentation that exports to any OpenTelemetry backend.
+    packages: {python: [openinference-instrumentation]}
+    imports: [openinference]
+  google-vertex-ai:
+    # The google-genai SDK also talks to the Gemini Developer API (different terms); not Vertex by itself.
+    packages: {python: [google-genai], npm: ["@google/genai"]}
+    imports: ["from google import genai", "@google/genai"]

@@ -1,0 +1,411 @@
+- id: openai
+  name: OpenAI API
+  category: llm
+  detect:
+    packages:
+      python:
+      - openai
+      npm:
+      - openai
+    imports:
+    - openai
+    - from openai
+    - import OpenAI
+    hosts:
+    - api.openai.com
+    - us.api.openai.com
+    - eu.api.openai.com
+    - ca.api.openai.com
+    - au.api.openai.com
+    - jp.api.openai.com
+    - in.api.openai.com
+    - sg.api.openai.com
+    - kr.api.openai.com
+    - gb.api.openai.com
+    - ae.api.openai.com
+    env:
+    - OPENAI_API_KEY
+    - OPENAI_BASE_URL
+    - OPENAI_ORG_ID
+    - OPENAI_PROJECT_ID
+    terraform:
+    - openai/openai
+    - openai_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://developers.openai.com/api/docs/changelog
+      checked: '2026-11-13'
+      note: 'API product. Changelog Oct 5: "Admins of eligible organizations can now accept the standard Business Associate Agreement (BAA) and enable HIPAA compliance support for their organization." Eligibility gated; not all endpoints covered.'
+    zero_retention:
+      value: on_request
+      source_url: https://developers.openai.com/api/docs/guides/your-data
+      checked: '2026-11-13'
+      note: '"Currently, these controls are subject to prior approval by OpenAI and acceptance of additional requirements." Storage-based features (Files, Assistants, Batches, fine-tuning etc.) are not ZDR eligible.'
+    default_retention:
+      value: up to 30 days (abuse monitoring logs); application state for stateful features until deleted
+      source_url: https://developers.openai.com/api/docs/guides/your-data
+      checked: '2026-11-13'
+      note: '"By default, abuse monitoring logs are generated for all API feature usage and retained for up to 30 days, unless longer retention is required by law"'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://developers.openai.com/api/docs/guides/your-data
+      checked: '2026-11-13'
+      note: '"As of March 1, 2023, data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us)."'
+    regions:
+      value:
+      - global (default, no residency)
+      - United States
+      - Europe (EEA + Switzerland)
+      - United Kingdom
+      - Canada
+      - Australia
+      - Japan
+      - India
+      - Singapore
+      - South Korea
+      - United Arab Emirates
+      source_url: https://developers.openai.com/api/docs/guides/data-residency
+      checked: '2026-11-13'
+      note: Support-by-region table lists us/eu/gb/ca/au/jp/in/sg/kr/ae.api.openai.com. "Support for regional storage does not imply support for regional processing." Data residency is per-project, eligibility and model limits apply.
+    canada_region:
+      value: storage_only
+      source_url: https://developers.openai.com/api/docs/guides/data-residency
+      checked: '2026-11-13'
+      note: 'Support by region table: "Canada ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".'
+    subprocessor_page:
+      value: https://openai.com/policies/sub-processor-list/
+      source_url: https://developers.openai.com/api/docs/guides/data-residency
+      checked: '2026-11-13'
+      note: Data residency page links "https://openai.com/policies/sub-processor-list/" under "OpenAI uses sub-processors to provide its services." The list page itself returned HTTP 403 to automated fetch, contents not verified.
+- id: azure-openai
+  name: Azure OpenAI / Azure AI Foundry
+  category: llm
+  detect:
+    packages:
+      python:
+      - openai
+      - azure-ai-inference
+      - azure-ai-projects
+      npm:
+      - openai
+      - '@azure/openai'
+      - '@azure-rest/ai-inference'
+    imports:
+    - from openai import AzureOpenAI
+    - AzureOpenAI
+    - azure.ai.inference
+    - azure.ai.projects
+    - '@azure/openai'
+    hosts:
+    - '*.openai.azure.com'
+    - '*.services.ai.azure.com'
+    - '*.cognitiveservices.azure.com'
+    env:
+    - AZURE_OPENAI_API_KEY
+    - AZURE_OPENAI_ENDPOINT
+    - OPENAI_API_VERSION
+    - AZURE_OPENAI_AD_TOKEN
+    terraform:
+    - azurerm_cognitive_account
+    - azurerm_cognitive_deployment
+    - azurerm_ai_foundry
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech
+      checked: '2026-11-13'
+      note: Microsoft says "The Microsoft HIPAA Business Associate Agreement is available through the Microsoft Online Services Data Protection Addendum by default" for in-scope services, but the per-service in-scope list (Azure Compliance Offerings appendix on servicetrust.microsoft.com) could not be opened, so Azure OpenAI/Foundry coverage is unconfirmed.
+    zero_retention:
+      value: on_request
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring
+      checked: '2026-11-13'
+      note: '"Microsoft allows customers who meet additional Limited Access eligibility criteria to apply to modify abuse monitoring by completing this form." Modified abuse monitoring, not a named ZDR; stateful features (Responses API, Assistants threads, stored completions, files) still persist data.'
+    default_retention:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
+      checked: '2026-11-13'
+      note: Pages describe an abuse monitoring data store where flagged "prompts and completions are stored for human review" but state no retention period. Stateful features store data until customer deletes it.
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
+      checked: '2026-11-13'
+      note: '"prompts and completions are not used to train, retrain, or improve the base models." Customer data "are NOT used to train any generative AI foundation models without your permission or instruction."'
+    regions:
+      value:
+      - australiaeast
+      - brazilsouth
+      - canadacentral
+      - canadaeast
+      - centralus
+      - eastus
+      - eastus2
+      - francecentral
+      - germanywestcentral
+      - italynorth
+      - japaneast
+      - japanwest
+      - koreacentral
+      - northcentralus
+      - northeurope
+      - norwayeast
+      - polandcentral
+      - southafricanorth
+      - southcentralus
+      - southeastasia
+      - southindia
+      - spaincentral
+      - swedencentral
+      - switzerlandnorth
+      - switzerlandwest
+      - uaenorth
+      - uksouth
+      - ukwest
+      - westcentralus
+      - westeurope
+      - westus
+      - westus2
+      - westus3
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+      checked: '2026-11-13'
+      note: 'Region columns from availability tables (varies by model and deployment type). "Global types: Might be processed in any Azure region where the model is deployed"; Data Zone types process within US, EU or APAC zone.'
+    canada_region:
+      value: 'yes'
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+      checked: '2026-11-13'
+      note: 'Standard/Regional table lists canadaeast (e.g. gpt-4o 2024-11-20, gpt-4.1-mini): "Standard/Regional types: Processed in the region associated with your deployment". Data at rest "within the same geography as the resource" per data-privacy page. Global/DataZone deployments process outside Canada.'
+    subprocessor_page:
+      value: https://go.microsoft.com/fwlink/?linkid=2096306
+      source_url: https://www.microsoft.com/en-us/trust-center/privacy/data-access
+      checked: '2026-11-13'
+      note: 'Trust Center data-access page links the list: "This list is applicable for all Microsoft Online Services governed by the Microsoft Data Protection Addendum." Link target (Service Trust Portal) is JS-rendered, contents not verified.'
+- id: anthropic
+  name: Anthropic API
+  category: llm
+  detect:
+    packages:
+      python:
+      - anthropic
+      npm:
+      - '@anthropic-ai/sdk'
+    imports:
+    - anthropic
+    - from anthropic
+    - import Anthropic
+    - '@anthropic-ai/sdk'
+    hosts:
+    - api.anthropic.com
+    env:
+    - ANTHROPIC_API_KEY
+    - ANTHROPIC_BASE_URL
+    - ANTHROPIC_AUTH_TOKEN
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers
+      checked: '2026-11-13'
+      note: '"Anthropic provides a BAA covering our HIPAA-ready services, such as use of our first-party API, Claude in Microsoft Foundry, or Enterprise plans." Not all API features are covered; see Implementation Guide.'
+    zero_retention:
+      value: on_request
+      source_url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+      checked: '2026-11-13'
+      note: '"To request ZDR for your organization, contact the Anthropic sales team." ZDR is enabled per organization; Covered Models require 30-day retention and are not available with ZDR unless authorized.'
+    default_retention:
+      value: 30 days (flagged content up to 2 years)
+      source_url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+      checked: '2026-11-13'
+      note: '"For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation, except" (Files API, ZDR, Usage Policy enforcement, law). Flagged: "may retain inputs and outputs for up to 2 years" (api-and-data-retention doc).'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+      checked: '2026-11-13'
+      note: '"By default, we will not use your inputs or outputs from our commercial products (e.g. Claude for Work, Anthropic API, Claude Gov, etc.) to train our models." Explicit feedback or opt-in excepted.'
+    regions:
+      value:
+      - United States
+      - Europe
+      - Asia
+      - Australia
+      source_url: https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers
+      checked: '2026-11-13'
+      note: '"By default, we may route customer traffic to select countries in the US, Europe, Asia and Australia" and "Note that data is stored in the US." inference_geo "us" restricts inference to US; workspace geo "us" is the only storage option.'
+    canada_region:
+      value: 'no'
+      source_url: https://platform.claude.com/docs/en/manage-claude/data-residency
+      checked: '2026-11-13'
+      note: Inference geo values are only "global" and "us"; "Currently, \"us\" is the only available workspace geo." Privacy center lists routing countries in US, Europe, Asia, Australia; storage in US. No Canada option.
+    subprocessor_page:
+      value: https://trust.anthropic.com/subprocessors
+      source_url: https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers
+      checked: '2026-11-13'
+      note: '"Anthropic utilizes multiple cloud service providers to process customer data, as documented in our Subprocessor list" (links trust.anthropic.com/subprocessors). Page is JS-rendered, contents not verified.'
+- id: aws-bedrock
+  name: AWS Bedrock
+  category: llm
+  detect:
+    packages:
+      python:
+      - boto3
+      - langchain-aws
+      npm:
+      - '@aws-sdk/client-bedrock-runtime'
+      - '@aws-sdk/client-bedrock'
+    imports:
+    - bedrock-runtime
+    - BedrockRuntimeClient
+    - '@aws-sdk/client-bedrock-runtime'
+    - langchain_aws
+    hosts:
+    - bedrock-runtime.*.amazonaws.com
+    - bedrock.*.amazonaws.com
+    - bedrock-agent-runtime.*.amazonaws.com
+    env:
+    - AWS_BEARER_TOKEN_BEDROCK
+    - AWS_REGION
+    - AWS_ACCESS_KEY_ID
+    - AWS_SECRET_ACCESS_KEY
+    - AWS_PROFILE
+    terraform:
+    - aws_bedrock_
+    - aws_bedrockagent_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://aws.amazon.com/compliance/hipaa-compliance/
+      checked: '2026-11-13'
+      note: '"To review, accept, and manage the status of the BAA for your account, sign in to AWS Artifact in the AWS Management Console." Amazon Bedrock appears on https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13).'
+    zero_retention:
+      value: available
+      source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+      checked: '2026-11-13'
+      note: 'Mode "none": "Zero data retention. No request or response data is written to durable storage by AWS or shared with the model provider." Models that require retention need per-account ZDR approval via AWS account team.'
+    default_retention:
+      value: 'model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fable 5.x all traffic)'
+      source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html
+      checked: '2026-11-13'
+      note: '"Amazon Bedrock uses a zero operator access (ZOA) data security model, subject to the model-specific abuse and CSAM detection detailed below." Listed: OpenAI models flagged traffic and Claude Fable 5.x all traffic "for up to 30 days".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://aws.amazon.com/bedrock/faqs/
+      checked: '2026-11-13'
+      note: '"No, AWS and the third-party model providers will not use any inputs to or outputs from Amazon Bedrock to train Amazon Nova, Amazon Titan, or any third-party models."'
+    regions:
+      value:
+      - us-east-1
+      - us-east-2
+      - us-west-2
+      - ca-central-1
+      - sa-east-1
+      - eu-central-1
+      - eu-central-2
+      - eu-north-1
+      - eu-south-1
+      - eu-south-2
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-south-1
+      - ap-south-2
+      - ap-southeast-1
+      - ap-southeast-2
+      - us-gov-east-1
+      - us-gov-west-1
+      source_url: https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+      checked: '2026-11-13'
+      note: bedrock-runtime endpoints listed in the general reference. Model availability varies by region; cross-Region inference profiles route requests to other Regions.
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+      checked: '2026-11-13'
+      note: '"Canada (Central) ca-central-1 bedrock-runtime.ca-central-1.amazonaws.com". AWS Data Privacy FAQ: "We will not move or replicate your content outside of your chosen AWS Region(s) without your agreement." Cross-Region inference profiles process outside Canada.'
+    subprocessor_page:
+      value: https://aws.amazon.com/compliance/sub-processors/
+      source_url: https://aws.amazon.com/compliance/sub-processors/
+      checked: '2026-11-13'
+      note: '"This page provides information about the sub-processors that AWS has engaged in accordance with the AWS Data Processing Addendum (AWS DPA)"'
+- id: google-vertex-ai
+  name: Google Vertex AI Gemini
+  category: llm
+  detect:
+    packages:
+      python:
+      - google-genai
+      - google-cloud-aiplatform
+      npm:
+      - '@google/genai'
+      - '@google-cloud/vertexai'
+    imports:
+    - from google import genai
+    - vertexai
+    - google.cloud.aiplatform
+    - '@google/genai'
+    - '@google-cloud/vertexai'
+    hosts:
+    - aiplatform.googleapis.com
+    - '*-aiplatform.googleapis.com'
+    env:
+    - GOOGLE_GENAI_USE_VERTEXAI
+    - GOOGLE_CLOUD_PROJECT
+    - GOOGLE_CLOUD_LOCATION
+    - GOOGLE_APPLICATION_CREDENTIALS
+    terraform:
+    - google_vertex_ai_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: '"The Google Cloud BAA includes Google Cloud''s entire infrastructure ... and the following products:" list includes "Generative AI on Agent Platform" (Vertex AI was renamed Gemini Enterprise Agent Platform).'
+    zero_retention:
+      value: available
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention
+      checked: '2026-11-13'
+      note: '"To achieve zero data retention, customers must take specific actions within each of these areas" (disable caching, avoid grounding/session resumption, abuse-logging exemption). "Zero data retention may not be possible when using some Advanced AI features."'
+    default_retention:
+      value: implicit cache up to 24 hours; flagged prompts up to 90 days for abuse review (online-ToS customers)
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring
+      checked: '2026-11-13'
+      note: 'Flagged prompts: "This data is stored securely for up to 90 days in the same region or multi-region selected by the customer". Cache: "It''s deleted no later than 24 hours after it''s written." Advanced AI models: all prompts/responses up to 30 days.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Google won''t use your data to train or fine-tune any AI/ML models without your prior permission or instruction. This applies to all managed models on Gemini Enterprise Agent Platform"'
+    regions:
+      value:
+      - global endpoint (no residency)
+      - US multi-region
+      - EU multi-region
+      - Brazil (southamerica-east1)
+      - Canada (northamerica-northeast1)
+      - France (europe-west9)
+      - Germany (europe-west3)
+      - Netherlands (europe-west4)
+      - United Kingdom (europe-west2)
+      - Australia (australia-southeast1)
+      - India (asia-south1)
+      - Japan (asia-northeast1)
+      - Singapore (asia-southeast1)
+      - South Korea (asia-northeast3)
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency
+      checked: '2026-11-13'
+      note: ML processing table columns. "Requests submitted to a global endpoint may be processed in any Google Cloud location around the world, and therefore don't provide any data residency guarantees." Per-model support varies.
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency
+      checked: '2026-11-13'
+      note: ML processing table marks Canada (northamerica-northeast1) Supported for some models only (e.g. gemini-2.5-pro, gemini-2.5-flash, gemini-3.5-flash). "Data stored at rest in the customer selected location remains at rest in that location".
+    subprocessor_page:
+      value: https://cloud.google.com/terms/subprocessors
+      source_url: https://cloud.google.com/terms/subprocessors
+      checked: '2026-11-13'
+      note: '"Google and its affiliates engage the third-party entities in the table below to perform limited activities in connection with the Google Cloud Platform Services."'

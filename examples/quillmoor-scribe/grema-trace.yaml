@@ -1,0 +1,46 @@
+# What Quillmoor (fictional) says it has signed, configured and promised.
+# These are declarations: grema-trace marks anything that relies on them.
+commitments:
+  data_residency: CA          # "stored and processed in Canada" (customer agreement template)
+  ai_zero_retention: true     # "AI vendors keep no copies of visit data"
+  no_training: true           # "visit data is never used to train models"
+vendors:
+  aws:
+    agreement_signed: true    # AWS BAA accepted in AWS Artifact
+  aws-transcribe:
+    agreement_signed: true    # covered by the AWS BAA
+    zero_retention_enabled: true
+    training_opt_out: true    # AI services opt-out policy applied at the organization
+  openai:
+    agreement_signed: true
+    zero_retention_enabled: false   # approved, never switched on
+    training_opt_out: true
+  pinecone:
+    agreement_signed: true
+  sentry:
+    agreement_signed: true
+# The follow-up flag: the scribe flags a visit for clinician follow-up (an assessment about a patient), so the
+# Directive on Automated Decision-Making set (gc-dadm) applies. Declarations, not evidence.
+system:
+  name: Quillmoor follow-up flag
+  impact_level: II            # from the (fictional) Algorithmic Impact Assessment
+  aia_published: true
+  human_involvement: true     # a clinician reviews every flag before acting
+  recourse_options: false     # no patient-facing way to challenge a flag yet
+# Native evaluation (grema-trace evaluate) of the synthetic decision log in data/.
+evaluation:
+  data: data/followup-decisions.csv
+  label: needed_followup      # outcome a clinician recorded later
+  prediction: flagged         # the system's decision
+  positive: "1"
+  group: language             # population groups compared for parity
+  score: score                # drift is measured on this column
+  period: window
+  baseline: reference         # rows from the validation period before release
+  thresholds:
+    accuracy_min: 0.85
+    precision_min: 0.80
+    recall_min: 0.80
+    demographic_parity_diff_max: 0.10
+    disparate_impact_min: 0.80  # the four-fifths rule
+    psi_max: 0.20               # common rule of thumb for a significant shift

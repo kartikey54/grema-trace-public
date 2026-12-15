@@ -1,0 +1,518 @@
+# Curated by hand from the source document; format and sources in docs/question-sets.md.
+# Topics are paraphrases in our own words; the source wording is not reproduced.
+set:
+  id: hscc-ai
+  name: HSCC Third-Party AI Risk and Supply Chain Transparency Guide, Appendix G (AI vendor questions)
+  publisher: Health Sector Coordinating Council (HSCC) Cybersecurity Working Group
+  version: April 2026
+  date: 2026-04
+  url: https://healthsectorcouncil.org/wp-content/uploads/2026/04/AI-Third-Party-Risk-Guide.pdf
+  landing_page: https://healthsectorcouncil.org/ai-cyber-thirdparty/
+  wording: paraphrased
+  reuse: No open licence found; the landing page says all rights reserved. Questions are referenced by their Appendix
+    G number with a short paraphrase in our own words. Read the original wording, including lettered sub-questions,
+    in the source PDF.
+questions:
+- id: '1.1'
+  topic: Problem the AI addresses and fit with strategic goals
+  section: Appendix G section 1, p. 74
+  answerability: policy
+- id: '1.2'
+  topic: Evidence the AI supports the intended outcomes, and the KPIs used
+  section: Appendix G section 1, p. 74
+  answerability: policy
+- id: '1.3'
+  topic: Non-AI alternatives considered and why AI is justified
+  section: Appendix G section 1, p. 74
+  answerability: policy
+- id: '1.4'
+  topic: Workflow and usage pattern the vendor recommends
+  section: Appendix G section 1, p. 74
+  answerability: policy
+- id: '1.5'
+  topic: Comparison with the current workflow and the change effort involved
+  section: Appendix G section 1, p. 75
+  answerability: policy
+- id: '1.6'
+  topic: Preliminary risk class (low to critical) across safety, PHI and regulatory exposure
+  section: Appendix G section 1, p. 75
+  answerability: policy
+- id: '1.7'
+  topic: Stakeholders who must be engaged in the procurement
+  section: Appendix G section 1, p. 75
+  answerability: policy
+- id: '2.1'
+  topic: Whether the service handles PHI, and what kind of model it uses
+  section: Appendix G section 2, p. 75
+  answerability: evidence
+  template: vendor_list
+  inputs:
+  - vendors.evidence
+  - vendors.category
+  - vendors.status
+  - unrecognized
+  categories: &id001
+  - llm
+  - speech
+  - vector
+  - tracing
+- id: '2.2'
+  topic: Signed BAA, its coverage of AI processing, and BAAs with subcontractors
+  section: Appendix G section 2, p. 75
+  answerability: declared
+  template: agreements
+  inputs:
+  - facts.baa_available
+  - declared.agreement_signed
+  - declared.phi
+- id: '2.3'
+  topic: Whether PHI is used to train the model, and how it is anonymised or segregated
+  section: Appendix G section 2, p. 75
+  answerability: evidence
+  template: training
+  inputs:
+  - facts.trains_on_inputs_default
+  - declared.training_opt_out
+  categories: *id001
+- id: '2.4'
+  topic: Use of de-identified data and how de-identification is validated
+  section: Appendix G section 2, p. 76
+  answerability: policy
+- id: '2.5'
+  topic: Evidence of meeting HIPAA, HITECH and state privacy law
+  section: Appendix G section 2, p. 76
+  answerability: policy
+- id: '2.6'
+  topic: Who can access customer data, subcontractors included
+  section: Appendix G section 2, p. 76
+  answerability: evidence
+  template: subprocessors
+  inputs:
+  - vendors.evidence
+  - facts.subprocessor_page
+- id: '2.7'
+  topic: Data residency requirements, how they are enforced, offshore processing
+  section: Appendix G section 2, p. 76
+  answerability: declared
+  template: residency
+  inputs:
+  - commitments.data_residency
+  - vendors.reasons
+  - vendors.regions
+  - facts.canada_region
+- id: '2.8'
+  topic: Handling of data subject rights such as access, deletion and portability
+  section: Appendix G section 2, p. 76
+  answerability: policy
+- id: '2.9'
+  topic: Anonymisation methods and how they are validated
+  section: Appendix G section 2, p. 76
+  answerability: policy
+- id: '2.10'
+  topic: Retention periods for customer data, prompt logs and training data
+  section: Appendix G section 2, p. 76
+  answerability: evidence
+  template: retention
+  inputs:
+  - facts.default_retention
+  - facts.zero_retention
+  - declared.zero_retention_enabled
+  categories: *id001
+- id: '2.11'
+  topic: BAAs in place with any external LLM SaaS provider used
+  section: Appendix G section 2, p. 76
+  answerability: declared
+  template: agreements
+  inputs:
+  - facts.baa_available
+  - declared.agreement_signed
+  categories:
+  - llm
+  - speech
+- id: '2.12'
+  topic: Security frameworks and certifications held (for example SOC 2, HITRUST)
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.13'
+  topic: Existence of an AI-specific privacy policy
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.14'
+  topic: Responsible AI principles and evidence they are followed
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.15'
+  topic: Penetration testing and vulnerability remediation cadence
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.16'
+  topic: Enforcement of multi-factor authentication
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.17'
+  topic: Cyber incident response plan and customer notification
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.18'
+  topic: Audit logging of activity and whether customers can get the logs
+  section: Appendix G section 2, p. 77
+  answerability: policy
+- id: '2.19'
+  topic: Whether data in chat or prompt logs is masked or restricted
+  section: Appendix G section 2, p. 77
+  answerability: evidence
+  template: telemetry
+  inputs:
+  - vendors.evidence
+  - vendors.exposure
+  categories:
+  - tracing
+  - errors
+  - analytics
+  - support
+- id: '2.20'
+  topic: How the product integrates with the EHR and clinical systems
+  section: Appendix G section 2, p. 78
+  answerability: policy
+- id: '2.21'
+  topic: Onboarding, training and support offered
+  section: Appendix G section 2, p. 78
+  answerability: policy
+- id: '2.22'
+  topic: Configurable, role-based user permissions
+  section: Appendix G section 2, p. 78
+  answerability: policy
+- id: '2.23'
+  topic: Warranties and service levels for performance and compliance
+  section: Appendix G section 2, p. 78
+  answerability: policy
+- id: '2.24'
+  topic: Return and destruction of data when the contract ends
+  section: Appendix G section 2, p. 78
+  answerability: policy
+- id: '2.25'
+  topic: Who owns the data and insights derived from it
+  section: Appendix G section 2, p. 78
+  answerability: policy
+- id: '3.1'
+  topic: Vendor process for keeping an inventory of its own AI tools
+  section: Appendix G section 3, p. 78
+  answerability: policy
+- id: '3.2'
+  topic: Customer-facing inventory of AI components and their versions
+  section: Appendix G section 3, p. 79
+  answerability: evidence
+  template: vendor_list
+  inputs:
+  - vendors.evidence
+  - vendors.category
+  - vendors.status
+  - unrecognized
+  categories: *id001
+- id: '3.3'
+  topic: Ownership and accountability assigned for each AI system
+  section: Appendix G section 3, p. 79
+  answerability: policy
+- id: '3.4'
+  topic: Keeping the AI inventory current and notifying customers of changes
+  section: Appendix G section 3, p. 79
+  answerability: evidence
+  template: change_control
+  inputs:
+  - stats.ci_grema_trace
+- id: '3.5'
+  topic: How the model was trained, tested and validated
+  section: Appendix G section 3, p. 79
+  answerability: policy
+- id: '3.6'
+  topic: Sources, provenance and licensing of training data
+  section: Appendix G section 3, p. 79
+  answerability: policy
+- id: '3.7'
+  topic: Quality assurance of training data
+  section: Appendix G section 3, p. 79
+  answerability: policy
+- id: '3.8'
+  topic: Lineage of data from source through to model output
+  section: Appendix G section 3, p. 79
+  answerability: policy
+- id: '3.9'
+  topic: Controls against data poisoning and adversarial inputs
+  section: Appendix G section 3, p. 79
+  answerability: policy
+- id: '3.10'
+  topic: Redaction of PHI or PII before training or processing
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.11'
+  topic: Governance of synthetic data generation
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.12'
+  topic: Assessment and mitigation of bias across demographic groups
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.13'
+  topic: What users can see about how outputs are produced
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.14'
+  topic: Keeping data and outputs accurate over time
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.15'
+  topic: Behaviour and handling when the AI fails or is wrong
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.16'
+  topic: Safety impact level if the product fails
+  section: Appendix G section 3, p. 80
+  answerability: policy
+- id: '3.17'
+  topic: Analysis of impact on patient and user safety
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.18'
+  topic: Clinical or diagnostic decisions made without a human
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.19'
+  topic: Hardening of the AI infrastructure
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.20'
+  topic: Protection against model theft or reverse engineering
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.21'
+  topic: Mitigation of prompt injection and adversarial attacks
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.22'
+  topic: Monitoring for abnormal AI behaviour
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.23'
+  topic: AI security standards the vendor follows
+  section: Appendix G section 3, p. 81
+  answerability: policy
+- id: '3.24'
+  topic: Use of multitenant SaaS generative AI services
+  section: Appendix G section 3, p. 82
+  answerability: evidence
+  template: vendor_list
+  inputs:
+  - vendors.evidence
+  - vendors.category
+  - vendors.status
+  - unrecognized
+  categories:
+  - llm
+  - speech
+- id: '3.25'
+  topic: Sandbox validation of safety and impact before release
+  section: Appendix G section 3, p. 82
+  answerability: policy
+- id: '3.26'
+  topic: Telling users when they are interacting with a chatbot
+  section: Appendix G section 3, p. 82
+  answerability: policy
+- id: '3.27'
+  topic: Periodic or continuous monitoring of AI risk
+  section: Appendix G section 3, p. 82
+  answerability: policy
+- id: '3.28'
+  topic: Internal AI governance framework
+  section: Appendix G section 3, p. 82
+  answerability: policy
+- id: '3.29'
+  topic: Who oversees the model and its underlying data
+  section: Appendix G section 3, p. 82
+  answerability: policy
+- id: '3.30'
+  topic: Model development lifecycle and approval steps
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.31'
+  topic: Model version control and rollback
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.32'
+  topic: Completed risk assessments covering failure modes and harm
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.33'
+  topic: Audit logs for AI processing and outputs
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.34'
+  topic: Monitoring for model drift and degradation
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.35'
+  topic: Meaningful explanations of decisions
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.36'
+  topic: Documentation of model architecture and training
+  section: Appendix G section 3, p. 83
+  answerability: policy
+- id: '3.37'
+  topic: Communicating decision boundaries and confidence
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.38'
+  topic: Finding and fixing model vulnerabilities
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.39'
+  topic: Ways to contest or appeal AI decisions
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.40'
+  topic: FDA medical device obligations
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.41'
+  topic: International rules such as the EU AI Act, MDR and IVDR
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.42'
+  topic: Clinical validation of diagnostic or clinical AI
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.43'
+  topic: HIPAA obligations within AI processing workflows
+  section: Appendix G section 3, p. 84
+  answerability: policy
+- id: '3.44'
+  topic: Quality management system for clinical AI
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.45'
+  topic: Keeping up with changing AI governance requirements
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.46'
+  topic: Impact assessments for high-risk uses
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.47'
+  topic: Channels for reporting AI incidents or failures
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.48'
+  topic: 'Maintenance: patches, upgrades and model updates'
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.49'
+  topic: Uptime and support service levels
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.50'
+  topic: Training staff to use and supervise the AI
+  section: Appendix G section 3, p. 85
+  answerability: policy
+- id: '3.51'
+  topic: Third-party models, APIs or data services used
+  section: Appendix G section 3, p. 85
+  answerability: evidence
+  template: vendor_list
+  inputs:
+  - vendors.evidence
+  - vendors.category
+  - vendors.status
+- id: '3.52'
+  topic: Whether third-party providers are under BAAs
+  section: Appendix G section 3, p. 86
+  answerability: declared
+  template: agreements
+  inputs:
+  - facts.baa_available
+  - declared.agreement_signed
+  - declared.phi
+- id: '3.53'
+  topic: How the vendor assesses and monitors its own vendors
+  section: Appendix G section 3, p. 86
+  answerability: policy
+- id: '3.54'
+  topic: Use of HIC-SCRiM or a similar supply chain risk assessment
+  section: Appendix G section 3, p. 86
+  answerability: policy
+- id: '3.55'
+  topic: How AI service providers are assessed and monitored
+  section: Appendix G section 3, p. 86
+  answerability: evidence
+  template: change_control
+  inputs:
+  - stats.ci_grema_trace
+- id: '3.56'
+  topic: Data sharing agreements governing AI vendor relationships
+  section: Appendix G section 3, p. 86
+  answerability: declared
+  template: agreements
+  inputs:
+  - facts.baa_available
+  - declared.agreement_signed
+  categories: *id001
+- id: '3.57'
+  topic: Validating the performance and security of third-party models
+  section: Appendix G section 3, p. 86
+  answerability: policy
+- id: '3.58'
+  topic: Contingency plans if an AI service is disrupted
+  section: Appendix G section 3, p. 86
+  answerability: policy
+- id: '3.59'
+  topic: Named contact for AI governance
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.60'
+  topic: Putting AI ethics principles into practice and monitoring them
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.61'
+  topic: Intended and prohibited uses in healthcare
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.62'
+  topic: Human oversight of AI-influenced decisions
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.63'
+  topic: AI ethics board or review process
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.64'
+  topic: Disclosure of generative AI or LLM use
+  section: Appendix G section 3, p. 87
+  answerability: evidence
+  template: vendor_list
+  inputs:
+  - vendors.evidence
+  - vendors.category
+  - vendors.status
+  - unrecognized
+  categories:
+  - llm
+  - speech
+- id: '3.65'
+  topic: Indemnification for harm caused by AI outputs or errors
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.66'
+  topic: Warranties covering performance and compliance
+  section: Appendix G section 3, p. 87
+  answerability: policy
+- id: '3.67'
+  topic: Retention and destruction of data after termination
+  section: Appendix G section 3, p. 88
+  answerability: policy
+- id: '3.68'
+  topic: Liability for harmful clinical recommendations
+  section: Appendix G section 3, p. 88
+  answerability: policy
+- id: '3.69'
+  topic: Ownership of data and derived insights
+  section: Appendix G section 3, p. 88
+  answerability: policy

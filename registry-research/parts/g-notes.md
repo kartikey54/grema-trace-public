@@ -1,0 +1,13 @@
+# Vendor notes (part g), checked 2026-11-13
+
+- **LogRocket**: SaaS terms forbid sending health/medical info ("Customer agrees that it will not provide any Sensitive Data to LogRocket"); marketing says "Compliant with GDPR, CCPA, HIPAA" but no SaaS BAA found. Pricing page tags only the self-hosted (Enterprise) deployment with HIPAA/HITRUST/BAA. SaaS hosted in US only. Galileo AI calls OpenAI, Google, Anthropic APIs; LogRocket says it does not train on customer data, but terms allow anonymized/de-identified data use for product improvement. Trust center (cpq.logrocket.com/trust) is email-gated.
+- **Google Analytics 4**: Google explicitly "does not offer Business Associate Agreements in connection with this service" and says HIPAA-regulated entities must not expose PHI to Google; authenticated pages and unauthenticated health-care-service pages are "likely to be HIPAA-covered" and should not be tagged. No data residency; retention setting (2/14 months, 360 up to 50) does not affect aggregated reports. Subprocessor list is the shared Google Ads/measurement list.
+- **Intercom**: BAA only on Expert plan (top tier); ePHI prohibited without signed BAA. Regions US / EU (Dublin) / AU (Sydney); AU workspaces still send AI processing (Bedrock) to the USA. Fin fine-tuning on anonymized customer data with opt-out per security page, but same page also says Fin trains only on approved knowledge: ambiguous, recorded as opt_out. DPA: deletion within 30 days of request, 180 days post-termination, backups 14 days after.
+- **Zendesk**: BAA ("Healthcare Agreement") requires Advanced Compliance add-on (or Suite Professional/Enterprise that includes it); coverage limited to listed Covered Services; EAPs and Marketplace apps excluded; Contact Center needs a separate BAA with AWS. Regional hosting needs Data Center Location add-on; without it Zendesk makes no location commitment; secondary data and some products (WFM, QA, Ultimate) not covered. Canada is not a hosting region, though Contact Center subprocessors (AWS, MongoDB) list Canada among locations. AI model training on Service Data by default with opt-out via support.
+
+## Facts not verified
+- logrocket.baa_available: no BAA statement for SaaS; terms contradict PHI use.
+- logrocket.zero_retention / default_retention: retention is plan-specific and only visible in-app.
+- logrocket.subprocessor_page: no public list found (privacy policy, terms, GDPR doc, docs index checked).
+- google-analytics.zero_retention, trains_on_inputs_default, regions, canada_region: not stated on Google pages opened.
+- intercom.zero_retention, zendesk.zero_retention: no no-retention option documented.

@@ -1,0 +1,234 @@
+- id: posthog
+  name: PostHog Cloud
+  category: analytics
+  detect:
+    packages: {python: [posthog], npm: [posthog-js, posthog-node]}
+    imports: ["posthog", "from posthog", "import posthog", "posthog-js", "posthog-node"]
+    hosts: ["us.i.posthog.com", "eu.i.posthog.com", "app.posthog.com", "us.posthog.com", "eu.posthog.com", "us-assets.i.posthog.com", "eu-assets.i.posthog.com"]
+    env: ["POSTHOG_API_KEY", "POSTHOG_HOST", "NEXT_PUBLIC_POSTHOG_KEY", "NEXT_PUBLIC_POSTHOG_HOST"]
+    terraform: []
+    k8s_images: ["posthog/posthog"]
+  facts:
+    baa_available:
+      value: "yes"
+      source_url: "https://posthog.com/docs/privacy/hipaa-compliance"
+      checked: "2026-11-13"
+      note: "Cloud only, and only with the Boost, Scale or Enterprise platform package (custom BAA Enterprise only). Quote: \"BAAs are only available to users with a platform package for our standard BAA\". PostHog AI and managed reverse proxy are not covered by BAA."
+    zero_retention:
+      value: "unknown"
+      source_url: "https://posthog.com/docs/data/events-retention"
+      checked: "2026-11-13"
+      note: "No no-retention mode described; retention window is customizable on paid plans but expired events are not deleted immediately: \"we do not automatically delete events as soon as they expire\"."
+    default_retention:
+      value: "Events: 1 year (Free); 2 years for paid plans started on/after 2026-11-05 (legacy paid plans 7 years); person profiles kept until deleted"
+      source_url: "https://posthog.com/docs/data/events-retention"
+      checked: "2026-11-13"
+      note: "\"All projects on the Free plan have a 1-year retention period.\" and \"These retention periods apply to organizations that start a paid plan on or after November 5, 2026\". Session replay and AI events have separate rules."
+    trains_on_inputs_default:
+      value: "opt_out"
+      source_url: "https://posthog.com/docs/posthog-ai/faq"
+      checked: "2026-11-13"
+      note: "\"PostHog does train its own models on anonymized data.\" Disable via org setting \"Enable AI training on anonymized data\". FAQ does not state per-region defaults; see notes file."
+    regions:
+      value: ["US", "EU (Germany, Frankfurt)"]
+      source_url: "https://posthog.com/subprocessors"
+      checked: "2026-11-13"
+      note: "AWS cloud storage location: \"USA (PostHog US Cloud) or Germany (PostHog EU Cloud)\". Cloudflare edge transit is global."
+    canada_region:
+      value: "no"
+      source_url: "https://posthog.com/subprocessors"
+      checked: "2026-11-13"
+      note: "Only two cloud regions listed for storage: \"USA (PostHog US Cloud) or Germany (PostHog EU Cloud)\". GDPR docs page likewise names only US and EU."
+    subprocessor_page:
+      value: "https://posthog.com/subprocessors"
+      source_url: "https://posthog.com/subprocessors"
+      checked: "2026-11-13"
+      note: "\"The table below identifies PostHog's Subprocessors, details the nature and purpose of their services, and location of the processing.\" Last updated November 6, 2026."
+
+- id: mixpanel
+  name: Mixpanel
+  category: analytics
+  detect:
+    packages: {python: [mixpanel], npm: [mixpanel-browser, mixpanel]}
+    imports: ["mixpanel", "from mixpanel", "import mixpanel", "mixpanel-browser"]
+    hosts: ["api.mixpanel.com", "api-js.mixpanel.com", "api-eu.mixpanel.com", "api-in.mixpanel.com", "cdn.mxpnl.com"]
+    env: ["MIXPANEL_TOKEN", "MIXPANEL_PROJECT_TOKEN"]
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "enterprise_only"
+      source_url: "https://mixpanel.com/pricing/"
+      checked: "2026-11-13"
+      note: "Pricing table: \"HIPAA compliance tools (Including BAAs): Free - Not available; Growth - Not available; Enterprise - Available.\""
+    zero_retention:
+      value: "unknown"
+      source_url: "https://mixpanel.com/legal/ai-compliance/"
+      checked: "2026-11-13"
+      note: "No no-retention option for analytics data found. ZDR applies only to LLM providers behind AI features: \"Mixpanel has implemented Zero-Data-Retention (ZDR) protocols with the LLMs that power Mixpanel AI.\""
+    default_retention:
+      value: "Events: 2 years (5 years for projects created before 2025-09-01); session replays 30 days"
+      source_url: "https://docs.mixpanel.com/docs/privacy/gdpr-compliance"
+      checked: "2026-11-13"
+      note: "\"As of September 1, 2025, Mixpanel's event retention period is 2 years.\" Replays \"are stored for 30 days from ingestion date.\" Deleted projects kept 60-90 days."
+    trains_on_inputs_default:
+      value: "no"
+      source_url: "https://mixpanel.com/legal/ai-compliance/"
+      checked: "2026-11-13"
+      note: "\"Your data is not used for model training across customers.\" Gen AI addendum 1.4.2 still lets Mixpanel use de-identified AI Inputs/Outputs to improve AI Features (no LLM training)."
+    regions:
+      value: ["US", "EU (Netherlands, Finland, Belgium, Germany)", "India"]
+      source_url: "https://mixpanel.com/legal/subprocessor-list/"
+      checked: "2026-11-13"
+      note: "GCP hosting \"USA, EU (Netherlands, Finland, Belgium, Germany), or India\" per customer selection. AI features may process outside EU/India, including US."
+    canada_region:
+      value: "no"
+      source_url: "https://mixpanel.com/legal/subprocessor-list/"
+      checked: "2026-11-13"
+      note: "Hosting locations listed are only \"USA, EU (Netherlands, Finland, Belgium, Germany), or India\"; Canada not listed."
+    subprocessor_page:
+      value: "https://mixpanel.com/legal/subprocessor-list/"
+      source_url: "https://mixpanel.com/legal/subprocessor-list/"
+      checked: "2026-11-13"
+      note: "\"This Subprocessor List is effective as of October 21, 2026.\" Includes Anthropic, OpenAI, Google Vertex AI for AI features."
+
+- id: amplitude
+  name: Amplitude
+  category: analytics
+  detect:
+    packages: {python: [amplitude-analytics], npm: ["@amplitude/analytics-browser", "@amplitude/analytics-node", "amplitude-js"]}
+    imports: ["amplitude", "from amplitude", "@amplitude/analytics-browser", "@amplitude/analytics-node", "amplitude-js"]
+    hosts: ["api2.amplitude.com", "api.amplitude.com", "api.eu.amplitude.com", "cdn.amplitude.com"]
+    env: ["AMPLITUDE_API_KEY", "AMPLITUDE_SECRET_KEY"]
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "yes"
+      source_url: "https://amplitude.com/pricing"
+      checked: "2026-11-13"
+      note: "Growth and Enterprise plans only: \"Amplitude can enter a Business Associate Agreement (BAA) with customers on Growth and Enterprise plans\" and \"A BAA is not available on Free or Plus plans.\""
+    zero_retention:
+      value: "unknown"
+      source_url: "https://amplitude.com/security-and-privacy"
+      checked: "2026-11-13"
+      note: "Event retention configurable via TTL: \"Control how long event data lives in your Amplitude instance with our Time to Live functionality.\" No no-retention option stated. ZDR applies only to LLMs behind AI Agents."
+    default_retention:
+      value: "Plan-based: 1 year Free, 2 years Plus, 7 years Growth and Enterprise"
+      source_url: "https://amplitude.com/docs/admin/billing-use/plans-and-billing"
+      checked: "2026-11-13"
+      note: "Plans table rows: \"Free | 1 year\", \"Plus | 2 years\", \"Growth | 7 years\", \"Enterprise | 7 years\". Pricing page also says Enterprise has custom data retention."
+    trains_on_inputs_default:
+      value: "unknown"
+      source_url: "https://amplitude.com/docs/amplitude-ai/privacy-and-security"
+      checked: "2026-11-13"
+      note: "Statements found are narrow: \"never train third-party models on customer data\" and AI partners are contractually barred. No clear statement on Amplitude training its own models on customer data."
+    regions:
+      value: ["US", "EU (Frankfurt, Germany)"]
+      source_url: "https://amplitude.com/security-and-privacy"
+      checked: "2026-11-13"
+      note: "\"Amplitude uses AWS-hosted data centers in the United States and Frankfurt, Germany.\""
+    canada_region:
+      value: "no"
+      source_url: "https://amplitude.com/security-and-privacy"
+      checked: "2026-11-13"
+      note: "Only listed data centers: \"AWS-hosted data centers in the United States and Frankfurt, Germany.\" Amplitude Canada Limited on subprocessor list is remote-access support only, not hosting."
+    subprocessor_page:
+      value: "https://amplitude.com/subprocessor-list"
+      source_url: "https://amplitude.com/subprocessor-list"
+      checked: "2026-11-13"
+      note: "\"Amplitude may use Subprocessors to Process Customer Data in its provision of the Amplitude Services.\" Security page says full list is also in DPA Schedule B."
+
+- id: segment
+  name: Segment by Twilio
+  category: analytics
+  detect:
+    packages: {python: [segment-analytics-python, analytics-python], npm: ["@segment/analytics-next", "@segment/analytics-node", "analytics-node"]}
+    imports: ["segment.analytics", "import analytics", "@segment/analytics-next", "@segment/analytics-node", "analytics-node"]
+    hosts: ["api.segment.io", "cdn.segment.com", "cdn.segment.io", "events.eu1.segmentapis.com", "cdn.eu1.segmentcdn.com"]
+    env: ["SEGMENT_WRITE_KEY"]
+    terraform: ["segmentio/segment", "segment_"]
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "enterprise_only"
+      source_url: "https://www.twilio.com/docs/segment/privacy/hipaa-eligible-segment"
+      checked: "2026-11-13"
+      note: "Business Tier (top tier) only: \"Twilio BAAs are available to customers on a Business Tier plan.\" Products used must be on Twilio's HIPAA Eligible Products list."
+    zero_retention:
+      value: "unknown"
+      source_url: "https://www.twilio.com/docs/segment/privacy/data-retention-policy"
+      checked: "2026-11-13"
+      note: "Selectable archive retention options are 30, 90, 180, 365 days and 3 years; no zero option stated. \"Segment recommends keeping your data for at least 30 days to enable replays of your data.\""
+    default_retention:
+      value: "Archive events: 3 years Business, 365 days Team, 180 days Free"
+      source_url: "https://www.twilio.com/docs/segment/privacy/data-retention-policy"
+      checked: "2026-11-13"
+      note: "\"The default data retention period for each of the data types is as follows:\" Business 3 years, Team 365 days, Free 180 days. \"Segment no longer supports unlimited data retention.\""
+    trains_on_inputs_default:
+      value: "no"
+      source_url: "https://www.twilio.com/en-us/legal/ai-terms/predictive-generative-ai-features"
+      checked: "2026-11-13"
+      note: "Scope is AI/ML feature content. Sec 4.1(b): not used to train other AI/ML Features \"without Customer's acceptance of or agreement to supplemental terms\". 4.1(a)(iv) allows training solely for Customer's benefit."
+    regions:
+      value: ["US (Oregon)", "EU (Dublin, Ireland)"]
+      source_url: "https://www.twilio.com/docs/segment/guides/regional-segment"
+      checked: "2026-11-13"
+      note: "\"By default, new workspaces use U.S. infrastructure (based in Oregon).\" EU workspaces ingest via Dublin; \"Only EU workspaces store data exclusively in the EU.\""
+    canada_region:
+      value: "no"
+      source_url: "https://www.twilio.com/docs/segment/guides/regional-segment"
+      checked: "2026-11-13"
+      note: "Only US West and EU West regions offered; \"Expansion of Regional Segment beyond the EU is under evaluation by Segment Product and R&D.\""
+    subprocessor_page:
+      value: "https://www.twilio.com/en-us/legal/sub-processors"
+      source_url: "https://www.twilio.com/en-us/legal/sub-processors"
+      checked: "2026-11-13"
+      note: "Twilio-wide list covering Segment: \"Twilio uses the third party companies below (each, a \"sub-processor\") to process personal data.\" Last updated September 2026."
+
+- id: fullstory
+  name: FullStory
+  category: analytics
+  detect:
+    packages: {python: [], npm: ["@fullstory/browser", "@fullstory/snippet"]}
+    imports: ["@fullstory/browser", "@fullstory/snippet", "FullStory"]
+    hosts: ["edge.fullstory.com", "rs.fullstory.com", "api.fullstory.com", "edge.eu1.fullstory.com", "rs.eu1.fullstory.com", "api.eu1.fullstory.com"]
+    env: ["FULLSTORY_API_KEY", "FULLSTORY_ORG_ID"]
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open vendor page: fullstory.com and help.fullstory.com resolve to 0.0.0.0 on this network (local DNS blocklist). Candidate page: help.fullstory.com/hc/en-us/articles/17635706856599."
+    zero_retention:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open any fullstory.com page (local DNS block); no retention page verified."
+    default_retention:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open any fullstory.com page (local DNS block); no retention page verified."
+    trains_on_inputs_default:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open any fullstory.com page (local DNS block); no AI/ML training statement verified."
+    regions:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open vendor page (local DNS block). Candidate page: help.fullstory.com/hc/en-us/articles/8901113940375 (Fullstory Data Residency)."
+    canada_region:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open vendor data residency page (local DNS block)."
+    subprocessor_page:
+      value: "unknown"
+      source_url: ""
+      checked: "2026-11-13"
+      note: "Could not open vendor page (local DNS block). Candidate page from search: www.fullstory.com/legal/subprocessor-list/ (not verified)."

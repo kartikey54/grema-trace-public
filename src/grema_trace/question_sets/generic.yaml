@@ -1,0 +1,67 @@
+# The original ten generic AI due-diligence questions, written for grema-trace.
+# Format: docs/question-sets.md. "template" picks the answer builder in answers.py;
+# optional "categories" filters vendors.
+set:
+  id: generic
+  name: Generic AI vendor due-diligence questions
+  publisher: grema-trace
+  version: "1.0"
+  date: "2026-11"
+  url: https://github.com/kartikey54/grema-trace-public/blob/main/docs/question-sets.md
+  reuse: Written for grema-trace; Apache-2.0 like the rest of the repository.
+questions:
+  - id: ai-vendors
+    topic: Which third-party AI services process customer or patient data?
+    answerability: evidence
+    template: vendor_list
+    inputs: [vendors.evidence, vendors.category, vendors.status, unrecognized]
+    categories: [llm, speech, vector, tracing]
+  - id: other-vendors
+    topic: Which other third parties receive application data (cloud, error tracking, analytics, support)?
+    answerability: evidence
+    template: vendor_list
+    inputs: [vendors.evidence, vendors.category, vendors.status]
+    categories: [errors, analytics, support, cloud, other]
+  - id: locations
+    topic: Where is data stored and processed, by vendor?
+    answerability: evidence
+    template: locations
+    inputs: [vendors.regions, facts.regions, facts.canada_region, declared.region]
+  - id: residency
+    topic: Does any data leave the country or region you have committed to?
+    answerability: declared
+    template: residency
+    inputs: [commitments.data_residency, vendors.reasons, facts.canada_region]
+  - id: agreements
+    topic: Under what agreement (for example a BAA or DPA) does each vendor process data?
+    answerability: evidence
+    template: agreements
+    inputs: [facts.baa_available, declared.agreement_signed, declared.phi]
+  - id: training
+    topic: Is customer or patient data used to train AI models?
+    answerability: evidence
+    template: training
+    inputs: [facts.trains_on_inputs_default, declared.training_opt_out]
+    categories: [llm, speech, vector, tracing]
+  - id: retention
+    topic: How long do AI vendors retain inputs and outputs, and is zero data retention enabled?
+    answerability: evidence
+    template: retention
+    inputs: [facts.default_retention, facts.zero_retention, declared.zero_retention_enabled]
+    categories: [llm, speech, vector, tracing]
+  - id: subprocessors
+    topic: Which sub-processors do you use, and where are their own sub-processor lists published?
+    answerability: evidence
+    template: subprocessors
+    inputs: [vendors.evidence, facts.subprocessor_page]
+  - id: telemetry
+    topic: Could patient data reach logging, tracing, error tracking, analytics or support tools?
+    answerability: evidence
+    template: telemetry
+    inputs: [vendors.evidence, vendors.exposure]
+    categories: [tracing, errors, analytics, support]
+  - id: change-control
+    topic: How are new AI vendors approved, and how would you notice an unapproved one?
+    answerability: evidence
+    template: change_control
+    inputs: [stats.ci_grema_trace]

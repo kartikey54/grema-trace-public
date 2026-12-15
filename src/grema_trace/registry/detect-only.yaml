@@ -1,0 +1,8 @@
+# DETECT-ONLY entries: vendors seen in real repositories (docs/recall-eval-2026-11.md) that the
+# researched registry (vendors.yaml) does not cover yet. They exist so a register names these vendors
+# instead of silently dropping them. Every fact is "unknown" with no source: status is always at
+# best "verify" (rule REG-1) and nothing here is a researched claim. Replace an entry with a sourced
+# one in vendors.yaml when it is researched (docs/registry-gaps.md).
+# `providers` is the framework provider name; it is merged into detect like detect-extras.yaml.
+# All previously listed vendors now have researched entries in vendors.yaml (registry-batch2).
+[]

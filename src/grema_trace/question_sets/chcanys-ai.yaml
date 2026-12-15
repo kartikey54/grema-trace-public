@@ -1,0 +1,176 @@
+# Curated by hand from the source document; format and sources in docs/question-sets.md.
+# Topics are paraphrases in our own words; the source wording is not reproduced.
+set:
+  id: chcanys-ai
+  name: CHCANYS AI Vendor Vetting (questions to ask vendors)
+  publisher: Community Health Care Association of New York State (CHCANYS)
+  version: undated
+  date: undated (retrieved 2026-11)
+  url: https://www.chcanys.org/sites/default/files/AI%20Vendor%20Vetting.pdf
+  landing_page: https://www.chcanys.org/chc-resources/clinical-technology-resources/health-it/artificial-intelligence
+  wording: paraphrased
+  reuse: No licence or copyright notice found on the PDF or page, so reuse terms are undefined. The source has no
+    question numbers; ids here are section initials plus position (DSP.1 is the first Data Security and Privacy
+    question). Topics are paraphrased; read the original in the source PDF.
+questions:
+- id: DSP.1
+  topic: Security and storage of data sent to the AI model
+  section: Data Security and Privacy, p. 1
+  answerability: evidence
+  template: locations
+  inputs:
+  - vendors.regions
+  - facts.regions
+  - facts.canada_region
+  - declared.region
+  categories: &id001
+  - llm
+  - speech
+  - vector
+  - tracing
+- id: DSP.2
+  topic: Security and storage of the outputs it produces
+  section: Data Security and Privacy, p. 1
+  answerability: policy
+- id: DSP.3
+  topic: Tracking and storage of flagged data, such as abuse or error reports
+  section: Data Security and Privacy, p. 1
+  answerability: evidence
+  template: retention
+  inputs:
+  - facts.default_retention
+  - facts.zero_retention
+  - declared.zero_retention_enabled
+  categories: *id001
+- id: DSP.4
+  topic: Data retention and deletion policies
+  section: Data Security and Privacy, p. 1
+  answerability: evidence
+  template: retention
+  inputs:
+  - facts.default_retention
+  - facts.zero_retention
+  - declared.zero_retention_enabled
+- id: DSP.5
+  topic: Data governance and ethical guidelines
+  section: Data Security and Privacy, p. 1
+  answerability: policy
+- id: DSP.6
+  topic: Availability of an AI bill of materials
+  section: Data Security and Privacy, p. 1
+  answerability: evidence
+  template: vendor_list
+  inputs:
+  - vendors.evidence
+  - vendors.category
+  - vendors.status
+  - unrecognized
+  categories: *id001
+- id: DSP.7
+  topic: Protection against unauthorised access or misuse
+  section: Data Security and Privacy, p. 1
+  answerability: policy
+- id: DSP.8
+  topic: ISO 42001 certification
+  section: Data Security and Privacy, p. 1
+  answerability: policy
+- id: MPT.1
+  topic: Model type and how explainable its decisions are
+  section: Model Performance and Transparency, p. 1
+  answerability: policy
+- id: MPT.2
+  topic: How recommendations and outputs are explained to users
+  section: Model Performance and Transparency, p. 2
+  answerability: policy
+- id: MPT.3
+  topic: Validation, including clinical validation for the intended users
+  section: Model Performance and Transparency, p. 2
+  answerability: policy
+- id: MPT.4
+  topic: Evidence of clinical effectiveness and outcomes
+  section: Model Performance and Transparency, p. 2
+  answerability: policy
+- id: MPT.5
+  topic: Populations the model was tested on
+  section: Model Performance and Transparency, p. 2
+  answerability: policy
+- id: MPT.6
+  topic: Monitoring, detecting and fixing bias
+  section: Model Performance and Transparency, p. 2
+  answerability: policy
+- id: MPT.7
+  topic: Known limitations, drift checks and how often real-world testing happens
+  section: Model Performance and Transparency, p. 2
+  answerability: policy
+- id: IS.1
+  topic: Integration with existing systems
+  section: Integration and Scalability, p. 2
+  answerability: policy
+- id: IS.2
+  topic: Resources and support needed for deployment
+  section: Integration and Scalability, p. 2
+  answerability: policy
+- id: IS.3
+  topic: Ability to scale with future needs
+  section: Integration and Scalability, p. 2
+  answerability: policy
+- id: TMS.1
+  topic: Retraining schedule and the reasons for retraining
+  section: Training, Maintenance, and Support, p. 2
+  answerability: policy
+- id: TMS.2
+  topic: Checking the AI still works correctly after updates
+  section: Training, Maintenance, and Support, p. 2
+  answerability: policy
+- id: TMS.3
+  topic: Ability to shut down or roll back on malfunction
+  section: Training, Maintenance, and Support, p. 2
+  answerability: policy
+- id: TMS.4
+  topic: Ongoing support, training and maintenance
+  section: Training, Maintenance, and Support, p. 2
+  answerability: policy
+- id: TMS.5
+  topic: Roadmap for future development and updates
+  section: Training, Maintenance, and Support, p. 2
+  answerability: policy
+- id: TMS.6
+  topic: Availability of a trial, pilot or proof of concept
+  section: Training, Maintenance, and Support, p. 2
+  answerability: policy
+- id: EC.1
+  topic: Steps taken to develop and use AI ethically
+  section: Ethics and Compliance, p. 2
+  answerability: policy
+- id: EC.2
+  topic: Alignment with the NIST AI RMF trustworthiness characteristics
+  section: Ethics and Compliance, p. 2
+  answerability: policy
+- id: EC.3
+  topic: Telling patients when AI is used in communication or care
+  section: Ethics and Compliance, p. 2
+  answerability: policy
+- id: EC.4
+  topic: Liability for adverse outcomes
+  section: Ethics and Compliance, p. 2
+  answerability: policy
+- id: EC.5
+  topic: Human oversight and optional human review
+  section: Ethics and Compliance, p. 2
+  answerability: policy
+- id: IR.1
+  topic: Identifying and reporting AI safety incidents
+  section: Incident Response, p. 2
+  answerability: policy
+- id: IR.2
+  topic: Handling model failures or unexpected behaviour
+  section: Incident Response, p. 2
+  answerability: policy
+- id: IR.3
+  topic: Communicating issues to healthcare organisations
+  section: Incident Response, p. 2
+  answerability: policy
+- id: IR.4
+  topic: Root cause analysis and sharing its results
+  section: Incident Response, p. 2
+  answerability: policy

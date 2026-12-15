@@ -1,0 +1,72 @@
+- id: logrocket
+  name: LogRocket
+  category: analytics
+  detect:
+    packages: {python: [], npm: [logrocket, logrocket-react]}
+    imports: ["logrocket", "LogRocket.init", "logrocket-react"]
+    hosts: ["cdn.logrocket.io", "cdn.lr-ingest.io", "r.lr-ingest.io", "api.logrocket.com"]
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available: {value: "unknown", source_url: "https://logrocket.com/terms-and-conditions", checked: "2026-11-13", note: "Terms define Sensitive Data to include \"health or medical information\" (citing HIPAA) and say \"Customer agrees that it will not provide any Sensitive Data to LogRocket.\" No BAA for SaaS found; pricing page only tags self-hosted Healthcare with HIPAA, HITRUST, BAA."}
+    zero_retention: {value: "unknown", source_url: "https://docs.logrocket.com/docs/security", checked: "2026-11-13", note: "Only on-request erasure is documented: \"The request will be carried out by the LogRocket operations team within 24 hours\". No no-retention mode stated."}
+    default_retention: {value: "unknown", source_url: "https://docs.logrocket.com/docs/extended-session-retention", checked: "2026-11-13", note: "Plan-dependent, not published: \"You can check your retention period under Plans in the Settings menu.\" Extended retention: \"Save watched sessions for 1 year.\""}
+    trains_on_inputs_default: {value: "no", source_url: "https://docs.logrocket.com/docs/logrocket-galileo-ai-privacy-faq", checked: "2026-11-13", note: "\"We don't currently train any models using customer data or have any plans to do so.\" Terms still allow use of anonymized/de-identified Customer Data for product improvement."}
+    regions: {value: ["United States"], source_url: "https://docs.logrocket.com/docs/q-a", checked: "2026-11-13", note: "\"For SaaS customers, data is hosted in the United States\". Self-hosted (Enterprise) runs on customer infrastructure."}
+    canada_region: {value: "no", source_url: "https://docs.logrocket.com/docs/q-a", checked: "2026-11-13", note: "SaaS hosting is US only: \"For SaaS customers, data is hosted in the United States\". Self-hosted Enterprise option could be deployed anywhere by the customer."}
+    subprocessor_page: {value: "unknown", source_url: "https://logrocket.com/privacy", checked: "2026-11-13", note: "No public list found in privacy policy, terms, GDPR docs, or docs index; privacy policy only says third parties \"include our web host provider, other SaaS providers\". Trust center is email-gated."}
+- id: google-analytics
+  name: Google Analytics 4
+  category: analytics
+  detect:
+    packages: {python: [google-analytics-data, google-analytics-admin], npm: ["@google-analytics/data", "@google-analytics/admin"]}
+    imports: ["gtag(", "googletagmanager.com/gtag/js", "google.analytics.data", "@google-analytics/data"]
+    hosts: ["www.google-analytics.com", "region1.google-analytics.com", "www.googletagmanager.com", "analyticsdata.googleapis.com"]
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available: {value: "no", source_url: "https://support.google.com/analytics/answer/13297105?hl=en", checked: "2026-11-13", note: "Google \"does not offer Business Associate Agreements in connection with this service.\" HIPAA-regulated entities must not expose to Google any data that may be considered PHI; GA is not for PHI."}
+    zero_retention: {value: "unknown", source_url: "https://support.google.com/analytics/answer/7667196?hl=en", checked: "2026-11-13", note: "Retention options are 2 or 14 months (26/38/50 for 360); no zero-retention option listed, and \"the data retention setting does not affect standard aggregated reports\"."}
+    default_retention: {value: "User-level and event data: configurable 2 or 14 months (360: up to 50 months); aggregated reports not affected", source_url: "https://support.google.com/analytics/answer/7667196?hl=en", checked: "2026-11-13", note: "\"For Google Analytics properties, you can set the retention period of user-level data to:\" 2 or 14 months. Page does not state which is the default."}
+    trains_on_inputs_default: {value: "unknown", source_url: "https://support.google.com/analytics/answer/1011397?hl=en", checked: "2026-11-13", note: "No mention of AI/ML training. Data sharing setting lets Google \"use this data to improve Google products and services\"; page does not state the default (\"You must customize your data sharing settings\")."}
+    regions: {value: "unknown", source_url: "https://support.google.com/analytics/answer/6004245?hl=en", checked: "2026-11-13", note: "No selectable regions; only \"Google operates a geographically distributed set of data centers\". No data residency option documented."}
+    canada_region: {value: "unknown", source_url: "https://support.google.com/analytics/answer/6004245?hl=en", checked: "2026-11-13", note: "Data center locations not listed (\"geographically distributed set of data centers\"). Google Canada Corporation is a GA affiliate subprocessor, which does not mean Canadian storage."}
+    subprocessor_page: {value: "https://business.safety.google/adssubprocessors/", source_url: "https://business.safety.google/adssubprocessors/", checked: "2026-11-13", note: "\"Google Ads Data Processing Terms - Subprocessor Information\"; covers Google Analytics, Analytics 360 and Analytics for Firebase."}
+- id: intercom
+  name: Intercom
+  category: support
+  detect:
+    packages: {python: [python-intercom], npm: ["@intercom/messenger-js-sdk", intercom-client]}
+    imports: ["@intercom/messenger-js-sdk", "intercom-client", "window.Intercom", "from intercom"]
+    hosts: ["api.intercom.io", "api.eu.intercom.io", "api.au.intercom.io", "widget.intercom.io", "js.intercomcdn.com", "api-iam.intercom.io"]
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available: {value: "enterprise_only", source_url: "https://www.intercom.com/help/en/articles/8827723-contacts-faqs", checked: "2026-11-13", note: "\"we can enter into a business associate agreement with your organization.\" \"This requires subscribing to Intercom's Expert plan\" (top tier). Without a BAA, ePHI is prohibited."}
+    zero_retention: {value: "unknown", source_url: "https://www.intercom.com/security", checked: "2026-11-13", note: "No no-retention mode for customer data. Only AI subprocessors: \"with zero retention once a response is generated\" (third-party AI providers)."}
+    default_retention: {value: "Retained for the agreement term; deleted within 30 days of written request, or 180 days after termination", source_url: "https://www.intercom.com/legal/data-processing-agreement", checked: "2026-11-13", note: "\"Intercom will automatically delete it from our systems 180 days after the termination or expiration of this Agreement.\" Backups deleted 14 days after deletion."}
+    trains_on_inputs_default: {value: "opt_out", source_url: "https://www.intercom.com/security", checked: "2026-11-13", note: "FAQ: \"Fin can use anonymized customer data for model fine-tuning\", opt out \"at any time\", data deleted within 30 days. Same page also says Fin trains only on approved knowledge; ambiguous."}
+    regions: {value: ["United States", "European Union (Ireland)", "Australia"], source_url: "https://www.intercom.com/help/en/articles/8106177-how-data-is-hosted-and-processed-in-intercom", checked: "2026-11-13", note: "\"hosted in Amazon Web Services (AWS) facilities in the USA (us-east-1)\", plus \"Dublin, Ireland (eu-west-1), and Sydney, Australia.\" AU AI processing on Bedrock occurs in USA."}
+    canada_region: {value: "no", source_url: "https://www.intercom.com/help/en/articles/8106177-how-data-is-hosted-and-processed-in-intercom", checked: "2026-11-13", note: "Listed hosting is \"USA (us-east-1)\", \"Dublin, Ireland (eu-west-1), and Sydney, Australia.\" Canada is not listed."}
+    subprocessor_page: {value: "https://www.intercom.com/legal/subprocessors-list", source_url: "https://www.intercom.com/legal/subprocessors-list", checked: "2026-11-13", note: "\"Intercom is a data processor and engages certain onward subprocessors.\" Separate lists for US, EU and AU hosting."}
+- id: zendesk
+  name: Zendesk
+  category: support
+  detect:
+    packages: {python: [zenpy], npm: [node-zendesk]}
+    imports: ["zenpy", "from zenpy", "node-zendesk"]
+    hosts: ["zendesk.com", "static.zdassets.com", "ekr.zdassets.com"]
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available: {value: "yes", source_url: "https://support.zendesk.com/hc/en-us/articles/4408832117786-Advanced-Compliance", checked: "2026-11-13", note: "\"Zendesk customers can sign a Healthcare Agreement with Zendesk.\" Requires Advanced Compliance add-on (or Suite Professional/Enterprise including it); \"Coverage applies only to features expressly identified as Covered Services.\""}
+    zero_retention: {value: "unknown", source_url: "https://support.zendesk.com/hc/en-us/articles/4408883628954-Zendesk-Service-Data-Deletion-Policy", checked: "2026-11-13", note: "No no-retention option found; deletion policy covers termination only and \"We do not offer expedited deletion of Service Data.\""}
+    default_retention: {value: "Retained while account active; deletion starts 90 days after cancellation/termination", source_url: "https://support.zendesk.com/hc/en-us/articles/4408883628954-Zendesk-Service-Data-Deletion-Policy", checked: "2026-11-13", note: "Deletion begins \"ninety (90) days after your Account for one of the Services listed below is canceled or terminated\". Active-account retention not stated explicitly."}
+    trains_on_inputs_default: {value: "opt_out", source_url: "https://support.zendesk.com/hc/en-us/articles/4408831944730-Supplemental-terms-Zendesk-s-service-specific-terms", checked: "2026-11-13", note: "\"Customer may opt out of research and model training by contacting Zendesk customer support\". Trust center: \"Zendesk uses Service Data to train its generic, cross-account machine learning models\"."}
+    regions: {value: ["United States", "European Economic Area", "United Kingdom", "Japan", "Australia"], source_url: "https://support.zendesk.com/hc/en-us/articles/4408883599130", checked: "2026-11-13", note: "\"Hosted in any Zendesk region (i.e., the United States, the European Economic Area,\" \"the United Kingdom, Japan (Tokyo or Osaka), or Australia)\". Requires Data Center Location add-on."}
+    canada_region: {value: "no", source_url: "https://support.zendesk.com/hc/en-us/articles/4408883599130", checked: "2026-11-13", note: "Hosting regions listed: \"the United States, the European Economic Area,\" \"the United Kingdom, Japan (Tokyo or Osaka), or Australia)\". Canada only appears as a Contact Center subprocessor location."}
+    subprocessor_page: {value: "https://support.zendesk.com/hc/en-us/articles/4408883061530-Sub-processor-Policy", source_url: "https://support.zendesk.com/hc/en-us/articles/4408883061530-Sub-processor-Policy", checked: "2026-11-13", note: "Trust center: \"provides an up-to-date list of the names and locations of all sub-processors.\""}

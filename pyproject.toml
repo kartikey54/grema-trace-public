@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grema-trace"
+version = "0.3.0"
+description = "Generate an AI vendor register from a repository and its infrastructure config."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "grema-trace contributors" }]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/kartikey54/grema-trace-public"
+Source = "https://github.com/kartikey54/grema-trace-public"
+Changelog = "https://github.com/kartikey54/grema-trace-public/blob/main/CHANGELOG.md"
+Security = "https://github.com/kartikey54/grema-trace-public/blob/main/SECURITY.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+grema-trace = "grema_trace.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grema_trace"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/grema_trace", "tests", "README.md", "LICENSE", "docs", "SECURITY.md", "CONTRIBUTING.md",
+           "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

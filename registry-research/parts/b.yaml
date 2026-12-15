@@ -1,0 +1,470 @@
+- id: cohere
+  name: Cohere
+  category: llm
+  detect:
+    packages:
+      python:
+      - cohere
+      npm:
+      - cohere-ai
+    imports:
+    - cohere
+    - import cohere
+    - from cohere
+    - cohere-ai
+    hosts:
+    - api.cohere.com
+    - api.cohere.ai
+    env:
+    - CO_API_KEY
+    - COHERE_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'no'
+      source_url: https://trustcenter.cohere.com/
+      checked: '2026-11-13'
+      note: 'Trust Center FAQ: "Cohere''s BAA only covers engagements where Cohere develops a custom model on behalf of a customer. It does not cover Cohere hosted products and applications such as Cohere''s SaaS services." So no BAA for the hosted API.'
+    zero_retention:
+      value: on_request
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: '"If you have been approved for zero data retention, Cohere does not log any customer prompts or generations." Page says ZDR is limited to enterprise customers who make additional usage commitments; request via support.'
+    default_retention:
+      value: 30 days for logged prompts and generations (SaaS Platform)
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: '"We automatically delete logged prompts and generations after 30 days, unless we need it to comply with a legal requirement or customer contract, or unless your usage is flagged". Training-opted data may be kept separately.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: Opt-out exists ("You can opt out from your prompts and generations being used to train Cohere models in your dashboard settings at any time") but the page never states the default for API/SaaS customers.
+    regions:
+      value:
+      - United States (GCP US-Central)
+      source_url: https://trustcenter.cohere.com/
+      checked: '2026-11-13'
+      note: 'Trust Center FAQ: "Our hosting centers are on Google Cloud Platform servers located in US-Central" and "We do not use servers outside of the US". Applies to Cohere-hosted SaaS, not private/VPC deployments.'
+    canada_region:
+      value: 'no'
+      source_url: https://trustcenter.cohere.com/
+      checked: '2026-11-13'
+      note: 'Trust Center FAQ: "We do not use servers outside of the US". Hosted SaaS has no Canada region despite Cohere being a Canadian company; private/VPC deployments are separate.'
+    subprocessor_page:
+      value: https://trustcenter.cohere.com/
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: '"You can view a list of sub-processors by visiting Cohere''s Trust Center." Trust Center lists Google Cloud (USA) and other US subprocessors.'
+- id: mistral
+  name: Mistral AI API
+  category: llm
+  detect:
+    packages:
+      python:
+      - mistralai
+      npm:
+      - '@mistralai/mistralai'
+    imports:
+    - mistralai
+    - from mistralai
+    - '@mistralai/mistralai'
+    hosts:
+    - api.mistral.ai
+    - codestral.mistral.ai
+    env:
+    - MISTRAL_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://help.mistral.ai/en/?q=HIPAA
+      checked: '2026-11-13'
+      note: 'Mistral Help Center search for HIPAA returns "We couldn''t find any articles for: HIPAA". DPA and commercial terms do not mention HIPAA or a BAA. Trust Center is JS-rendered and showed no content.'
+    zero_retention:
+      value: on_request
+      source_url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+      checked: '2026-11-13'
+      note: '"Zero Data Retention (ZDR) is available only with pay-as-you-go and only for stateless API calls." Requests are reviewed; "you must provide sufficient detail of your legitimate reasons for requesting Zero Data Retention".'
+    default_retention:
+      value: 30 rolling days for abuse monitoring (most API endpoints)
+      source_url: https://legal.mistral.ai/terms/privacy-policy
+      checked: '2026-11-13'
+      note: 'Privacy policy: "Except for specific APIs, we keep your Input and Output for the period necessary to generate the Output and then for thirty (30) rolling days to monitor abuse (unless zero data retention is activated)".'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+      checked: '2026-11-13'
+      note: 'Free mode: "we may use your data (input and output) to train our artificial intelligence models". Pay-as-you-go: "Customers retain full control over this processing and have the right to opt out at any time." Paid default not explicitly stated.'
+    regions:
+      value:
+      - European Union (default)
+      - United States (when US API endpoint is used)
+      source_url: https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data
+      checked: '2026-11-13'
+      note: '"By default, your data is hosted in the European Union." "You may, however, explicitely use our US API endpoint and in such a case your data is hosted in the United States". Some features may transfer data temporarily to subprocessor locations.'
+    canada_region:
+      value: 'no'
+      source_url: https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data
+      checked: '2026-11-13'
+      note: Hosting locations stated are only EU ("By default, your data is hosted in the European Union") or US via the US endpoint. No Canada hosting option is listed.
+    subprocessor_page:
+      value: https://trust.mistral.ai/subprocessors
+      source_url: https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data
+      checked: '2026-11-13'
+      note: '"Depending on the feature you use, your data can be temporarily transferred outside of the European Union, to the locations listed in the "Subprocessors" tab of our Trust Center".'
+- id: groq
+  name: Groq
+  category: llm
+  detect:
+    packages:
+      python:
+      - groq
+      npm:
+      - groq-sdk
+    imports:
+    - groq
+    - from groq
+    - groq-sdk
+    hosts:
+    - api.groq.com
+    env:
+    - GROQ_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Customers can use certain GroqCloud services to process PHI in accordance with Groq''s business associate addendum (BAA)." Preview/beta features and compound AI systems are excluded. BAA is click-to-accept at console.groq.com/docs/legal/customer-business-associate-addendum.'
+    zero_retention:
+      value: available
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Yes, all customers may enable ZDR in the console. Enabling Global ZDR prevents customer data retention across GroqCloud." Batch and fine-tuning need retention and are disabled under ZDR.'
+    default_retention:
+      value: Inference not retained by default; logs with inputs/outputs kept up to 30 days when reliability or abuse issues are detected; batch files 30 days
+      source_url: https://console.groq.com/docs/your-data
+      checked: '2026-11-13'
+      note: '"By default, Groq does not retain customer data for inference requests." Reliability/abuse logs "are retained for up to 30 days, unless legally required to retain longer". Trust FAQ: "inputs and outputs may be stored for 30 days".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Note that Groq does not use customer data to train any models for Groq''s own purposes."'
+    regions:
+      value:
+      - United States
+      - Australia
+      - Canada
+      - Finland
+      - Saudi Arabia
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Groq currently has data centers in the United States, Australia, Canada, Finland, and Saudi Arabia." Storage: "All customer data is retained in Google Cloud Platform (GCP) buckets located in the United States" (docs/your-data).'
+    canada_region:
+      value: unknown
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: Groq has Canadian data centers and "Enterprise tier customers can work with Groq to call regional API endpoints", but your-data docs say retained data is stored in US GCP buckets. Canada processing may be possible; Canada storage is not offered.
+    subprocessor_page:
+      value: https://trust.groq.com/subprocessors
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Customer data may be shared with third parties designated as Groq''s subprocessors" (links to trust.groq.com/subprocessors).'
+- id: together-ai
+  name: Together AI
+  category: llm
+  detect:
+    packages:
+      python:
+      - together
+      npm:
+      - together-ai
+    imports:
+    - together
+    - from together
+    - together-ai
+    hosts:
+    - api.together.xyz
+    - api.together.ai
+    env:
+    - TOGETHER_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://trust.together.ai/
+      checked: '2026-11-13'
+      note: Trust Center lists only "SOC 2" and "ISO 27001:2022" under Compliance; no HIPAA or BAA mention. Privacy docs and privacy policy also do not mention HIPAA or a BAA.
+    zero_retention:
+      value: available
+      source_url: https://docs.together.ai/docs/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Together AI supports zero data retention (ZDR) at the organization level." "ZDR is not enabled by default"; admins enable it by turning off Prompt storage. Uploaded fine-tuning/batch files are still stored until deleted.'
+    default_retention:
+      value: Prompts and responses stored by default; no retention period stated
+      source_url: https://docs.together.ai/docs/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Unless your organization enables ZDR, Together stores the prompts you send and the responses models return, and may use them for product improvements." No duration given.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.together.ai/docs/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Use of your data for training models is a separate opt-in and is off by default." Note: stored prompts may still be used "for product improvements" unless ZDR is on.'
+    regions:
+      value: unknown
+      source_url: https://docs.together.ai/docs/privacy-and-security
+      checked: '2026-11-13'
+      note: 'No full region list. Docs: "geo-specific inference keeps inference processing in the United States" (us-api.together.ai, select models) and "It covers only where those requests are processed, not where data is stored". VPC options "including in EU regions".'
+    canada_region:
+      value: unknown
+      source_url: https://docs.together.ai/docs/privacy-and-security
+      checked: '2026-11-13'
+      note: Privacy and security docs mention US geo-specific inference, "North America data centers" and EU VPC options; Canada is not mentioned either way.
+    subprocessor_page:
+      value: https://trust.together.ai/subprocessors
+      source_url: https://trust.together.ai/
+      checked: '2026-11-13'
+      note: Trust Center has a Subprocessors section listing e.g. "Amazon Web Services - Hosting and cloud infrastructure - USA".
+- id: pinecone
+  name: Pinecone
+  category: vector
+  detect:
+    packages:
+      python:
+      - pinecone
+      - pinecone-client
+      npm:
+      - '@pinecone-database/pinecone'
+    imports:
+    - pinecone
+    - from pinecone
+    - '@pinecone-database/pinecone'
+    hosts:
+    - api.pinecone.io
+    - .pinecone.io
+    env:
+    - PINECONE_API_KEY
+    terraform:
+    - pinecone-io/pinecone
+    - pinecone_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: on_request
+      source_url: https://www.pinecone.io/security/
+      checked: '2026-11-13'
+      note: '"Pinecone is SOC2 Type II certified, HIPAA compliant (with BAA available upon request), and GDPR-ready". Pricing page: HIPAA is a $190/mo add-on on Standard and included on Enterprise.'
+    zero_retention:
+      value: unknown
+      source_url: https://www.pinecone.io/legal/master-subscription-agreement/
+      checked: '2026-11-13'
+      note: Not applicable to a database service; MSA and security pages describe no zero-retention mode. Customer Data persists until deleted by customer or after termination.
+    default_retention:
+      value: Customer data kept for the term of the agreement; deleted after termination per Documentation
+      source_url: https://www.pinecone.io/legal/data-processing-addendum/
+      checked: '2026-11-13'
+      note: 'DPA: "Period for which personal data will be retained During the term of the Agreement and, if applicable, (i) any post-termination retrieval period provided in the Agreement and/or (ii) any further period required by law".'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://www.pinecone.io/legal/master-subscription-agreement/
+      checked: '2026-11-13'
+      note: 'MSA: "Pinecone may use Customer Data to provide, maintain, operate, improve, and support Services". Model training is not mentioned. Usage Data, which "includes End User queries (but not the query results)", may be used to improve products.'
+    regions:
+      value:
+      - aws us-east-1 (Virginia)
+      - aws us-west-2 (Oregon)
+      - aws eu-west-1 (Ireland)
+      - aws eu-central-1 (Frankfurt)
+      - aws ap-southeast-1 (Singapore)
+      - gcp us-central1 (Iowa)
+      - gcp europe-west4 (Netherlands)
+      - azure eastus2 (Virginia)
+      source_url: https://docs.pinecone.io/guides/indexes/index-configuration
+      checked: '2026-11-13'
+      note: Serverless "Cloud regions" table lists exactly these 8 regions. Legacy pod-based environments and BYOC (customer cloud account) are separate.
+    canada_region:
+      value: unknown
+      source_url: https://docs.pinecone.io/guides/indexes/index-configuration
+      checked: '2026-11-13'
+      note: Serverless region table has no Canadian region, but the legacy pod-based environment table on docs.pinecone.io lists "GCP | northamerica-northeast-1 | northamerica-northeast1-gcp" (Montreal). BYOC regions not enumerated.
+    subprocessor_page:
+      value: https://trust.pinecone.io/subprocessors
+      source_url: https://trust.pinecone.io/
+      checked: '2026-11-13'
+      note: Trust Center Subprocessors section lists AWS, Microsoft Azure, GCP ("USA and customer-selected cloud regions") and Pylon. pinecone.io/legal/subprocessors/ points here.
+- id: weaviate-cloud
+  name: Weaviate Cloud
+  category: vector
+  detect:
+    packages:
+      python:
+      - weaviate-client
+      npm:
+      - weaviate-client
+      - weaviate-ts-client
+    imports:
+    - weaviate
+    - import weaviate
+    - from weaviate
+    - weaviate-client
+    hosts:
+    - .weaviate.cloud
+    - .weaviate.network
+    env:
+    - WEAVIATE_URL
+    - WEAVIATE_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: enterprise_only
+      source_url: https://weaviate.io/pricing
+      checked: '2026-11-13'
+      note: 'Pricing: "HIPAA compliant Available on Enterprise Cloud (AWS) for regulated healthcare workloads"; lower tiers marked x. Pricing page does not say BAA; Weaviate''s own HIPAA announcement says "backed by signed Business Associate Agreements (BAAs)".'
+    zero_retention:
+      value: unknown
+      source_url: https://weaviate.io/dpa
+      checked: '2026-11-13'
+      note: Not applicable to a database service; DPA and pricing pages describe no zero-retention mode. Data persists until customer deletion or termination.
+    default_retention:
+      value: Retained for the agreement term; deleted within 30 days after termination (cloud subprocessor residual copies up to ~90 days)
+      source_url: https://weaviate.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA: "within 30 days of the date of cessation of all Services ... delete and procure the deletion of all copies of those Company Personal Data, including copies contained in backups".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://weaviate.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA: processor will "not process Company Personal Data other than on the relevant Customer''s documented instructions issued in writing (including processing related to model training)". Covers personal data under the DPA.'
+    regions:
+      value: unknown
+      source_url: https://weaviate.io/pricing
+      checked: '2026-11-13'
+      note: No public region list found. Pricing shows providers "AWS GCP, AWS GCP, AWS GCP, AWS, Azure" and "Regions Limited (2) Limited (7) Limited (7) All (~40)" by tier, without naming regions.
+    canada_region:
+      value: unknown
+      source_url: https://docs.weaviate.io/cloud/manage-clusters/create
+      checked: '2026-11-13'
+      note: Docs say region is chosen under advanced configuration but do not list regions; Canada not mentioned on pricing or docs pages.
+    subprocessor_page:
+      value: https://weaviate.io/subprocessors
+      source_url: https://weaviate.io/subprocessors
+      checked: '2026-11-13'
+      note: Page "Weaviate List of Subprocessors" lists AWS, Microsoft Azure, Google Cloud Platform as "Infrastructure and hosting provider" plus support/billing vendors.
+- id: qdrant-cloud
+  name: Qdrant Cloud
+  category: vector
+  detect:
+    packages:
+      python:
+      - qdrant-client
+      npm:
+      - '@qdrant/js-client-rest'
+    imports:
+    - qdrant_client
+    - from qdrant_client
+    - '@qdrant/js-client-rest'
+    hosts:
+    - .cloud.qdrant.io
+    env:
+    - QDRANT_URL
+    - QDRANT_API_KEY
+    terraform:
+    - qdrant/qdrant-cloud
+    - qdrant-cloud_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: on_request
+      source_url: https://qdrant.tech/security/
+      checked: '2026-11-13'
+      note: '"Qdrant is HIPAA certified and Business Associate Agreement is available for Qdrant Managed Cloud". Cloud page: "BAA and DPA available on request".'
+    zero_retention:
+      value: unknown
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: Not applicable to a database service; DPA and security pages describe no zero-retention mode.
+    default_retention:
+      value: For the term of the Cloud Service Agreement plus statutory retention periods
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA Annex 1: "Duration For the term of the Cloud Service Agreement and statutory retention periods." On termination, data is returned or deleted at Controller request.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: DPA purpose is "Provision, maintenance and monitoring of Qdrant Cloud managed vector-database services"; no explicit statement on ML training found in DPA, Service Agreement or security page.
+    regions:
+      value: unknown
+      source_url: https://qdrant.tech/cloud/
+      checked: '2026-11-13'
+      note: '"What clouds and regions are supported? AWS, GCP, and Azure across multiple regions". No region list published. Security page: "Data in Qdrant clusters stored only in the cluster''s deployment region". DPA lists "EEA (primarily Germany and Ireland)" for its processing.'
+    canada_region:
+      value: unknown
+      source_url: https://qdrant.tech/documentation/cloud/create-cluster/
+      checked: '2026-11-13'
+      note: 'Docs: "You have a broad choice of regions on AWS, Azure, and Google Cloud" but no list; Canada not mentioned.'
+    subprocessor_page:
+      value: https://qdrant.to/trust-center
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA Annex 2: "The current list of approved Sub-processors is published at https://qdrant.to/trust-center". That Drata page returned 403 to automated fetch.'
+- id: pgvector
+  name: pgvector on a cloud Postgres
+  category: other
+  detect:
+    packages:
+      python:
+      - pgvector
+      npm:
+      - pgvector
+    imports:
+    - pgvector
+    - from pgvector
+    hosts: []
+    env: []
+    terraform: []
+    k8s_images:
+    - pgvector/pgvector
+  facts:
+    baa_available:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    zero_retention:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    default_retention:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    trains_on_inputs_default:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    regions:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    canada_region:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    subprocessor_page:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry

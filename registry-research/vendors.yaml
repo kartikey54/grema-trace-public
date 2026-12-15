@@ -1,0 +1,2533 @@
+- id: openai
+  name: OpenAI API
+  category: llm
+  detect:
+    packages:
+      python:
+      - openai
+      npm:
+      - openai
+    imports:
+    - openai
+    - from openai
+    - import OpenAI
+    hosts:
+    - api.openai.com
+    - us.api.openai.com
+    - eu.api.openai.com
+    - ca.api.openai.com
+    - au.api.openai.com
+    - jp.api.openai.com
+    - in.api.openai.com
+    - sg.api.openai.com
+    - kr.api.openai.com
+    - gb.api.openai.com
+    - ae.api.openai.com
+    env:
+    - OPENAI_API_KEY
+    - OPENAI_BASE_URL
+    - OPENAI_ORG_ID
+    - OPENAI_PROJECT_ID
+    terraform:
+    - openai/openai
+    - openai_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://developers.openai.com/api/docs/changelog
+      checked: '2026-11-13'
+      note: 'API product. Changelog Oct 5: "Admins of eligible organizations can now accept the standard Business Associate Agreement (BAA) and enable HIPAA compliance support for their organization." Eligibility gated; not all endpoints covered.'
+    zero_retention:
+      value: on_request
+      source_url: https://developers.openai.com/api/docs/guides/your-data
+      checked: '2026-11-13'
+      note: '"Currently, these controls are subject to prior approval by OpenAI and acceptance of additional requirements." Storage-based features (Files, Assistants, Batches, fine-tuning etc.) are not ZDR eligible.'
+    default_retention:
+      value: up to 30 days (abuse monitoring logs); application state for stateful features until deleted
+      source_url: https://developers.openai.com/api/docs/guides/your-data
+      checked: '2026-11-13'
+      note: '"By default, abuse monitoring logs are generated for all API feature usage and retained for up to 30 days, unless longer retention is required by law"'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://developers.openai.com/api/docs/guides/your-data
+      checked: '2026-11-13'
+      note: '"As of March 1, 2023, data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us)."'
+    regions:
+      value:
+      - global (default, no residency)
+      - United States
+      - Europe (EEA + Switzerland)
+      - United Kingdom
+      - Canada
+      - Australia
+      - Japan
+      - India
+      - Singapore
+      - South Korea
+      - United Arab Emirates
+      source_url: https://developers.openai.com/api/docs/guides/data-residency
+      checked: '2026-11-13'
+      note: Support-by-region table lists us/eu/gb/ca/au/jp/in/sg/kr/ae.api.openai.com. "Support for regional storage does not imply support for regional processing." Data residency is per-project, eligibility and model limits apply.
+    canada_region:
+      value: storage_only
+      source_url: https://developers.openai.com/api/docs/guides/data-residency
+      checked: '2026-11-13'
+      note: 'Support by region table: "Canada ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".'
+    subprocessor_page:
+      value: https://openai.com/policies/sub-processor-list/
+      source_url: https://developers.openai.com/api/docs/guides/data-residency
+      checked: '2026-11-13'
+      note: Data residency page links "https://openai.com/policies/sub-processor-list/" under "OpenAI uses sub-processors to provide its services." The list page itself returned HTTP 403 to automated fetch, contents not verified.
+- id: azure-openai
+  name: Azure OpenAI / Azure AI Foundry
+  category: llm
+  detect:
+    packages:
+      python:
+      - openai
+      - azure-ai-inference
+      - azure-ai-projects
+      npm:
+      - openai
+      - '@azure/openai'
+      - '@azure-rest/ai-inference'
+    imports:
+    - from openai import AzureOpenAI
+    - AzureOpenAI
+    - azure.ai.inference
+    - azure.ai.projects
+    - '@azure/openai'
+    hosts:
+    - '*.openai.azure.com'
+    - '*.services.ai.azure.com'
+    - '*.cognitiveservices.azure.com'
+    env:
+    - AZURE_OPENAI_API_KEY
+    - AZURE_OPENAI_ENDPOINT
+    - OPENAI_API_VERSION
+    - AZURE_OPENAI_AD_TOKEN
+    terraform:
+    - azurerm_cognitive_account
+    - azurerm_cognitive_deployment
+    - azurerm_ai_foundry
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech
+      checked: '2026-11-13'
+      note: Microsoft says "The Microsoft HIPAA Business Associate Agreement is available through the Microsoft Online Services Data Protection Addendum by default" for in-scope services, but the per-service in-scope list (Azure Compliance Offerings appendix on servicetrust.microsoft.com) could not be opened, so Azure OpenAI/Foundry coverage is unconfirmed.
+    zero_retention:
+      value: on_request
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring
+      checked: '2026-11-13'
+      note: '"Microsoft allows customers who meet additional Limited Access eligibility criteria to apply to modify abuse monitoring by completing this form." Modified abuse monitoring, not a named ZDR; stateful features (Responses API, Assistants threads, stored completions, files) still persist data.'
+    default_retention:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
+      checked: '2026-11-13'
+      note: Pages describe an abuse monitoring data store where flagged "prompts and completions are stored for human review" but state no retention period. Stateful features store data until customer deletes it.
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
+      checked: '2026-11-13'
+      note: '"prompts and completions are not used to train, retrain, or improve the base models." Customer data "are NOT used to train any generative AI foundation models without your permission or instruction."'
+    regions:
+      value:
+      - australiaeast
+      - brazilsouth
+      - canadacentral
+      - canadaeast
+      - centralus
+      - eastus
+      - eastus2
+      - francecentral
+      - germanywestcentral
+      - italynorth
+      - japaneast
+      - japanwest
+      - koreacentral
+      - northcentralus
+      - northeurope
+      - norwayeast
+      - polandcentral
+      - southafricanorth
+      - southcentralus
+      - southeastasia
+      - southindia
+      - spaincentral
+      - swedencentral
+      - switzerlandnorth
+      - switzerlandwest
+      - uaenorth
+      - uksouth
+      - ukwest
+      - westcentralus
+      - westeurope
+      - westus
+      - westus2
+      - westus3
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+      checked: '2026-11-13'
+      note: 'Region columns from availability tables (varies by model and deployment type). "Global types: Might be processed in any Azure region where the model is deployed"; Data Zone types process within US, EU or APAC zone.'
+    canada_region:
+      value: 'yes'
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+      checked: '2026-11-13'
+      note: 'Standard/Regional table lists canadaeast (e.g. gpt-4o 2024-11-20, gpt-4.1-mini): "Standard/Regional types: Processed in the region associated with your deployment". Data at rest "within the same geography as the resource" per data-privacy page. Global/DataZone deployments process outside Canada.'
+    subprocessor_page:
+      value: https://go.microsoft.com/fwlink/?linkid=2096306
+      source_url: https://www.microsoft.com/en-us/trust-center/privacy/data-access
+      checked: '2026-11-13'
+      note: 'Trust Center data-access page links the list: "This list is applicable for all Microsoft Online Services governed by the Microsoft Data Protection Addendum." Link target (Service Trust Portal) is JS-rendered, contents not verified.'
+- id: anthropic
+  name: Anthropic API
+  category: llm
+  detect:
+    packages:
+      python:
+      - anthropic
+      npm:
+      - '@anthropic-ai/sdk'
+    imports:
+    - anthropic
+    - from anthropic
+    - import Anthropic
+    - '@anthropic-ai/sdk'
+    hosts:
+    - api.anthropic.com
+    env:
+    - ANTHROPIC_API_KEY
+    - ANTHROPIC_BASE_URL
+    - ANTHROPIC_AUTH_TOKEN
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers
+      checked: '2026-11-13'
+      note: '"Anthropic provides a BAA covering our HIPAA-ready services, such as use of our first-party API, Claude in Microsoft Foundry, or Enterprise plans." Not all API features are covered; see Implementation Guide.'
+    zero_retention:
+      value: on_request
+      source_url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+      checked: '2026-11-13'
+      note: '"To request ZDR for your organization, contact the Anthropic sales team." ZDR is enabled per organization; Covered Models require 30-day retention and are not available with ZDR unless authorized.'
+    default_retention:
+      value: 30 days (flagged content up to 2 years)
+      source_url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+      checked: '2026-11-13'
+      note: '"For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation, except" (Files API, ZDR, Usage Policy enforcement, law). Flagged: "may retain inputs and outputs for up to 2 years" (api-and-data-retention doc).'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+      checked: '2026-11-13'
+      note: '"By default, we will not use your inputs or outputs from our commercial products (e.g. Claude for Work, Anthropic API, Claude Gov, etc.) to train our models." Explicit feedback or opt-in excepted.'
+    regions:
+      value:
+      - United States
+      - Europe
+      - Asia
+      - Australia
+      source_url: https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers
+      checked: '2026-11-13'
+      note: '"By default, we may route customer traffic to select countries in the US, Europe, Asia and Australia" and "Note that data is stored in the US." inference_geo "us" restricts inference to US; workspace geo "us" is the only storage option.'
+    canada_region:
+      value: 'no'
+      source_url: https://platform.claude.com/docs/en/manage-claude/data-residency
+      checked: '2026-11-13'
+      note: Inference geo values are only "global" and "us"; "Currently, \"us\" is the only available workspace geo." Privacy center lists routing countries in US, Europe, Asia, Australia; storage in US. No Canada option.
+    subprocessor_page:
+      value: https://trust.anthropic.com/subprocessors
+      source_url: https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers
+      checked: '2026-11-13'
+      note: '"Anthropic utilizes multiple cloud service providers to process customer data, as documented in our Subprocessor list" (links trust.anthropic.com/subprocessors). Page is JS-rendered, contents not verified.'
+- id: aws-bedrock
+  name: AWS Bedrock
+  category: llm
+  detect:
+    packages:
+      python:
+      - boto3
+      - langchain-aws
+      npm:
+      - '@aws-sdk/client-bedrock-runtime'
+      - '@aws-sdk/client-bedrock'
+    imports:
+    - bedrock-runtime
+    - BedrockRuntimeClient
+    - '@aws-sdk/client-bedrock-runtime'
+    - langchain_aws
+    hosts:
+    - bedrock-runtime.*.amazonaws.com
+    - bedrock.*.amazonaws.com
+    - bedrock-agent-runtime.*.amazonaws.com
+    env:
+    - AWS_BEARER_TOKEN_BEDROCK
+    - AWS_REGION
+    - AWS_ACCESS_KEY_ID
+    - AWS_SECRET_ACCESS_KEY
+    - AWS_PROFILE
+    terraform:
+    - aws_bedrock_
+    - aws_bedrockagent_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://aws.amazon.com/compliance/hipaa-compliance/
+      checked: '2026-11-13'
+      note: '"To review, accept, and manage the status of the BAA for your account, sign in to AWS Artifact in the AWS Management Console." Amazon Bedrock appears on https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13).'
+    zero_retention:
+      value: available
+      source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+      checked: '2026-11-13'
+      note: 'Mode "none": "Zero data retention. No request or response data is written to durable storage by AWS or shared with the model provider." Models that require retention need per-account ZDR approval via AWS account team.'
+    default_retention:
+      value: 'model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fable 5.x all traffic)'
+      source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html
+      checked: '2026-11-13'
+      note: '"Amazon Bedrock uses a zero operator access (ZOA) data security model, subject to the model-specific abuse and CSAM detection detailed below." Listed: OpenAI models flagged traffic and Claude Fable 5.x all traffic "for up to 30 days".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://aws.amazon.com/bedrock/faqs/
+      checked: '2026-11-13'
+      note: '"No, AWS and the third-party model providers will not use any inputs to or outputs from Amazon Bedrock to train Amazon Nova, Amazon Titan, or any third-party models."'
+    regions:
+      value:
+      - us-east-1
+      - us-east-2
+      - us-west-2
+      - ca-central-1
+      - sa-east-1
+      - eu-central-1
+      - eu-central-2
+      - eu-north-1
+      - eu-south-1
+      - eu-south-2
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-south-1
+      - ap-south-2
+      - ap-southeast-1
+      - ap-southeast-2
+      - us-gov-east-1
+      - us-gov-west-1
+      source_url: https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+      checked: '2026-11-13'
+      note: bedrock-runtime endpoints listed in the general reference. Model availability varies by region; cross-Region inference profiles route requests to other Regions.
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+      checked: '2026-11-13'
+      note: '"Canada (Central) ca-central-1 bedrock-runtime.ca-central-1.amazonaws.com". AWS Data Privacy FAQ: "We will not move or replicate your content outside of your chosen AWS Region(s) without your agreement." Cross-Region inference profiles process outside Canada.'
+    subprocessor_page:
+      value: https://aws.amazon.com/compliance/sub-processors/
+      source_url: https://aws.amazon.com/compliance/sub-processors/
+      checked: '2026-11-13'
+      note: '"This page provides information about the sub-processors that AWS has engaged in accordance with the AWS Data Processing Addendum (AWS DPA)"'
+- id: google-vertex-ai
+  name: Google Vertex AI Gemini
+  category: llm
+  detect:
+    packages:
+      python:
+      - google-genai
+      - google-cloud-aiplatform
+      npm:
+      - '@google/genai'
+      - '@google-cloud/vertexai'
+    imports:
+    - from google import genai
+    - vertexai
+    - google.cloud.aiplatform
+    - '@google/genai'
+    - '@google-cloud/vertexai'
+    hosts:
+    - aiplatform.googleapis.com
+    - '*-aiplatform.googleapis.com'
+    env:
+    - GOOGLE_GENAI_USE_VERTEXAI
+    - GOOGLE_CLOUD_PROJECT
+    - GOOGLE_CLOUD_LOCATION
+    - GOOGLE_APPLICATION_CREDENTIALS
+    terraform:
+    - google_vertex_ai_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: '"The Google Cloud BAA includes Google Cloud''s entire infrastructure ... and the following products:" list includes "Generative AI on Agent Platform" (Vertex AI was renamed Gemini Enterprise Agent Platform).'
+    zero_retention:
+      value: available
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention
+      checked: '2026-11-13'
+      note: '"To achieve zero data retention, customers must take specific actions within each of these areas" (disable caching, avoid grounding/session resumption, abuse-logging exemption). "Zero data retention may not be possible when using some Advanced AI features."'
+    default_retention:
+      value: implicit cache up to 24 hours; flagged prompts up to 90 days for abuse review (online-ToS customers)
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring
+      checked: '2026-11-13'
+      note: 'Flagged prompts: "This data is stored securely for up to 90 days in the same region or multi-region selected by the customer". Cache: "It''s deleted no later than 24 hours after it''s written." Advanced AI models: all prompts/responses up to 30 days.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Google won''t use your data to train or fine-tune any AI/ML models without your prior permission or instruction. This applies to all managed models on Gemini Enterprise Agent Platform"'
+    regions:
+      value:
+      - global endpoint (no residency)
+      - US multi-region
+      - EU multi-region
+      - Brazil (southamerica-east1)
+      - Canada (northamerica-northeast1)
+      - France (europe-west9)
+      - Germany (europe-west3)
+      - Netherlands (europe-west4)
+      - United Kingdom (europe-west2)
+      - Australia (australia-southeast1)
+      - India (asia-south1)
+      - Japan (asia-northeast1)
+      - Singapore (asia-southeast1)
+      - South Korea (asia-northeast3)
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency
+      checked: '2026-11-13'
+      note: ML processing table columns. "Requests submitted to a global endpoint may be processed in any Google Cloud location around the world, and therefore don't provide any data residency guarantees." Per-model support varies.
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency
+      checked: '2026-11-13'
+      note: ML processing table marks Canada (northamerica-northeast1) Supported for some models only (e.g. gemini-2.5-pro, gemini-2.5-flash, gemini-3.5-flash). "Data stored at rest in the customer selected location remains at rest in that location".
+    subprocessor_page:
+      value: https://cloud.google.com/terms/subprocessors
+      source_url: https://cloud.google.com/terms/subprocessors
+      checked: '2026-11-13'
+      note: '"Google and its affiliates engage the third-party entities in the table below to perform limited activities in connection with the Google Cloud Platform Services."'
+- id: cohere
+  name: Cohere
+  category: llm
+  detect:
+    packages:
+      python:
+      - cohere
+      npm:
+      - cohere-ai
+    imports:
+    - cohere
+    - import cohere
+    - from cohere
+    - cohere-ai
+    hosts:
+    - api.cohere.com
+    - api.cohere.ai
+    env:
+    - CO_API_KEY
+    - COHERE_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'no'
+      source_url: https://trustcenter.cohere.com/
+      checked: '2026-11-13'
+      note: 'Trust Center FAQ: "Cohere''s BAA only covers engagements where Cohere develops a custom model on behalf of a customer. It does not cover Cohere hosted products and applications such as Cohere''s SaaS services." So no BAA for the hosted API.'
+    zero_retention:
+      value: on_request
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: '"If you have been approved for zero data retention, Cohere does not log any customer prompts or generations." Page says ZDR is limited to enterprise customers who make additional usage commitments; request via support.'
+    default_retention:
+      value: 30 days for logged prompts and generations (SaaS Platform)
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: '"We automatically delete logged prompts and generations after 30 days, unless we need it to comply with a legal requirement or customer contract, or unless your usage is flagged". Training-opted data may be kept separately.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: Opt-out exists ("You can opt out from your prompts and generations being used to train Cohere models in your dashboard settings at any time") but the page never states the default for API/SaaS customers.
+    regions:
+      value:
+      - United States (GCP US-Central)
+      source_url: https://trustcenter.cohere.com/
+      checked: '2026-11-13'
+      note: 'Trust Center FAQ: "Our hosting centers are on Google Cloud Platform servers located in US-Central" and "We do not use servers outside of the US". Applies to Cohere-hosted SaaS, not private/VPC deployments.'
+    canada_region:
+      value: 'no'
+      source_url: https://trustcenter.cohere.com/
+      checked: '2026-11-13'
+      note: 'Trust Center FAQ: "We do not use servers outside of the US". Hosted SaaS has no Canada region despite Cohere being a Canadian company; private/VPC deployments are separate.'
+    subprocessor_page:
+      value: https://trustcenter.cohere.com/
+      source_url: https://cohere.com/enterprise-data-commitments
+      checked: '2026-11-13'
+      note: '"You can view a list of sub-processors by visiting Cohere''s Trust Center." Trust Center lists Google Cloud (USA) and other US subprocessors.'
+- id: mistral
+  name: Mistral AI API
+  category: llm
+  detect:
+    packages:
+      python:
+      - mistralai
+      npm:
+      - '@mistralai/mistralai'
+    imports:
+    - mistralai
+    - from mistralai
+    - '@mistralai/mistralai'
+    hosts:
+    - api.mistral.ai
+    - codestral.mistral.ai
+    env:
+    - MISTRAL_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://help.mistral.ai/en/?q=HIPAA
+      checked: '2026-11-13'
+      note: 'Mistral Help Center search for HIPAA returns "We couldn''t find any articles for: HIPAA". DPA and commercial terms do not mention HIPAA or a BAA. Trust Center is JS-rendered and showed no content.'
+    zero_retention:
+      value: on_request
+      source_url: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
+      checked: '2026-11-13'
+      note: '"Zero Data Retention (ZDR) is available only with pay-as-you-go and only for stateless API calls." Requests are reviewed; "you must provide sufficient detail of your legitimate reasons for requesting Zero Data Retention".'
+    default_retention:
+      value: 30 rolling days for abuse monitoring (most API endpoints)
+      source_url: https://legal.mistral.ai/terms/privacy-policy
+      checked: '2026-11-13'
+      note: 'Privacy policy: "Except for specific APIs, we keep your Input and Output for the period necessary to generate the Output and then for thirty (30) rolling days to monitor abuse (unless zero data retention is activated)".'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+      checked: '2026-11-13'
+      note: 'Free mode: "we may use your data (input and output) to train our artificial intelligence models". Pay-as-you-go: "Customers retain full control over this processing and have the right to opt out at any time." Paid default not explicitly stated.'
+    regions:
+      value:
+      - European Union (default)
+      - United States (when US API endpoint is used)
+      source_url: https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data
+      checked: '2026-11-13'
+      note: '"By default, your data is hosted in the European Union." "You may, however, explicitely use our US API endpoint and in such a case your data is hosted in the United States". Some features may transfer data temporarily to subprocessor locations.'
+    canada_region:
+      value: 'no'
+      source_url: https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data
+      checked: '2026-11-13'
+      note: Hosting locations stated are only EU ("By default, your data is hosted in the European Union") or US via the US endpoint. No Canada hosting option is listed.
+    subprocessor_page:
+      value: https://trust.mistral.ai/subprocessors
+      source_url: https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data
+      checked: '2026-11-13'
+      note: '"Depending on the feature you use, your data can be temporarily transferred outside of the European Union, to the locations listed in the "Subprocessors" tab of our Trust Center".'
+- id: groq
+  name: Groq
+  category: llm
+  detect:
+    packages:
+      python:
+      - groq
+      npm:
+      - groq-sdk
+    imports:
+    - groq
+    - from groq
+    - groq-sdk
+    hosts:
+    - api.groq.com
+    env:
+    - GROQ_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Customers can use certain GroqCloud services to process PHI in accordance with Groq''s business associate addendum (BAA)." Preview/beta features and compound AI systems are excluded. BAA is click-to-accept at console.groq.com/docs/legal/customer-business-associate-addendum.'
+    zero_retention:
+      value: available
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Yes, all customers may enable ZDR in the console. Enabling Global ZDR prevents customer data retention across GroqCloud." Batch and fine-tuning need retention and are disabled under ZDR.'
+    default_retention:
+      value: Inference not retained by default; logs with inputs/outputs kept up to 30 days when reliability or abuse issues are detected; batch files 30 days
+      source_url: https://console.groq.com/docs/your-data
+      checked: '2026-11-13'
+      note: '"By default, Groq does not retain customer data for inference requests." Reliability/abuse logs "are retained for up to 30 days, unless legally required to retain longer". Trust FAQ: "inputs and outputs may be stored for 30 days".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Note that Groq does not use customer data to train any models for Groq''s own purposes."'
+    regions:
+      value:
+      - United States
+      - Australia
+      - Canada
+      - Finland
+      - Saudi Arabia
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Groq currently has data centers in the United States, Australia, Canada, Finland, and Saudi Arabia." Storage: "All customer data is retained in Google Cloud Platform (GCP) buckets located in the United States" (docs/your-data).'
+    canada_region:
+      value: unknown
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: Groq has Canadian data centers and "Enterprise tier customers can work with Groq to call regional API endpoints", but your-data docs say retained data is stored in US GCP buckets. Canada processing may be possible; Canada storage is not offered.
+    subprocessor_page:
+      value: https://trust.groq.com/subprocessors
+      source_url: https://trust.groq.com/faq
+      checked: '2026-11-13'
+      note: '"Customer data may be shared with third parties designated as Groq''s subprocessors" (links to trust.groq.com/subprocessors).'
+- id: together-ai
+  name: Together AI
+  category: llm
+  detect:
+    packages:
+      python:
+      - together
+      npm:
+      - together-ai
+    imports:
+    - together
+    - from together
+    - together-ai
+    hosts:
+    - api.together.xyz
+    - api.together.ai
+    env:
+    - TOGETHER_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://trust.together.ai/
+      checked: '2026-11-13'
+      note: Trust Center lists only "SOC 2" and "ISO 27001:2022" under Compliance; no HIPAA or BAA mention. Privacy docs and privacy policy also do not mention HIPAA or a BAA.
+    zero_retention:
+      value: available
+      source_url: https://docs.together.ai/docs/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Together AI supports zero data retention (ZDR) at the organization level." "ZDR is not enabled by default"; admins enable it by turning off Prompt storage. Uploaded fine-tuning/batch files are still stored until deleted.'
+    default_retention:
+      value: Prompts and responses stored by default; no retention period stated
+      source_url: https://docs.together.ai/docs/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Unless your organization enables ZDR, Together stores the prompts you send and the responses models return, and may use them for product improvements." No duration given.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.together.ai/docs/zero-data-retention
+      checked: '2026-11-13'
+      note: '"Use of your data for training models is a separate opt-in and is off by default." Note: stored prompts may still be used "for product improvements" unless ZDR is on.'
+    regions:
+      value: unknown
+      source_url: https://docs.together.ai/docs/privacy-and-security
+      checked: '2026-11-13'
+      note: 'No full region list. Docs: "geo-specific inference keeps inference processing in the United States" (us-api.together.ai, select models) and "It covers only where those requests are processed, not where data is stored". VPC options "including in EU regions".'
+    canada_region:
+      value: unknown
+      source_url: https://docs.together.ai/docs/privacy-and-security
+      checked: '2026-11-13'
+      note: Privacy and security docs mention US geo-specific inference, "North America data centers" and EU VPC options; Canada is not mentioned either way.
+    subprocessor_page:
+      value: https://trust.together.ai/subprocessors
+      source_url: https://trust.together.ai/
+      checked: '2026-11-13'
+      note: Trust Center has a Subprocessors section listing e.g. "Amazon Web Services - Hosting and cloud infrastructure - USA".
+- id: pinecone
+  name: Pinecone
+  category: vector
+  detect:
+    packages:
+      python:
+      - pinecone
+      - pinecone-client
+      npm:
+      - '@pinecone-database/pinecone'
+    imports:
+    - pinecone
+    - from pinecone
+    - '@pinecone-database/pinecone'
+    hosts:
+    - api.pinecone.io
+    - .pinecone.io
+    env:
+    - PINECONE_API_KEY
+    terraform:
+    - pinecone-io/pinecone
+    - pinecone_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: on_request
+      source_url: https://www.pinecone.io/security/
+      checked: '2026-11-13'
+      note: '"Pinecone is SOC2 Type II certified, HIPAA compliant (with BAA available upon request), and GDPR-ready". Pricing page: HIPAA is a $190/mo add-on on Standard and included on Enterprise.'
+    zero_retention:
+      value: unknown
+      source_url: https://www.pinecone.io/legal/master-subscription-agreement/
+      checked: '2026-11-13'
+      note: Not applicable to a database service; MSA and security pages describe no zero-retention mode. Customer Data persists until deleted by customer or after termination.
+    default_retention:
+      value: Customer data kept for the term of the agreement; deleted after termination per Documentation
+      source_url: https://www.pinecone.io/legal/data-processing-addendum/
+      checked: '2026-11-13'
+      note: 'DPA: "Period for which personal data will be retained During the term of the Agreement and, if applicable, (i) any post-termination retrieval period provided in the Agreement and/or (ii) any further period required by law".'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://www.pinecone.io/legal/master-subscription-agreement/
+      checked: '2026-11-13'
+      note: 'MSA: "Pinecone may use Customer Data to provide, maintain, operate, improve, and support Services". Model training is not mentioned. Usage Data, which "includes End User queries (but not the query results)", may be used to improve products.'
+    regions:
+      value:
+      - aws us-east-1 (Virginia)
+      - aws us-west-2 (Oregon)
+      - aws eu-west-1 (Ireland)
+      - aws eu-central-1 (Frankfurt)
+      - aws ap-southeast-1 (Singapore)
+      - gcp us-central1 (Iowa)
+      - gcp europe-west4 (Netherlands)
+      - azure eastus2 (Virginia)
+      source_url: https://docs.pinecone.io/guides/indexes/index-configuration
+      checked: '2026-11-13'
+      note: Serverless "Cloud regions" table lists exactly these 8 regions. Legacy pod-based environments and BYOC (customer cloud account) are separate.
+    canada_region:
+      value: unknown
+      source_url: https://docs.pinecone.io/guides/indexes/index-configuration
+      checked: '2026-11-13'
+      note: Serverless region table has no Canadian region, but the legacy pod-based environment table on docs.pinecone.io lists "GCP | northamerica-northeast-1 | northamerica-northeast1-gcp" (Montreal). BYOC regions not enumerated.
+    subprocessor_page:
+      value: https://trust.pinecone.io/subprocessors
+      source_url: https://trust.pinecone.io/
+      checked: '2026-11-13'
+      note: Trust Center Subprocessors section lists AWS, Microsoft Azure, GCP ("USA and customer-selected cloud regions") and Pylon. pinecone.io/legal/subprocessors/ points here.
+- id: weaviate-cloud
+  name: Weaviate Cloud
+  category: vector
+  detect:
+    packages:
+      python:
+      - weaviate-client
+      npm:
+      - weaviate-client
+      - weaviate-ts-client
+    imports:
+    - weaviate
+    - import weaviate
+    - from weaviate
+    - weaviate-client
+    hosts:
+    - .weaviate.cloud
+    - .weaviate.network
+    env:
+    - WEAVIATE_URL
+    - WEAVIATE_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://weaviate.io/pricing
+      checked: '2026-11-13'
+      note: 'Pricing: "HIPAA compliant Available on Enterprise Cloud (AWS) for regulated healthcare workloads". Page does not mention a BAA; BAA terms not confirmed on a vendor terms page.'
+    zero_retention:
+      value: unknown
+      source_url: https://weaviate.io/dpa
+      checked: '2026-11-13'
+      note: Not applicable to a database service; DPA and pricing pages describe no zero-retention mode. Data persists until customer deletion or termination.
+    default_retention:
+      value: Retained for the agreement term; deleted within 30 days after termination (cloud subprocessor residual copies up to ~90 days)
+      source_url: https://weaviate.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA: "within 30 days of the date of cessation of all Services ... delete and procure the deletion of all copies of those Company Personal Data, including copies contained in backups".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://weaviate.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA: processor will "not process Company Personal Data other than on the relevant Customer''s documented instructions issued in writing (including processing related to model training)". Covers personal data under the DPA.'
+    regions:
+      value: unknown
+      source_url: https://weaviate.io/pricing
+      checked: '2026-11-13'
+      note: No public region list found. Pricing shows providers "AWS GCP, AWS GCP, AWS GCP, AWS, Azure" and "Regions Limited (2) Limited (7) Limited (7) All (~40)" by tier, without naming regions.
+    canada_region:
+      value: unknown
+      source_url: https://docs.weaviate.io/cloud/manage-clusters/create
+      checked: '2026-11-13'
+      note: Docs say region is chosen under advanced configuration but do not list regions; Canada not mentioned on pricing or docs pages.
+    subprocessor_page:
+      value: https://weaviate.io/subprocessors
+      source_url: https://weaviate.io/subprocessors
+      checked: '2026-11-13'
+      note: Page "Weaviate List of Subprocessors" lists AWS, Microsoft Azure, Google Cloud Platform as "Infrastructure and hosting provider" plus support/billing vendors.
+- id: qdrant-cloud
+  name: Qdrant Cloud
+  category: vector
+  detect:
+    packages:
+      python:
+      - qdrant-client
+      npm:
+      - '@qdrant/js-client-rest'
+    imports:
+    - qdrant_client
+    - from qdrant_client
+    - '@qdrant/js-client-rest'
+    hosts:
+    - .cloud.qdrant.io
+    env:
+    - QDRANT_URL
+    - QDRANT_API_KEY
+    terraform:
+    - qdrant/qdrant-cloud
+    - qdrant-cloud_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: on_request
+      source_url: https://qdrant.tech/security/
+      checked: '2026-11-13'
+      note: '"Qdrant is HIPAA certified and Business Associate Agreement is available for Qdrant Managed Cloud". Cloud page: "BAA and DPA available on request".'
+    zero_retention:
+      value: unknown
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: Not applicable to a database service; DPA and security pages describe no zero-retention mode.
+    default_retention:
+      value: For the term of the Cloud Service Agreement plus statutory retention periods
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA Annex 1: "Duration For the term of the Cloud Service Agreement and statutory retention periods." On termination, data is returned or deleted at Controller request.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: DPA purpose is "Provision, maintenance and monitoring of Qdrant Cloud managed vector-database services"; no explicit statement on ML training found in DPA, Service Agreement or security page.
+    regions:
+      value: unknown
+      source_url: https://qdrant.tech/cloud/
+      checked: '2026-11-13'
+      note: '"What clouds and regions are supported? AWS, GCP, and Azure across multiple regions". No region list published. Security page: "Data in Qdrant clusters stored only in the cluster''s deployment region". DPA lists "EEA (primarily Germany and Ireland)" for its processing.'
+    canada_region:
+      value: unknown
+      source_url: https://qdrant.tech/documentation/cloud/create-cluster/
+      checked: '2026-11-13'
+      note: 'Docs: "You have a broad choice of regions on AWS, Azure, and Google Cloud" but no list; Canada not mentioned.'
+    subprocessor_page:
+      value: https://qdrant.to/trust-center
+      source_url: https://cloud.qdrant.io/dpa
+      checked: '2026-11-13'
+      note: 'DPA Annex 2: "The current list of approved Sub-processors is published at https://qdrant.to/trust-center". That Drata page returned 403 to automated fetch.'
+- id: pgvector
+  name: pgvector on a cloud Postgres
+  category: other
+  detect:
+    packages:
+      python:
+      - pgvector
+      npm:
+      - pgvector
+    imports:
+    - pgvector
+    - from pgvector
+    hosts: []
+    env: []
+    terraform: []
+    k8s_images:
+    - pgvector/pgvector
+  facts:
+    baa_available:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    zero_retention:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    default_retention:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    trains_on_inputs_default:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    regions:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    canada_region:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+    subprocessor_page:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Depends on the hosting cloud database provider; see that provider's entry
+- id: deepgram
+  name: Deepgram
+  category: speech
+  detect:
+    packages:
+      python:
+      - deepgram-sdk
+      npm:
+      - '@deepgram/sdk'
+    imports:
+    - from deepgram
+    - import deepgram
+    - '@deepgram/sdk'
+    hosts:
+    - api.deepgram.com
+    - api.eu.deepgram.com
+    - api.au.deepgram.com
+    - api.in.deepgram.com
+    env:
+    - DEEPGRAM_API_KEY
+    terraform: []
+    k8s_images:
+    - deepgram/self-hosted
+  facts:
+    baa_available:
+      value: on_request
+      source_url: https://developers.deepgram.com/trust-security/data-privacy-compliance
+      checked: '2026-11-13'
+      note: Page says "To secure a BAA (Business Associate Agreement) with Deepgram, please contact us." No plan tier stated.
+    zero_retention:
+      value: available
+      source_url: https://developers.deepgram.com/trust-security/
+      checked: '2026-11-13'
+      note: 'Per-request via mip_opt_out=true: "Opting out gives you zero data retention" and "Deepgram does not store your audio, text, transcripts, or synthesized audio." Usage logs still kept.'
+    default_retention:
+      value: Audio and transcripts retained for model improvement by default (no period stated); request metadata and usage logs retrievable 90 days
+      source_url: https://developers.deepgram.com/trust-security/
+      checked: '2026-11-13'
+      note: 'Default column: request audio "Retained to improve our models"; metadata "Retrievable for 90 days; summarized usage retained beyond 90 days".'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: https://developers.deepgram.com/trust-security/
+      checked: '2026-11-13'
+      note: '"Requests participate in the Model Improvement Program (MIP) by default, and Deepgram retains them." Opt out per request with mip_opt_out=true.'
+    regions:
+      value:
+      - global (default, location not stated)
+      - EU
+      - Australia
+      - India
+      source_url: https://developers.deepgram.com/trust-security/
+      checked: '2026-11-13'
+      note: '"api.deepgram.com is Deepgram''s global endpoint and the default for every API." Regional: api.eu, api.au, api.in. EU: "Within the EU; the specific country may change."'
+    canada_region:
+      value: 'no'
+      source_url: https://developers.deepgram.com/trust-security/
+      checked: '2026-11-13'
+      note: Hosted regional endpoints listed are only EU (api.eu), Australia (api.au), India (api.in) plus global. Page points to Deepgram Dedicated or self-hosted for country-pinned processing.
+    subprocessor_page:
+      value: https://deepgram.com/privacy/subprocessors
+      source_url: https://deepgram.com/privacy/subprocessors
+      checked: '2026-11-13'
+      note: 'Page title "Subprocessors": "The third parties that process data for Deepgram, what each one does, the data it handles and its privacy policy."'
+- id: assemblyai
+  name: AssemblyAI
+  category: speech
+  detect:
+    packages:
+      python:
+      - assemblyai
+      npm:
+      - assemblyai
+    imports:
+    - import assemblyai
+    - from assemblyai
+    - from 'assemblyai'
+    hosts:
+    - api.assemblyai.com
+    - api.eu.assemblyai.com
+    - streaming.assemblyai.com
+    - streaming.us.assemblyai.com
+    - streaming.eu.assemblyai.com
+    - llm-gateway.assemblyai.com
+    - llm-gateway.eu.assemblyai.com
+    env:
+    - ASSEMBLYAI_API_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://www.assemblyai.com/docs/faq/can-you-sign-a-baa
+      checked: '2026-11-13'
+      note: Paid plans only, self-serve "at no additional cost" from Data Controls. "Free accounts do not see the BAA controls". Some LLM Gateway providers excluded.
+    zero_retention:
+      value: available
+      source_url: https://assemblyai.com/docs/data-retention-and-model-training
+      checked: '2026-11-13'
+      note: 'Streaming and LLM Gateway only, when opted out of training: "we offer zero data retention of audio and transcripts for our Streaming product." Pre-recorded has no ZDR (TTL instead).'
+    default_retention:
+      value: 'Pre-recorded: audio deleted 24-48 hours, transcripts 30 days (no BAA); with BAA default 72 hours, TTL configurable down to 1 hour'
+      source_url: https://assemblyai.com/docs/data-retention-and-model-training
+      checked: '2026-11-13'
+      note: 'No BAA: transcripts "Deletion process begins at 30 days and is automatic thereafter." BAA: "Default deletion process begins at 72 hours (or can be set to as low as 1-hour)".'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: https://assemblyai.com/docs/faq/how-to-opt-out-of-data-sharing-for-our-model-improvement-program
+      checked: '2026-11-13'
+      note: '"Paid customers can opt out self-serve" and "Free users do not have the ability to opt out of the model improvement program." Signing a BAA auto opts out.'
+    regions:
+      value:
+      - US (us-east-1, us-east-2, us-west-2)
+      - EU (eu-central-1, eu-north-1, eu-west-1)
+      source_url: https://www.assemblyai.com/docs/pre-recorded-audio/select-the-region
+      checked: '2026-11-13'
+      note: '"Pre-recorded audio and transcription data is processed in AWS regions located in the United States and the European Union". Account and usage data stored in US.'
+    canada_region:
+      value: 'no'
+      source_url: https://www.assemblyai.com/docs/pre-recorded-audio/select-the-region
+      checked: '2026-11-13'
+      note: Region list is only US (us-east-1, us-east-2, us-west-2) and EU (eu-central-1, eu-north-1, eu-west-1); Canada not listed.
+    subprocessor_page:
+      value: https://www.assemblyai.com/legal/subprocessors
+      source_url: https://www.assemblyai.com/legal/subprocessors
+      checked: '2026-11-13'
+      note: Linked as "Subprocessors" in footer of assemblyai.com/security; URL 308-redirects to AssemblyAI Vanta trust center (app.vanta.com/assemblyai/trust/.../subprocessors).
+- id: aws-transcribe
+  name: Amazon Transcribe (incl. Transcribe Medical)
+  category: speech
+  detect:
+    packages:
+      python:
+      - boto3
+      - amazon-transcribe
+      npm:
+      - '@aws-sdk/client-transcribe'
+      - '@aws-sdk/client-transcribe-streaming'
+    imports:
+    - boto3.client('transcribe'
+    - from amazon_transcribe
+    - '@aws-sdk/client-transcribe'
+    - '@aws-sdk/client-transcribe-streaming'
+    hosts:
+    - transcribe.*.amazonaws.com
+    - transcribestreaming.*.amazonaws.com
+    - transcribe.*.api.aws
+    - transcribestreaming.*.api.aws
+    env:
+    - AWS_ACCESS_KEY_ID
+    - AWS_SECRET_ACCESS_KEY
+    - AWS_REGION
+    - AWS_DEFAULT_REGION
+    - AWS_PROFILE
+    terraform:
+    - aws_transcribe_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
+      checked: '2026-11-13'
+      note: 'HIPAA eligible list includes "AWS Transcribe [Includes Healthscribe]". BAA accepted via AWS Artifact. Transcribe FAQ: "Is Amazon Transcribe Medical HIPAA eligible?" "Yes."'
+    zero_retention:
+      value: unknown
+      source_url: https://aws.amazon.com/transcribe/faqs/
+      checked: '2026-11-13'
+      note: 'No zero data retention offering stated. FAQ: "Amazon Transcribe may store and use voice inputs processed by the service solely to provide and maintain the service"; opt-out via AI services opt-out policy.'
+    default_retention:
+      value: Batch transcripts in service-managed bucket deleted at 90-day job expiry; content may also be stored for service improvement unless opted out
+      source_url: https://docs.aws.amazon.com/transcribe/latest/dg/input.html
+      checked: '2026-11-13'
+      note: '"If you opt for a default bucket, your transcript is deleted when your job expires (90 days)." Customer-bucket output stays until customer deletes it.'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html
+      checked: '2026-11-13'
+      note: '"AWS AI services may use and store customer content for service improvement, such as ... model training." Amazon Transcribe is on the supported opt-out list.'
+    regions:
+      value:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - af-south-1
+      - ap-east-1
+      - ap-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-southeast-5
+      - ap-southeast-7
+      - ca-central-1
+      - eu-central-1
+      - eu-central-2
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-north-1
+      - me-south-1
+      - mx-central-1
+      - sa-east-1
+      - us-gov-east-1
+      - us-gov-west-1
+      source_url: https://docs.aws.amazon.com/general/latest/gr/transcribe.html
+      checked: '2026-11-13'
+      note: 'Union of batch and streaming endpoint regions; availability differs per mode and for Medical/Call Analytics. FAQ: content "may be stored in another AWS region" unless opted out.'
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.aws.amazon.com/general/latest/gr/transcribe.html
+      checked: '2026-11-13'
+      note: '"Canada (Central) | ca-central-1" listed for batch and streaming; Medical: "ca-central-1 (Canada, Central) | batch, streaming". Opt out of AI service improvement to avoid cross-region storage.'
+    subprocessor_page:
+      value: https://aws.amazon.com/compliance/sub-processors/
+      source_url: https://aws.amazon.com/compliance/sub-processors/
+      checked: '2026-11-13'
+      note: 'Page titled "AWS Sub-processors": "This page provides information about the sub-processors that AWS has engaged".'
+- id: google-speech-to-text
+  name: Google Cloud Speech-to-Text
+  category: speech
+  detect:
+    packages:
+      python:
+      - google-cloud-speech
+      npm:
+      - '@google-cloud/speech'
+    imports:
+    - from google.cloud import speech
+    - from google.cloud import speech_v2
+    - google.cloud.speech
+    - '@google-cloud/speech'
+    hosts:
+    - speech.googleapis.com
+    - us-speech.googleapis.com
+    - eu-speech.googleapis.com
+    - '*-speech.googleapis.com'
+    env:
+    - GOOGLE_APPLICATION_CREDENTIALS
+    - GOOGLE_CLOUD_PROJECT
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: '"Speech-to-Text" is listed under Google Cloud supported services covered by the BAA. Customer must "Enter in to a Google Cloud BAA" (review and accept in console).'
+    zero_retention:
+      value: default
+      source_url: https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq
+      checked: '2026-11-13'
+      note: 'Sync/streaming only: "Google processes it in memory and does not store any customer data." Async transcripts kept about 5 days. Source is the V1 data usage FAQ.'
+    default_retention:
+      value: 'Sync/streaming: not stored; async (long-running) transcript stored about 5 days; input audio not stored'
+      source_url: https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq
+      checked: '2026-11-13'
+      note: '"the resulting transcript is stored for a period of approximately 5 days to give you time to retrieve the transcript." V1 FAQ; V2 retention not separately stated.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.cloud.google.com/speech-to-text/docs/data-logging
+      checked: '2026-11-13'
+      note: '"By default, Cloud Speech-to-Text does not log customer audio data or transcripts." Opt-in data logging program (discounted) lets Google use logged data.'
+    regions:
+      value:
+      - global
+      - us (multi-region)
+      - eu (multi-region)
+      - additional single regions in V2 per model (see Locations API)
+      source_url: https://docs.cloud.google.com/speech-to-text/docs/endpoints
+      checked: '2026-11-13'
+      note: 'Endpoints page lists eu-speech and us-speech: "all data will be confined to the specified region". Locations page: "In Cloud Speech-to-Text API V2, there are different availabilities in different regions."'
+    canada_region:
+      value: unknown
+      source_url: https://docs.cloud.google.com/speech-to-text/docs/release-notes
+      checked: '2026-11-13'
+      note: Release note (Nov 13, 2025) launched chirp_3 "in public preview" for "northamerica-northeast1", but Chirp 3 model page lists only us and eu multi-regions as GA. No GA Canada statement found.
+    subprocessor_page:
+      value: https://cloud.google.com/terms/subprocessors
+      source_url: https://cloud.google.com/terms/subprocessors
+      checked: '2026-11-13'
+      note: Title "Google Cloud Platform Subprocessors". "Subprocessors performing Voice Transcription are only relevant to the Speech-to-Text service."
+- id: azure-speech
+  name: Azure AI Speech
+  category: speech
+  detect:
+    packages:
+      python:
+      - azure-cognitiveservices-speech
+      npm:
+      - microsoft-cognitiveservices-speech-sdk
+    imports:
+    - import azure.cognitiveservices.speech
+    - azure.cognitiveservices.speech
+    - microsoft-cognitiveservices-speech-sdk
+    hosts:
+    - '*.stt.speech.microsoft.com'
+    - '*.api.cognitive.microsoft.com'
+    - '*.cognitiveservices.azure.com'
+    env:
+    - SPEECH_KEY
+    - SPEECH_REGION
+    - AZURE_SPEECH_KEY
+    - AZURE_SPEECH_REGION
+    terraform:
+    - azurerm_cognitive_account
+    k8s_images:
+    - mcr.microsoft.com/azure-cognitive-services/speechservices
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+      checked: '2026-11-13'
+      note: Microsoft BAA is in Product Terms by default "for use of such in-scope Azure services", but the per-service scope list (ServiceTrust Appendix) needs sign-in; Speech inclusion not verified.
+    zero_retention:
+      value: default
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security
+      checked: '2026-11-13'
+      note: '"When doing real-time speech to text, fast transcription, pronunciation assessment, and speech translation, Microsoft does not retain or store the data provided by customers." Not batch.'
+    default_retention:
+      value: 'Real-time/fast transcription: none; batch: audio in customer storage, transcripts in customer or Microsoft storage until deleted or timeToLive'
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security
+      checked: '2026-11-13'
+      note: '"Generated transcription text may be stored either in customer''s own storage or Microsoft storage if no storage is specified." Default timeToLive value not stated on page.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security
+      checked: '2026-11-13'
+      note: STT data privacy page and transparency note do not explicitly address training on customer data; only says real-time data is not stored. Product Terms/DPA not checked.
+    regions:
+      value:
+      - southafricanorth
+      - eastasia
+      - southeastasia
+      - australiaeast
+      - centralindia
+      - japaneast
+      - japanwest
+      - koreacentral
+      - canadacentral
+      - canadaeast
+      - northeurope
+      - westeurope
+      - francecentral
+      - germanywestcentral
+      - italynorth
+      - norwayeast
+      - swedencentral
+      - switzerlandnorth
+      - switzerlandwest
+      - uksouth
+      - ukwest
+      - uaenorth
+      - brazilsouth
+      - qatarcentral
+      - centralus
+      - eastus
+      - eastus2
+      - northcentralus
+      - southcentralus
+      - westcentralus
+      - westus
+      - westus2
+      - westus3
+      source_url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+      checked: '2026-11-13'
+      note: '"Azure Speech stores and processes speech data in the region where you create your resource. Voice Live is an exception". Feature availability varies per region.'
+    canada_region:
+      value: 'yes'
+      source_url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+      checked: '2026-11-13'
+      note: 'canadacentral and canadaeast support real-time and batch STT; data stored and processed in resource region. Exception: Voice Live mai-transcribe-2 in Canada is "Global" scope.'
+    subprocessor_page:
+      value: https://go.microsoft.com/fwlink/?linkid=2096306
+      source_url: https://www.microsoft.com/en-us/trust-center/privacy/data-access
+      checked: '2026-11-13'
+      note: '"The Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data". Link goes to Service Trust Portal document.'
+- id: aws
+  name: Amazon Web Services (AWS)
+  category: cloud
+  detect:
+    packages:
+      python:
+      - boto3
+      - botocore
+      - aioboto3
+      npm:
+      - aws-sdk
+      - '@aws-sdk/client-s3'
+      - '@aws-sdk/client-bedrock-runtime'
+      - '@aws-sdk/credential-providers'
+    imports:
+    - boto3
+    - import boto3
+    - botocore
+    - aws-sdk
+    - '@aws-sdk/'
+    hosts:
+    - amazonaws.com
+    - s3.amazonaws.com
+    - bedrock-runtime.ca-central-1.amazonaws.com
+    env:
+    - AWS_ACCESS_KEY_ID
+    - AWS_SECRET_ACCESS_KEY
+    - AWS_SESSION_TOKEN
+    - AWS_REGION
+    - AWS_DEFAULT_REGION
+    - AWS_PROFILE
+    terraform:
+    - aws
+    - aws_
+    k8s_images:
+    - amazon/aws-cli
+    - public.ecr.aws/
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://aws.amazon.com/compliance/hipaa-compliance/
+      checked: '2026-11-13'
+      note: '"AWS has a standard Business Associate Addendum (BAA) we present to customers for signature." Reviewed and accepted self-serve in AWS Artifact in the console. Covers only HIPAA Eligible Services (https://aws.amazon.com/compliance/hipaa-eligible-services-reference/, last updated Oct 15 2026; lists Amazon Bedrock and Amazon SageMaker AI with some exclusions).'
+    zero_retention:
+      value: unknown
+      source_url: https://aws.amazon.com/compliance/hipaa-compliance/
+      checked: '2026-11-13'
+      note: Not applicable as a platform-wide term; customer controls storage and deletion per service. The HIPAA page opened does not address retention. Per-service AI terms (e.g. Bedrock) not assessed here.
+    default_retention:
+      value: unknown
+      source_url: https://aws.amazon.com/compliance/hipaa-compliance/
+      checked: '2026-11-13'
+      note: No platform-wide default retention stated on the HIPAA page opened; retention is customer-configured per service.
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://aws.amazon.com/compliance/hipaa-compliance/
+      checked: '2026-11-13'
+      note: HIPAA page opened does not address use of customer data for model training. Not researched per service (Bedrock etc.).
+    regions:
+      value:
+      - Canada (Central) ca-central-1
+      - Canada West (Calgary) ca-west-1
+      - United States
+      - Europe
+      - Asia Pacific
+      - South America
+      - Middle East
+      - Africa
+      - Mexico
+      - Israel
+      - many others; see source_url (34 Regions listed)
+      source_url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+      checked: '2026-11-13'
+      note: '"There are currently 34 Regions." Table rows: "ca-central-1 | Canada (Central) | 3 | Canada | Not required" and "ca-west-1 | Canada West (Calgary) | 3 | Canada | Required" (opt-in).'
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+      checked: '2026-11-13'
+      note: '"ca-central-1 | Canada (Central) | 3 | Canada"; "ca-west-1 | Canada West (Calgary) | 3 | Canada | Required". Customer selects region; individual service availability per region varies.'
+    subprocessor_page:
+      value: https://aws.amazon.com/compliance/sub-processors/
+      source_url: https://aws.amazon.com/compliance/sub-processors/
+      checked: '2026-11-13'
+      note: '"This page provides information about the sub-processors that AWS has engaged in accordance with the AWS Data Processing Addendum". Last updated Oct 30 2026.'
+- id: google-cloud
+  name: Google Cloud
+  category: cloud
+  detect:
+    packages:
+      python:
+      - google-cloud-storage
+      - google-cloud-aiplatform
+      - google-cloud-bigquery
+      - google-auth
+      npm:
+      - '@google-cloud/storage'
+      - '@google-cloud/vertexai'
+      - '@google-cloud/bigquery'
+      - google-auth-library
+    imports:
+    - from google.cloud
+    - google.cloud
+    - '@google-cloud/'
+    hosts:
+    - googleapis.com
+    - storage.googleapis.com
+    - northamerica-northeast1-aiplatform.googleapis.com
+    env:
+    - GOOGLE_APPLICATION_CREDENTIALS
+    - GOOGLE_CLOUD_PROJECT
+    - GCLOUD_PROJECT
+    - CLOUDSDK_CORE_PROJECT
+    terraform:
+    - google
+    - google_
+    k8s_images:
+    - gcr.io/google.com/cloudsdktool/google-cloud-cli
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: '"Google enters into Business Associate Agreements as necessary under HIPAA." Accept via Cloud console IAM & Admin > Privacy > "Review and Accept" (https://support.google.com/cloud/answer/6329727). BAA text: https://cloud.google.com/terms/hipaa-baa. Covered products listed under "Google Cloud supported services".'
+    zero_retention:
+      value: unknown
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: Not applicable as a platform-wide term; storage is customer-controlled per service. HIPAA page opened does not address retention.
+    default_retention:
+      value: unknown
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: No platform-wide default retention stated on the page opened; customer-configured per service.
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://docs.cloud.google.com/docs/security/compliance/hipaa
+      checked: '2026-11-13'
+      note: HIPAA page opened does not address training on customer data. Vertex AI / Gemini-specific terms not researched here.
+    regions:
+      value:
+      - Montreal northamerica-northeast1
+      - Toronto northamerica-northeast2
+      - North America
+      - South America
+      - Europe
+      - Asia
+      - Middle East
+      - Australia
+      - Africa
+      - many others; see source_url (43 regions)
+      source_url: https://docs.cloud.google.com/compute/docs/regions-zones
+      checked: '2026-11-13'
+      note: 'Rows: northamerica-northeast1 "Montreal, Quebec, North America"; northamerica-northeast2 "Toronto, Ontario, North America". https://cloud.google.com/about/locations states "43 Regions 130 Zones". Some products (e.g. Gemini API, Cloud Build) are global-only per the locations page.'
+    canada_region:
+      value: 'yes'
+      source_url: https://docs.cloud.google.com/compute/docs/regions-zones
+      checked: '2026-11-13'
+      note: northamerica-northeast1 "Montreal, Quebec" and northamerica-northeast2 "Toronto, Ontario". Product availability per region varies; locations page lists some products as globally served with no location dependence.
+    subprocessor_page:
+      value: https://cloud.google.com/terms/subprocessors
+      source_url: https://cloud.google.com/terms/subprocessors
+      checked: '2026-11-13'
+      note: '"Google and its affiliates engage the third-party entities in the table below to perform limited activities in connection with the Google Cloud Platform Services."'
+- id: azure
+  name: Microsoft Azure
+  category: cloud
+  detect:
+    packages:
+      python:
+      - azure-identity
+      - azure-core
+      - azure-storage-blob
+      - azure-ai-inference
+      npm:
+      - '@azure/identity'
+      - '@azure/storage-blob'
+      - '@azure/core-rest-pipeline'
+    imports:
+    - from azure
+    - azure.identity
+    - '@azure/'
+    hosts:
+    - management.azure.com
+    - login.microsoftonline.com
+    - blob.core.windows.net
+    - openai.azure.com
+    env:
+    - AZURE_CLIENT_ID
+    - AZURE_TENANT_ID
+    - AZURE_CLIENT_SECRET
+    - AZURE_SUBSCRIPTION_ID
+    - AZURE_STORAGE_CONNECTION_STRING
+    terraform:
+    - azurerm
+    - azurerm_
+    - azuread
+    k8s_images:
+    - mcr.microsoft.com/azure-cli
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+      checked: '2026-11-13'
+      note: '"There is no separate contract to sign"; the HIPAA BAA "is available via the Microsoft Product Terms ... by default to all customers who are covered entities or business associates under HIPAA." DPA: execution of volume licensing agreement includes the BAA. Only in-scope services (see cloud-services-in-audit-scope).'
+    zero_retention:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+      checked: '2026-11-13'
+      note: Not applicable as a platform-wide term; storage is customer-controlled per service. HIPAA page opened does not address retention. Azure OpenAI terms not researched here.
+    default_retention:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+      checked: '2026-11-13'
+      note: No platform-wide default retention stated on the page opened; customer-configured per service.
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+      checked: '2026-11-13'
+      note: HIPAA page opened does not address training on customer data. Per-service AI terms not researched here.
+    regions:
+      value:
+      - Canada Central (Toronto) canadacentral
+      - Canada East (Quebec) canadaeast
+      - United States
+      - Europe
+      - Asia Pacific
+      - Brazil
+      - Mexico
+      - Chile
+      - Middle East
+      - Africa
+      - many others; see source_url
+      source_url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+      checked: '2026-11-13'
+      note: 'Rows: "Canada Central | 3 | Canada East | Toronto | Canada | canadacentral"; "Canada East | N/A | Canada Central | Quebec | Canada | canadaeast". Page lists all Azure public cloud regions.'
+    canada_region:
+      value: 'yes'
+      source_url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+      checked: '2026-11-13'
+      note: '"Canada Central | 3 | Canada East | Toronto | Canada | canadacentral" and "Canada East | N/A | Canada Central | Quebec". Paired with each other. Service availability per region varies.'
+    subprocessor_page:
+      value: https://servicetrust.microsoft.com/DocumentPage/86b17afa-bc9e-439a-8987-e82929d2c7ab
+      source_url: https://learn.microsoft.com/en-us/compliance/assurance/assurance-supplier-management
+      checked: '2026-11-13'
+      note: '"Microsoft provides notice by updating the Microsoft Online Services Subprocessor List" (linked to the Service Trust Portal URL in value). Portal document itself not opened (requires JS/sign-in).'
+- id: datadog
+  name: Datadog (incl. LLM / Agent Observability)
+  category: tracing
+  detect:
+    packages:
+      python:
+      - ddtrace
+      - datadog
+      - datadog-api-client
+      npm:
+      - dd-trace
+      - '@datadog/browser-rum'
+      - '@datadog/browser-logs'
+      - '@datadog/datadog-api-client'
+    imports:
+    - ddtrace
+    - from ddtrace.llmobs import LLMObs
+    - dd-trace
+    - '@datadog/'
+    hosts:
+    - datadoghq.com
+    - datadoghq.eu
+    - us3.datadoghq.com
+    - us5.datadoghq.com
+    - ap1.datadoghq.com
+    - ap2.datadoghq.com
+    - uk1.datadoghq.com
+    - ddog-gov.com
+    - browser-intake-datadoghq.com
+    env:
+    - DD_API_KEY
+    - DD_APP_KEY
+    - DD_SITE
+    - DD_LLMOBS_ENABLED
+    - DD_LLMOBS_ML_APP
+    - DD_LLMOBS_AGENTLESS_ENABLED
+    - DD_SERVICE
+    - DD_ENV
+    terraform:
+    - datadog
+    - datadog_
+    k8s_images:
+    - datadog/agent
+    - gcr.io/datadoghq/agent
+    - datadog/cluster-agent
+    - datadog/operator
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://docs.datadoghq.com/data_security/hipaa_compliance/
+      checked: '2026-11-13'
+      note: '"Datadog will sign a Business Associate Agreement (BAA) with customers that transmit protected health information (ePHI) through Datadog''s HIPAA-eligible services." Eligible list (https://www.datadoghq.com/legal/hipaa-eligible-services/, updated Jul 23 2026) includes "Agent Observability (formerly LLM Observability)" under Extended Eligible Services.'
+    zero_retention:
+      value: unknown
+      source_url: https://docs.datadoghq.com/llm_observability/data_governance/
+      checked: '2026-11-13'
+      note: No zero-retention option stated. Data governance page only lists fixed retention periods (15 days default, add-ons up to 90 days).
+    default_retention:
+      value: 'LLM/Agent Observability traces and spans: 15 days (30/60/90 with add-on); other products vary'
+      source_url: https://docs.datadoghq.com/llm_observability/data_governance/
+      checked: '2026-11-13'
+      note: '"Traces and spans from your instrumented applications are retained for 15 days on all plans by default." Annotated interactions kept 90 days; dataset records current version 3 years.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Searched datadoghq.com legal/privacy and LLM Observability docs; no vendor page found that states whether customer data trains Datadog models. HIPAA page says BAA customers cannot use third-party genAI services unless HIPAA-eligible.
+    regions:
+      value:
+      - US1 (US)
+      - US3 (US)
+      - US5 (US)
+      - EU1 (Germany)
+      - US1-FED (US)
+      - US2-FED (US)
+      - AP1 (Japan)
+      - AP2 (Australia)
+      - UK1 (UK)
+      source_url: https://docs.datadoghq.com/getting_started/site/
+      checked: '2026-11-13'
+      note: 'Site table: US1, US3, US5 "US"; EU1 "EU (Germany)"; US1-FED, US2-FED "US"; AP1 "Japan"; AP2 "Australia"; UK1 "UK". LLM Observability docs: "This product is not supported for your selected Datadog site" for app.ddog-gov.com and us2.ddog-gov.com.'
+    canada_region:
+      value: 'no'
+      source_url: https://docs.datadoghq.com/getting_started/site/
+      checked: '2026-11-13'
+      note: Site list is US1, US3, US5, EU1 "EU (Germany)", US1-FED, US2-FED, AP1 "Japan", AP2 "Australia", UK1 "UK"; no Canada site listed.
+    subprocessor_page:
+      value: https://www.datadoghq.com/subprocessors/
+      source_url: https://www.datadoghq.com/subprocessors/
+      checked: '2026-11-13'
+      note: Heading "Datadog Subprocessors"; "In order to provide our services, Datadog may engage third parties or other members of the Datadog corporate group". Last updated Oct 16 2026.
+- id: sentry
+  name: Sentry
+  category: errors
+  detect:
+    packages:
+      python:
+      - sentry-sdk
+      npm:
+      - '@sentry/node'
+      - '@sentry/browser'
+      - '@sentry/react'
+      - '@sentry/nextjs'
+      - '@sentry/cli'
+    imports:
+    - sentry_sdk
+    - import sentry_sdk
+    - '@sentry/'
+    hosts:
+    - sentry.io
+    - ingest.sentry.io
+    - ingest.us.sentry.io
+    - ingest.de.sentry.io
+    - us.sentry.io
+    - de.sentry.io
+    env:
+    - SENTRY_DSN
+    - SENTRY_AUTH_TOKEN
+    - SENTRY_ORG
+    - SENTRY_PROJECT
+    - SENTRY_ENVIRONMENT
+    - SENTRY_RELEASE
+    terraform:
+    - sentry
+    - sentry_
+    k8s_images:
+    - getsentry/sentry
+    - getsentry/relay
+    - getsentry/snuba
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://sentry.io/trust/privacy/
+      checked: '2026-11-13'
+      note: 'Plan-gated: "Our Business Associate Amendment (BAA) is available to customers on a qualifying plan (Business tier or higher)." Accepted electronically in-app; BAA text at https://sentry.io/legal/baa/. Not available on Developer/Team plans.'
+    zero_retention:
+      value: unknown
+      source_url: https://docs.sentry.io/security-legal-pii/security/data-retention-periods/
+      checked: '2026-11-13'
+      note: Retention page lists fixed periods by plan and data type; no zero-retention option stated.
+    default_retention:
+      value: 'Errors: 30 days (Developer), 90 days (Team, Business/Enterprise); spans/transactions 30 days; logs 30 days'
+      source_url: https://docs.sentry.io/security-legal-pii/security/data-retention-periods/
+      checked: '2026-11-13'
+      note: '"Errors | 30 days | 90 days | 90 days"; "Spans/Transactions | 30 days | 30 days* | 30 days + 13 months sampled*"; "Session Replays | 30 days | 90 days | 90 days".'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.sentry.io/product/ai-in-sentry/ai-privacy-and-security/
+      checked: '2026-11-13'
+      note: '"By default, your data will not be used to train generative AI models unless you give permission." Customers "may opt-in to further use of your data for product improvement." Statement covers generative AI models.'
+    regions:
+      value:
+      - United States (Iowa)
+      - European Union (Frankfurt, Germany)
+      source_url: https://docs.sentry.io/organization/data-storage-location/
+      checked: '2026-11-13'
+      note: '"Sentry supports data storage in both the US and the EU." Account data, org settings, audit logs, usage data, and support interactions always stored in US. "Your selection determines your data storage location only."'
+    canada_region:
+      value: 'no'
+      source_url: https://docs.sentry.io/organization/data-storage-location/
+      checked: '2026-11-13'
+      note: '"Sentry supports data storage in both the US and the EU." Only US (Iowa) and EU (Frankfurt) listed; no Canada option. Applies to SaaS; self-hosted Sentry is customer-located.'
+    subprocessor_page:
+      value: https://sentry.io/legal/subprocessors/
+      source_url: https://sentry.io/legal/subprocessors/
+      checked: '2026-11-13'
+      note: '"The following is a list of subprocessors that Sentry may engage to provide the Sentry service." Includes Anthropic and OpenAI (AI/ML, US) and Google Cloud Platform (EU, US).'
+- id: langsmith
+  name: LangSmith by LangChain
+  category: tracing
+  detect:
+    packages:
+      python:
+      - langsmith
+      npm:
+      - langsmith
+    imports:
+    - langsmith
+    - from langsmith
+    - import langsmith
+    hosts:
+    - api.smith.langchain.com
+    - eu.api.smith.langchain.com
+    - apac.api.smith.langchain.com
+    - aws.api.smith.langchain.com
+    - azure.api.smith.langchain.com
+    - smith.langchain.com
+    - beacon.langchain.com
+    env:
+    - LANGSMITH_API_KEY
+    - LANGSMITH_TRACING
+    - LANGSMITH_ENDPOINT
+    - LANGSMITH_PROJECT
+    - LANGCHAIN_API_KEY
+    - LANGCHAIN_TRACING_V2
+    - LANGCHAIN_ENDPOINT
+    - LANGCHAIN_PROJECT
+    terraform: []
+    k8s_images:
+    - langchain/langsmith
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://trust.langchain.com/faq
+      checked: '2026-11-13'
+      note: Trust center lists HIPAA under Compliance and FAQ says "LangChain aligns its privacy practices with GDPR, CCPA, HIPAA, and other applicable global data protection regulations." No page opened (trust center, pricing, ToS, cloud docs) states a BAA is offered or on which plan.
+    zero_retention:
+      value: unknown
+      source_url: https://docs.langchain.com/langsmith/administration-overview
+      checked: '2026-11-13'
+      note: Retention docs only describe base (14 days) and extended (180 days) tiers. No zero-retention option for the SaaS found on retention docs, pricing, or trust center. Self-hosted/hybrid deployment is offered on Enterprise as an alternative.
+    default_retention:
+      value: 14 days (base traces); 180 days for traces upgraded to extended retention
+      source_url: https://www.langchain.com/pricing
+      checked: '2026-11-13'
+      note: '"Base traces have a shorter retention period of 14 days." and "Extended traces have a longer retention period of 180 days." Admin docs: max long-lived SaaS retention 180 days starting September 14, 2026.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://trust.langchain.com/faq
+      checked: '2026-11-13'
+      note: '"No. LangChain does not use customer data to train AI models." ToS 4.2 also: LangChain "will not use Customer Data to train on, develop, or otherwise improve its products".'
+    regions:
+      value:
+      - United States (GCP us-central1 Iowa, AWS us-east-2 Ohio, Azure centralus Iowa)
+      - European Union (GCP europe-west4 Netherlands)
+      - Australia (GCP australia-southeast1 Sydney)
+      source_url: https://docs.langchain.com/langsmith/cloud
+      checked: '2026-11-13'
+      note: '"LangSmith Cloud runs in five regions on Google Cloud Platform (GCP), Amazon Web Services (AWS), and Microsoft Azure." Auth data on Supabase/AWS (Azure US auth in AWS us-east-1); billing data US only.'
+    canada_region:
+      value: 'no'
+      source_url: https://docs.langchain.com/langsmith/cloud
+      checked: '2026-11-13'
+      note: 'Region table lists only GCP US, GCP EU, GCP APAC, AWS US, Azure US: "LangSmith Cloud runs in five regions on Google Cloud Platform (GCP), Amazon Web Services (AWS), and Microsoft Azure." No Canada.'
+    subprocessor_page:
+      value: https://trust.langchain.com/subprocessors
+      source_url: https://trust.langchain.com/
+      checked: '2026-11-13'
+      note: 'Trust center update: "Our updated subprocessor list is available at our Trust Center" linking https://trust.langchain.com/subprocessors.'
+- id: langfuse
+  name: Langfuse Cloud
+  category: tracing
+  detect:
+    packages:
+      python:
+      - langfuse
+      npm:
+      - langfuse
+      - '@langfuse/tracing'
+      - '@langfuse/otel'
+      - '@langfuse/client'
+    imports:
+    - langfuse
+    - from langfuse
+    - import langfuse
+    - '@langfuse/'
+    hosts:
+    - cloud.langfuse.com
+    - us.cloud.langfuse.com
+    - jp.cloud.langfuse.com
+    - hipaa.cloud.langfuse.com
+    env:
+    - LANGFUSE_PUBLIC_KEY
+    - LANGFUSE_SECRET_KEY
+    - LANGFUSE_HOST
+    - LANGFUSE_BASE_URL
+    terraform: []
+    k8s_images:
+    - langfuse/langfuse
+    - langfuse/langfuse-worker
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://langfuse.com/security/hipaa
+      checked: '2026-11-13'
+      note: 'Plan and region gated: "Customers on Pro plan or higher in the HIPAA data region can complete and sign the BAA via Ironclad." Requires new account in hipaa.cloud.langfuse.com; not Hobby/Core.'
+    zero_retention:
+      value: unknown
+      source_url: https://langfuse.com/docs/administration/data-retention
+      checked: '2026-11-13'
+      note: 'No zero-retention mode found. Configurable retention has a floor: "we accept a number of days with a minimum of 3 days." Retention policies only on Pro and Enterprise.'
+    default_retention:
+      value: Indefinite while account is active unless a project retention policy is set (Pro/Enterprise)
+      source_url: https://langfuse.com/security/privacy-faq
+      checked: '2026-11-13'
+      note: '"Our Data Retention Policy states that customer data is retained for as long as an account remains active." Retention docs: "Without a retention policy, Langfuse does not automatically delete event data."'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://langfuse.com/security/privacy-faq
+      checked: '2026-11-13'
+      note: '"No. Langfuse does not train or fine-tunes ML/LLM models on Client Data." ClickHouse Langfuse Cloud Addendum 3.1 allows use of AI Data for product improvement "but not to train or fine-tune", with opt-out.'
+    regions:
+      value:
+      - United States (AWS us-west-2 Oregon)
+      - European Union (AWS eu-west-1 Ireland)
+      - Japan (AWS ap-northeast-1 Tokyo)
+      - HIPAA region (AWS us-west-2 Oregon)
+      source_url: https://langfuse.com/security/data-regions
+      checked: '2026-11-13'
+      note: 'Table rows: "US ... Oregon (AWS us-west-2)", "EU ... Ireland (AWS eu-west-1)", "Japan ... Tokyo (AWS ap-northeast-1)", "HIPAA ... Oregon (AWS us-west-2)". Backups go to same-jurisdiction secondary region.'
+    canada_region:
+      value: 'no'
+      source_url: https://langfuse.com/security/data-regions
+      checked: '2026-11-13'
+      note: 'Data regions table lists only US, EU, Japan, HIPAA (Oregon): "All data, user accounts, and infrastructure are completely separated between the regions." No Canada.'
+    subprocessor_page:
+      value: https://clickhouse.com/legal/agreements/langfuse-subprocessors
+      source_url: https://clickhouse.com/legal/agreements/langfuse-subprocessors
+      checked: '2026-11-13'
+      note: langfuse.com/security/subprocessors redirects here. "ClickHouse and its Affiliates may engage the following entities to process Customer Personal Data." Langfuse is now operated by ClickHouse.
+- id: helicone
+  name: Helicone
+  category: tracing
+  detect:
+    packages:
+      python:
+      - helicone
+      - helicone-helpers
+      - helicone-async
+      npm:
+      - '@helicone/helpers'
+      - '@helicone/async'
+      - '@helicone/helicone'
+    imports:
+    - helicone
+    - from helicone
+    - helicone_helpers
+    - helicone_async
+    - '@helicone/'
+    hosts:
+    - ai-gateway.helicone.ai
+    - oai.helicone.ai
+    - anthropic.helicone.ai
+    - gateway.helicone.ai
+    - api.helicone.ai
+    env:
+    - HELICONE_API_KEY
+    terraform: []
+    k8s_images:
+    - helicone
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://www.helicone.ai/pricing
+      checked: '2026-11-13'
+      note: Pricing lists Team plan feature "SOC-2 & HIPAA compliance" but no Helicone page opened (pricing, docs data-autonomy, terms, privacy) mentions a BAA. HIPAA claim alone does not establish BAA.
+    zero_retention:
+      value: available
+      source_url: https://docs.helicone.ai/features/advanced-usage/omit-logs
+      checked: '2026-11-13'
+      note: 'Per-request headers omit bodies: "To omit logging requests, set Helicone-Omit-Request to true." Bodies still sent to backend, "only stored in memory"; metrics/metadata still stored.'
+    default_retention:
+      value: 'Plan based: Hobby 7 days, Pro 1 month, Team 3 months, Enterprise forever'
+      source_url: https://www.helicone.ai/pricing
+      checked: '2026-11-13'
+      note: 'Compare plans table row (columns Hobby | Pro | Team | Enterprise): "Retention | 7 days | 1 month | 3 months | Forever".'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://www.helicone.ai/terms
+      checked: '2026-11-13'
+      note: Terms, privacy policy, pricing and data-autonomy docs do not mention model training on customer data. Privacy policy last updated Feb 28, 2023; site says Helicone "is now part of Experiential Labs".
+    regions:
+      value:
+      - United States
+      - European Union
+      source_url: https://docs.helicone.ai/references/data-autonomy
+      checked: '2026-11-13'
+      note: '"Choose between EU and US regions to meet your data residency and compliance requirements." Cloud provider regions not named.'
+    canada_region:
+      value: 'no'
+      source_url: https://docs.helicone.ai/references/data-autonomy
+      checked: '2026-11-13'
+      note: 'Only two regions offered: "Choose between EU and US regions to meet your data residency and compliance requirements."'
+    subprocessor_page:
+      value: unknown
+      source_url: https://www.helicone.ai/privacy
+      checked: '2026-11-13'
+      note: No sub-processor list found. Privacy policy names service providers (Google Analytics, Cloudflare, PostHog, GitHub, CircleCI, Stripe) but links no list; web search found no Helicone subprocessor page or trust center.
+- id: arize
+  name: Arize AX / Phoenix cloud
+  category: tracing
+  detect:
+    packages:
+      python:
+      - arize
+      - arize-otel
+      - arize-phoenix
+      - arize-phoenix-otel
+      - openinference-instrumentation
+      npm:
+      - '@arizeai/phoenix-client'
+      - '@arizeai/phoenix-otel'
+      - '@arizeai/openinference-core'
+    imports:
+    - arize
+    - from arize
+    - phoenix
+    - from phoenix
+    - openinference
+    - '@arizeai/'
+    hosts:
+    - otlp.arize.com
+    - api.arize.com
+    - app.arize.com
+    - flight.arize.com
+    - cloud.arize.com
+    - otlp.eu-west-1a.arize.com
+    - api.eu-west-1a.arize.com
+    - otlp.ca-central-1a.arize.com
+    - api.ca-central-1a.arize.com
+    - app.phoenix.arize.com
+    env:
+    - ARIZE_API_KEY
+    - ARIZE_SPACE_ID
+    - PHOENIX_API_KEY
+    - PHOENIX_COLLECTOR_ENDPOINT
+    - PHOENIX_CLIENT_HEADERS
+    terraform: []
+    k8s_images:
+    - arizephoenix/phoenix
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://arize.com/pricing/
+      checked: '2026-11-13'
+      note: Pricing Security table shows "HIPAA - -" (checked only for AX Enterprise column); trust center shows a "HIPAA Compliant" badge. No vendor page opened states a BAA is offered. Likely Enterprise-only but unconfirmed.
+    zero_retention:
+      value: unknown
+      source_url: https://arize.com/pricing/
+      checked: '2026-11-13'
+      note: No zero-retention option found on pricing, data regions docs, ToS or privacy policy. Retention is 15 days / 30 days / Custom by plan; self-hosted AX available on Enterprise.
+    default_retention:
+      value: 'Plan based: AX Free 15 days, AX Pro 30 days, AX Enterprise custom'
+      source_url: https://arize.com/pricing/
+      checked: '2026-11-13'
+      note: 'Plan cards: AX Free "Retention15 days", AX Pro "Retention30 days", AX Enterprise "RetentionCustom". Phoenix Cloud retention not listed on this page.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://arize.com/privacy-policy/
+      checked: '2026-11-13'
+      note: 'Only AI features covered: "We do not use your inputs to AI-powered features to train our models unless you separately consent to such use." ToS 5.1 licenses Customer Data "to maintain, provide, enhance, and improve"; trace data training not addressed.'
+    regions:
+      value:
+      - United States
+      - European Union (eu-west-1a)
+      - Canada (ca-central-1a)
+      source_url: https://arize.com/docs/ax/security-and-settings/compliance/data-regions
+      checked: '2026-11-13'
+      note: '"Arize AX runs in the United States, the European Union, and Canada." Pricing shows "Data region US or EU or CA" on all AX plans. Phoenix Cloud regions not verified.'
+    canada_region:
+      value: 'yes'
+      source_url: https://arize.com/docs/ax/security-and-settings/compliance/data-regions
+      checked: '2026-11-13'
+      note: '"Your account is provisioned in one of these regions and its data stays there, which lets you meet data residency requirements". Applies to Arize AX, not verified for Phoenix Cloud.'
+    subprocessor_page:
+      value: unknown
+      source_url: https://arize.com/trust-center/
+      checked: '2026-11-13'
+      note: Trust center, privacy policy and ToS opened; none link or contain a sub-processor list. Web search found no Arize-owned subprocessor page.
+- id: posthog
+  name: PostHog Cloud
+  category: analytics
+  detect:
+    packages:
+      python:
+      - posthog
+      npm:
+      - posthog-js
+      - posthog-node
+    imports:
+    - posthog
+    - from posthog
+    - import posthog
+    - posthog-js
+    - posthog-node
+    hosts:
+    - us.i.posthog.com
+    - eu.i.posthog.com
+    - app.posthog.com
+    - us.posthog.com
+    - eu.posthog.com
+    - us-assets.i.posthog.com
+    - eu-assets.i.posthog.com
+    env:
+    - POSTHOG_API_KEY
+    - POSTHOG_HOST
+    - NEXT_PUBLIC_POSTHOG_KEY
+    - NEXT_PUBLIC_POSTHOG_HOST
+    terraform: []
+    k8s_images:
+    - posthog/posthog
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://posthog.com/docs/privacy/hipaa-compliance
+      checked: '2026-11-13'
+      note: 'Cloud only, and only with the Boost, Scale or Enterprise platform package (custom BAA Enterprise only). Quote: "BAAs are only available to users with a platform package for our standard BAA". PostHog AI and managed reverse proxy are not covered by BAA.'
+    zero_retention:
+      value: unknown
+      source_url: https://posthog.com/docs/data/events-retention
+      checked: '2026-11-13'
+      note: 'No no-retention mode described; retention window is customizable on paid plans but expired events are not deleted immediately: "we do not automatically delete events as soon as they expire".'
+    default_retention:
+      value: 'Events: 1 year (Free); 2 years for paid plans started on/after 2026-11-05 (legacy paid plans 7 years); person profiles kept until deleted'
+      source_url: https://posthog.com/docs/data/events-retention
+      checked: '2026-11-13'
+      note: '"All projects on the Free plan have a 1-year retention period." and "These retention periods apply to organizations that start a paid plan on or after November 5, 2026". Session replay and AI events have separate rules.'
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: https://posthog.com/docs/posthog-ai/faq
+      checked: '2026-11-13'
+      note: '"PostHog does train its own models on anonymized data." Disable via org setting "Enable AI training on anonymized data". FAQ does not state per-region defaults; see notes file.'
+    regions:
+      value:
+      - US
+      - EU (Germany, Frankfurt)
+      source_url: https://posthog.com/subprocessors
+      checked: '2026-11-13'
+      note: 'AWS cloud storage location: "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)". Cloudflare edge transit is global.'
+    canada_region:
+      value: 'no'
+      source_url: https://posthog.com/subprocessors
+      checked: '2026-11-13'
+      note: 'Only two cloud regions listed for storage: "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)". GDPR docs page likewise names only US and EU.'
+    subprocessor_page:
+      value: https://posthog.com/subprocessors
+      source_url: https://posthog.com/subprocessors
+      checked: '2026-11-13'
+      note: '"The table below identifies PostHog''s Subprocessors, details the nature and purpose of their services, and location of the processing." Last updated November 6, 2026.'
+- id: mixpanel
+  name: Mixpanel
+  category: analytics
+  detect:
+    packages:
+      python:
+      - mixpanel
+      npm:
+      - mixpanel-browser
+      - mixpanel
+    imports:
+    - mixpanel
+    - from mixpanel
+    - import mixpanel
+    - mixpanel-browser
+    hosts:
+    - api.mixpanel.com
+    - api-js.mixpanel.com
+    - api-eu.mixpanel.com
+    - api-in.mixpanel.com
+    - cdn.mxpnl.com
+    env:
+    - MIXPANEL_TOKEN
+    - MIXPANEL_PROJECT_TOKEN
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: enterprise_only
+      source_url: https://mixpanel.com/pricing/
+      checked: '2026-11-13'
+      note: 'Pricing table: "HIPAA compliance tools (Including BAAs): Free - Not available; Growth - Not available; Enterprise - Available."'
+    zero_retention:
+      value: unknown
+      source_url: https://mixpanel.com/legal/ai-compliance/
+      checked: '2026-11-13'
+      note: 'No no-retention option for analytics data found. ZDR applies only to LLM providers behind AI features: "Mixpanel has implemented Zero-Data-Retention (ZDR) protocols with the LLMs that power Mixpanel AI."'
+    default_retention:
+      value: 'Events: 2 years (5 years for projects created before 2025-09-01); session replays 30 days'
+      source_url: https://docs.mixpanel.com/docs/privacy/gdpr-compliance
+      checked: '2026-11-13'
+      note: '"As of September 1, 2025, Mixpanel''s event retention period is 2 years." Replays "are stored for 30 days from ingestion date." Deleted projects kept 60-90 days.'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://mixpanel.com/legal/ai-compliance/
+      checked: '2026-11-13'
+      note: '"Your data is not used for model training across customers." Gen AI addendum 1.4.2 still lets Mixpanel use de-identified AI Inputs/Outputs to improve AI Features (no LLM training).'
+    regions:
+      value:
+      - US
+      - EU (Netherlands, Finland, Belgium, Germany)
+      - India
+      source_url: https://mixpanel.com/legal/subprocessor-list/
+      checked: '2026-11-13'
+      note: GCP hosting "USA, EU (Netherlands, Finland, Belgium, Germany), or India" per customer selection. AI features may process outside EU/India, including US.
+    canada_region:
+      value: 'no'
+      source_url: https://mixpanel.com/legal/subprocessor-list/
+      checked: '2026-11-13'
+      note: Hosting locations listed are only "USA, EU (Netherlands, Finland, Belgium, Germany), or India"; Canada not listed.
+    subprocessor_page:
+      value: https://mixpanel.com/legal/subprocessor-list/
+      source_url: https://mixpanel.com/legal/subprocessor-list/
+      checked: '2026-11-13'
+      note: '"This Subprocessor List is effective as of October 21, 2026." Includes Anthropic, OpenAI, Google Vertex AI for AI features.'
+- id: amplitude
+  name: Amplitude
+  category: analytics
+  detect:
+    packages:
+      python:
+      - amplitude-analytics
+      npm:
+      - '@amplitude/analytics-browser'
+      - '@amplitude/analytics-node'
+      - amplitude-js
+    imports:
+    - amplitude
+    - from amplitude
+    - '@amplitude/analytics-browser'
+    - '@amplitude/analytics-node'
+    - amplitude-js
+    hosts:
+    - api2.amplitude.com
+    - api.amplitude.com
+    - api.eu.amplitude.com
+    - cdn.amplitude.com
+    env:
+    - AMPLITUDE_API_KEY
+    - AMPLITUDE_SECRET_KEY
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://amplitude.com/pricing
+      checked: '2026-11-13'
+      note: 'Growth and Enterprise plans only: "Amplitude can enter a Business Associate Agreement (BAA) with customers on Growth and Enterprise plans" and "A BAA is not available on Free or Plus plans."'
+    zero_retention:
+      value: unknown
+      source_url: https://amplitude.com/security-and-privacy
+      checked: '2026-11-13'
+      note: 'Event retention configurable via TTL: "Control how long event data lives in your Amplitude instance with our Time to Live functionality." No no-retention option stated. ZDR applies only to LLMs behind AI Agents.'
+    default_retention:
+      value: 'Plan-based: 1 year Free, 2 years Plus, 7 years Growth and Enterprise'
+      source_url: https://amplitude.com/docs/admin/billing-use/plans-and-billing
+      checked: '2026-11-13'
+      note: 'Plans table rows: "Free | 1 year", "Plus | 2 years", "Growth | 7 years", "Enterprise | 7 years". Pricing page also says Enterprise has custom data retention.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://amplitude.com/docs/amplitude-ai/privacy-and-security
+      checked: '2026-11-13'
+      note: 'Statements found are narrow: "never train third-party models on customer data" and AI partners are contractually barred. No clear statement on Amplitude training its own models on customer data.'
+    regions:
+      value:
+      - US
+      - EU (Frankfurt, Germany)
+      source_url: https://amplitude.com/security-and-privacy
+      checked: '2026-11-13'
+      note: '"Amplitude uses AWS-hosted data centers in the United States and Frankfurt, Germany."'
+    canada_region:
+      value: 'no'
+      source_url: https://amplitude.com/security-and-privacy
+      checked: '2026-11-13'
+      note: 'Only listed data centers: "AWS-hosted data centers in the United States and Frankfurt, Germany." Amplitude Canada Limited on subprocessor list is remote-access support only, not hosting.'
+    subprocessor_page:
+      value: https://amplitude.com/subprocessor-list
+      source_url: https://amplitude.com/subprocessor-list
+      checked: '2026-11-13'
+      note: '"Amplitude may use Subprocessors to Process Customer Data in its provision of the Amplitude Services." Security page says full list is also in DPA Schedule B.'
+- id: segment
+  name: Segment by Twilio
+  category: analytics
+  detect:
+    packages:
+      python:
+      - segment-analytics-python
+      - analytics-python
+      npm:
+      - '@segment/analytics-next'
+      - '@segment/analytics-node'
+      - analytics-node
+    imports:
+    - segment.analytics
+    - import analytics
+    - '@segment/analytics-next'
+    - '@segment/analytics-node'
+    - analytics-node
+    hosts:
+    - api.segment.io
+    - cdn.segment.com
+    - cdn.segment.io
+    - events.eu1.segmentapis.com
+    - cdn.eu1.segmentcdn.com
+    env:
+    - SEGMENT_WRITE_KEY
+    terraform:
+    - segmentio/segment
+    - segment_
+    k8s_images: []
+  facts:
+    baa_available:
+      value: enterprise_only
+      source_url: https://www.twilio.com/docs/segment/privacy/hipaa-eligible-segment
+      checked: '2026-11-13'
+      note: 'Business Tier (top tier) only: "Twilio BAAs are available to customers on a Business Tier plan." Products used must be on Twilio''s HIPAA Eligible Products list.'
+    zero_retention:
+      value: unknown
+      source_url: https://www.twilio.com/docs/segment/privacy/data-retention-policy
+      checked: '2026-11-13'
+      note: Selectable archive retention options are 30, 90, 180, 365 days and 3 years; no zero option stated. "Segment recommends keeping your data for at least 30 days to enable replays of your data."
+    default_retention:
+      value: 'Archive events: 3 years Business, 365 days Team, 180 days Free'
+      source_url: https://www.twilio.com/docs/segment/privacy/data-retention-policy
+      checked: '2026-11-13'
+      note: '"The default data retention period for each of the data types is as follows:" Business 3 years, Team 365 days, Free 180 days. "Segment no longer supports unlimited data retention."'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://www.twilio.com/en-us/legal/ai-terms/predictive-generative-ai-features
+      checked: '2026-11-13'
+      note: 'Scope is AI/ML feature content. Sec 4.1(b): not used to train other AI/ML Features "without Customer''s acceptance of or agreement to supplemental terms". 4.1(a)(iv) allows training solely for Customer''s benefit.'
+    regions:
+      value:
+      - US (Oregon)
+      - EU (Dublin, Ireland)
+      source_url: https://www.twilio.com/docs/segment/guides/regional-segment
+      checked: '2026-11-13'
+      note: '"By default, new workspaces use U.S. infrastructure (based in Oregon)." EU workspaces ingest via Dublin; "Only EU workspaces store data exclusively in the EU."'
+    canada_region:
+      value: 'no'
+      source_url: https://www.twilio.com/docs/segment/guides/regional-segment
+      checked: '2026-11-13'
+      note: Only US West and EU West regions offered; "Expansion of Regional Segment beyond the EU is under evaluation by Segment Product and R&D."
+    subprocessor_page:
+      value: https://www.twilio.com/en-us/legal/sub-processors
+      source_url: https://www.twilio.com/en-us/legal/sub-processors
+      checked: '2026-11-13'
+      note: 'Twilio-wide list covering Segment: "Twilio uses the third party companies below (each, a "sub-processor") to process personal data." Last updated September 2026.'
+- id: fullstory
+  name: FullStory
+  category: analytics
+  detect:
+    packages:
+      python: []
+      npm:
+      - '@fullstory/browser'
+      - '@fullstory/snippet'
+    imports:
+    - '@fullstory/browser'
+    - '@fullstory/snippet'
+    - FullStory
+    hosts:
+    - edge.fullstory.com
+    - rs.fullstory.com
+    - api.fullstory.com
+    - edge.eu1.fullstory.com
+    - rs.eu1.fullstory.com
+    - api.eu1.fullstory.com
+    env:
+    - FULLSTORY_API_KEY
+    - FULLSTORY_ORG_ID
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: 'Could not open vendor page: fullstory.com and help.fullstory.com resolve to 0.0.0.0 on this network (local DNS blocklist). Candidate page: help.fullstory.com/hc/en-us/articles/17635706856599.'
+    zero_retention:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Could not open any fullstory.com page (local DNS block); no retention page verified.
+    default_retention:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Could not open any fullstory.com page (local DNS block); no retention page verified.
+    trains_on_inputs_default:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Could not open any fullstory.com page (local DNS block); no AI/ML training statement verified.
+    regions:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: 'Could not open vendor page (local DNS block). Candidate page: help.fullstory.com/hc/en-us/articles/8901113940375 (Fullstory Data Residency).'
+    canada_region:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: Could not open vendor data residency page (local DNS block).
+    subprocessor_page:
+      value: unknown
+      source_url: ''
+      checked: '2026-11-13'
+      note: 'Could not open vendor page (local DNS block). Candidate page from search: www.fullstory.com/legal/subprocessor-list/ (not verified).'
+- id: logrocket
+  name: LogRocket
+  category: analytics
+  detect:
+    packages:
+      python: []
+      npm:
+      - logrocket
+      - logrocket-react
+    imports:
+    - logrocket
+    - LogRocket.init
+    - logrocket-react
+    hosts:
+    - cdn.logrocket.io
+    - cdn.lr-ingest.io
+    - r.lr-ingest.io
+    - api.logrocket.com
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: unknown
+      source_url: https://logrocket.com/terms-and-conditions
+      checked: '2026-11-13'
+      note: Terms define Sensitive Data to include "health or medical information" (citing HIPAA) and say "Customer agrees that it will not provide any Sensitive Data to LogRocket." No BAA for SaaS found; pricing page only tags self-hosted Healthcare with HIPAA, HITRUST, BAA.
+    zero_retention:
+      value: unknown
+      source_url: https://docs.logrocket.com/docs/security
+      checked: '2026-11-13'
+      note: 'Only on-request erasure is documented: "The request will be carried out by the LogRocket operations team within 24 hours". No no-retention mode stated.'
+    default_retention:
+      value: unknown
+      source_url: https://docs.logrocket.com/docs/extended-session-retention
+      checked: '2026-11-13'
+      note: 'Plan-dependent, not published: "You can check your retention period under Plans in the Settings menu." Extended retention: "Save watched sessions for 1 year."'
+    trains_on_inputs_default:
+      value: 'no'
+      source_url: https://docs.logrocket.com/docs/logrocket-galileo-ai-privacy-faq
+      checked: '2026-11-13'
+      note: '"We don''t currently train any models using customer data or have any plans to do so." Terms still allow use of anonymized/de-identified Customer Data for product improvement.'
+    regions:
+      value:
+      - United States
+      source_url: https://docs.logrocket.com/docs/q-a
+      checked: '2026-11-13'
+      note: '"For SaaS customers, data is hosted in the United States". Self-hosted (Enterprise) runs on customer infrastructure.'
+    canada_region:
+      value: 'no'
+      source_url: https://docs.logrocket.com/docs/q-a
+      checked: '2026-11-13'
+      note: 'SaaS hosting is US only: "For SaaS customers, data is hosted in the United States". Self-hosted Enterprise option could be deployed anywhere by the customer.'
+    subprocessor_page:
+      value: unknown
+      source_url: https://logrocket.com/privacy
+      checked: '2026-11-13'
+      note: No public list found in privacy policy, terms, GDPR docs, or docs index; privacy policy only says third parties "include our web host provider, other SaaS providers". Trust center is email-gated.
+- id: google-analytics
+  name: Google Analytics 4
+  category: analytics
+  detect:
+    packages:
+      python:
+      - google-analytics-data
+      - google-analytics-admin
+      npm:
+      - '@google-analytics/data'
+      - '@google-analytics/admin'
+    imports:
+    - gtag(
+    - googletagmanager.com/gtag/js
+    - google.analytics.data
+    - '@google-analytics/data'
+    hosts:
+    - www.google-analytics.com
+    - region1.google-analytics.com
+    - www.googletagmanager.com
+    - analyticsdata.googleapis.com
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'no'
+      source_url: https://support.google.com/analytics/answer/13297105?hl=en
+      checked: '2026-11-13'
+      note: Google "does not offer Business Associate Agreements in connection with this service." HIPAA-regulated entities must not expose to Google any data that may be considered PHI; GA is not for PHI.
+    zero_retention:
+      value: unknown
+      source_url: https://support.google.com/analytics/answer/7667196?hl=en
+      checked: '2026-11-13'
+      note: Retention options are 2 or 14 months (26/38/50 for 360); no zero-retention option listed, and "the data retention setting does not affect standard aggregated reports".
+    default_retention:
+      value: 'User-level and event data: configurable 2 or 14 months (360: up to 50 months); aggregated reports not affected'
+      source_url: https://support.google.com/analytics/answer/7667196?hl=en
+      checked: '2026-11-13'
+      note: '"For Google Analytics properties, you can set the retention period of user-level data to:" 2 or 14 months. Page does not state which is the default.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://support.google.com/analytics/answer/1011397?hl=en
+      checked: '2026-11-13'
+      note: No mention of AI/ML training. Data sharing setting lets Google "use this data to improve Google products and services"; page does not state the default ("You must customize your data sharing settings").
+    regions:
+      value: unknown
+      source_url: https://support.google.com/analytics/answer/6004245?hl=en
+      checked: '2026-11-13'
+      note: No selectable regions; only "Google operates a geographically distributed set of data centers". No data residency option documented.
+    canada_region:
+      value: unknown
+      source_url: https://support.google.com/analytics/answer/6004245?hl=en
+      checked: '2026-11-13'
+      note: Data center locations not listed ("geographically distributed set of data centers"). Google Canada Corporation is a GA affiliate subprocessor, which does not mean Canadian storage.
+    subprocessor_page:
+      value: https://business.safety.google/adssubprocessors/
+      source_url: https://business.safety.google/adssubprocessors/
+      checked: '2026-11-13'
+      note: '"Google Ads Data Processing Terms - Subprocessor Information"; covers Google Analytics, Analytics 360 and Analytics for Firebase.'
+- id: intercom
+  name: Intercom
+  category: support
+  detect:
+    packages:
+      python:
+      - python-intercom
+      npm:
+      - '@intercom/messenger-js-sdk'
+      - intercom-client
+    imports:
+    - '@intercom/messenger-js-sdk'
+    - intercom-client
+    - window.Intercom
+    - from intercom
+    hosts:
+    - api.intercom.io
+    - api.eu.intercom.io
+    - api.au.intercom.io
+    - widget.intercom.io
+    - js.intercomcdn.com
+    - api-iam.intercom.io
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: enterprise_only
+      source_url: https://www.intercom.com/help/en/articles/8827723-contacts-faqs
+      checked: '2026-11-13'
+      note: '"we can enter into a business associate agreement with your organization." "This requires subscribing to Intercom''s Expert plan" (top tier). Without a BAA, ePHI is prohibited.'
+    zero_retention:
+      value: unknown
+      source_url: https://www.intercom.com/security
+      checked: '2026-11-13'
+      note: 'No no-retention mode for customer data. Only AI subprocessors: "with zero retention once a response is generated" (third-party AI providers).'
+    default_retention:
+      value: Retained for the agreement term; deleted within 30 days of written request, or 180 days after termination
+      source_url: https://www.intercom.com/legal/data-processing-agreement
+      checked: '2026-11-13'
+      note: '"Intercom will automatically delete it from our systems 180 days after the termination or expiration of this Agreement." Backups deleted 14 days after deletion.'
+    trains_on_inputs_default:
+      value: unknown
+      source_url: https://www.intercom.com/security
+      checked: '2026-11-13'
+      note: 'Security FAQ: "Fin can use anonymized customer data for model fine-tuning" with opt-out, but same page says Fin trains only on approved knowledge. Contradictory; not recorded.'
+    regions:
+      value:
+      - United States
+      - European Union (Ireland)
+      - Australia
+      source_url: https://www.intercom.com/help/en/articles/8106177-how-data-is-hosted-and-processed-in-intercom
+      checked: '2026-11-13'
+      note: '"hosted in Amazon Web Services (AWS) facilities in the USA (us-east-1)", plus "Dublin, Ireland (eu-west-1), and Sydney, Australia." AU AI processing on Bedrock occurs in USA.'
+    canada_region:
+      value: 'no'
+      source_url: https://www.intercom.com/help/en/articles/8106177-how-data-is-hosted-and-processed-in-intercom
+      checked: '2026-11-13'
+      note: Listed hosting is "USA (us-east-1)", "Dublin, Ireland (eu-west-1), and Sydney, Australia." Canada is not listed.
+    subprocessor_page:
+      value: https://www.intercom.com/legal/subprocessors-list
+      source_url: https://www.intercom.com/legal/subprocessors-list
+      checked: '2026-11-13'
+      note: '"Intercom is a data processor and engages certain onward subprocessors." Separate lists for US, EU and AU hosting.'
+- id: zendesk
+  name: Zendesk
+  category: support
+  detect:
+    packages:
+      python:
+      - zenpy
+      npm:
+      - node-zendesk
+    imports:
+    - zenpy
+    - from zenpy
+    - node-zendesk
+    hosts:
+    - zendesk.com
+    - static.zdassets.com
+    - ekr.zdassets.com
+    env: []
+    terraform: []
+    k8s_images: []
+  facts:
+    baa_available:
+      value: 'yes'
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408832117786-Advanced-Compliance
+      checked: '2026-11-13'
+      note: '"Zendesk customers can sign a Healthcare Agreement with Zendesk." Requires Advanced Compliance add-on (or Suite Professional/Enterprise including it); "Coverage applies only to features expressly identified as Covered Services."'
+    zero_retention:
+      value: unknown
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408883628954-Zendesk-Service-Data-Deletion-Policy
+      checked: '2026-11-13'
+      note: No no-retention option found; deletion policy covers termination only and "We do not offer expedited deletion of Service Data."
+    default_retention:
+      value: Retained while account active; deletion starts 90 days after cancellation/termination
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408883628954-Zendesk-Service-Data-Deletion-Policy
+      checked: '2026-11-13'
+      note: Deletion begins "ninety (90) days after your Account for one of the Services listed below is canceled or terminated". Active-account retention not stated explicitly.
+    trains_on_inputs_default:
+      value: opt_out
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408831944730-Supplemental-terms-Zendesk-s-service-specific-terms
+      checked: '2026-11-13'
+      note: '"Customer may opt out of research and model training by contacting Zendesk customer support". Trust center: "Zendesk uses Service Data to train its generic, cross-account machine learning models".'
+    regions:
+      value:
+      - United States
+      - European Economic Area
+      - United Kingdom
+      - Japan
+      - Australia
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408883599130
+      checked: '2026-11-13'
+      note: '"Hosted in any Zendesk region (i.e., the United States, the European Economic Area," "the United Kingdom, Japan (Tokyo or Osaka), or Australia)". Requires Data Center Location add-on.'
+    canada_region:
+      value: 'no'
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408883599130
+      checked: '2026-11-13'
+      note: 'Hosting regions listed: "the United States, the European Economic Area," "the United Kingdom, Japan (Tokyo or Osaka), or Australia)". Canada only appears as a Contact Center subprocessor location.'
+    subprocessor_page:
+      value: https://support.zendesk.com/hc/en-us/articles/4408883061530-Sub-processor-Policy
+      source_url: https://support.zendesk.com/hc/en-us/articles/4408883061530-Sub-processor-Policy
+      checked: '2026-11-13'
+      note: 'Trust center: "provides an up-to-date list of the names and locations of all sub-processors."'

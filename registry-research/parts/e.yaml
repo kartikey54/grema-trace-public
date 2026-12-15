@@ -1,0 +1,187 @@
+- id: langsmith
+  name: LangSmith by LangChain
+  category: tracing
+  detect:
+    packages: {python: [langsmith], npm: [langsmith]}
+    imports: ["langsmith", "from langsmith", "import langsmith"]
+    hosts: ["api.smith.langchain.com", "eu.api.smith.langchain.com", "apac.api.smith.langchain.com", "aws.api.smith.langchain.com", "azure.api.smith.langchain.com", "smith.langchain.com", "beacon.langchain.com"]
+    env: ["LANGSMITH_API_KEY", "LANGSMITH_TRACING", "LANGSMITH_ENDPOINT", "LANGSMITH_PROJECT", "LANGCHAIN_API_KEY", "LANGCHAIN_TRACING_V2", "LANGCHAIN_ENDPOINT", "LANGCHAIN_PROJECT"]
+    terraform: []
+    k8s_images: ["langchain/langsmith"]
+  facts:
+    baa_available:
+      value: unknown
+      source_url: "https://trust.langchain.com/faq"
+      checked: "2026-11-13"
+      note: "Trust center lists HIPAA under Compliance and FAQ says \"LangChain aligns its privacy practices with GDPR, CCPA, HIPAA, and other applicable global data protection regulations.\" No page opened (trust center, pricing, ToS, cloud docs) states a BAA is offered or on which plan."
+    zero_retention:
+      value: unknown
+      source_url: "https://docs.langchain.com/langsmith/administration-overview"
+      checked: "2026-11-13"
+      note: "Retention docs only describe base (14 days) and extended (180 days) tiers. No zero-retention option for the SaaS found on retention docs, pricing, or trust center. Self-hosted/hybrid deployment is offered on Enterprise as an alternative."
+    default_retention:
+      value: "14 days (base traces); 180 days for traces upgraded to extended retention"
+      source_url: "https://www.langchain.com/pricing"
+      checked: "2026-11-13"
+      note: "\"Base traces have a shorter retention period of 14 days.\" and \"Extended traces have a longer retention period of 180 days.\" Admin docs: max long-lived SaaS retention 180 days starting September 14, 2026."
+    trains_on_inputs_default:
+      value: "no"
+      source_url: "https://trust.langchain.com/faq"
+      checked: "2026-11-13"
+      note: "\"No. LangChain does not use customer data to train AI models.\" ToS 4.2 also: LangChain \"will not use Customer Data to train on, develop, or otherwise improve its products\"."
+    regions:
+      value: ["United States (GCP us-central1 Iowa, AWS us-east-2 Ohio, Azure centralus Iowa)", "European Union (GCP europe-west4 Netherlands)", "Australia (GCP australia-southeast1 Sydney)"]
+      source_url: "https://docs.langchain.com/langsmith/cloud"
+      checked: "2026-11-13"
+      note: "\"LangSmith Cloud runs in five regions on Google Cloud Platform (GCP), Amazon Web Services (AWS), and Microsoft Azure.\" Auth data on Supabase/AWS (Azure US auth in AWS us-east-1); billing data US only."
+    canada_region:
+      value: "no"
+      source_url: "https://docs.langchain.com/langsmith/cloud"
+      checked: "2026-11-13"
+      note: "Region table lists only GCP US, GCP EU, GCP APAC, AWS US, Azure US: \"LangSmith Cloud runs in five regions on Google Cloud Platform (GCP), Amazon Web Services (AWS), and Microsoft Azure.\" No Canada."
+    subprocessor_page:
+      value: "https://trust.langchain.com/subprocessors"
+      source_url: "https://trust.langchain.com/"
+      checked: "2026-11-13"
+      note: "Trust center update: \"Our updated subprocessor list is available at our Trust Center\" linking https://trust.langchain.com/subprocessors."
+
+- id: langfuse
+  name: Langfuse Cloud
+  category: tracing
+  detect:
+    packages: {python: [langfuse], npm: [langfuse, "@langfuse/tracing", "@langfuse/otel", "@langfuse/client"]}
+    imports: ["langfuse", "from langfuse", "import langfuse", "@langfuse/"]
+    hosts: ["cloud.langfuse.com", "us.cloud.langfuse.com", "jp.cloud.langfuse.com", "hipaa.cloud.langfuse.com"]
+    env: ["LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST", "LANGFUSE_BASE_URL"]
+    terraform: []
+    k8s_images: ["langfuse/langfuse", "langfuse/langfuse-worker"]
+  facts:
+    baa_available:
+      value: "yes"
+      source_url: "https://langfuse.com/security/hipaa"
+      checked: "2026-11-13"
+      note: "Plan and region gated: \"Customers on Pro plan or higher in the HIPAA data region can complete and sign the BAA via Ironclad.\" Requires new account in hipaa.cloud.langfuse.com; not Hobby/Core."
+    zero_retention:
+      value: unknown
+      source_url: "https://langfuse.com/docs/administration/data-retention"
+      checked: "2026-11-13"
+      note: "No zero-retention mode found. Configurable retention has a floor: \"we accept a number of days with a minimum of 3 days.\" Retention policies only on Pro and Enterprise."
+    default_retention:
+      value: "Indefinite while account is active unless a project retention policy is set (Pro/Enterprise)"
+      source_url: "https://langfuse.com/security/privacy-faq"
+      checked: "2026-11-13"
+      note: "\"Our Data Retention Policy states that customer data is retained for as long as an account remains active.\" Retention docs: \"Without a retention policy, Langfuse does not automatically delete event data.\""
+    trains_on_inputs_default:
+      value: "no"
+      source_url: "https://langfuse.com/security/privacy-faq"
+      checked: "2026-11-13"
+      note: "\"No. Langfuse does not train or fine-tunes ML/LLM models on Client Data.\" ClickHouse Langfuse Cloud Addendum 3.1 allows use of AI Data for product improvement \"but not to train or fine-tune\", with opt-out."
+    regions:
+      value: ["United States (AWS us-west-2 Oregon)", "European Union (AWS eu-west-1 Ireland)", "Japan (AWS ap-northeast-1 Tokyo)", "HIPAA region (AWS us-west-2 Oregon)"]
+      source_url: "https://langfuse.com/security/data-regions"
+      checked: "2026-11-13"
+      note: "Table rows: \"US ... Oregon (AWS us-west-2)\", \"EU ... Ireland (AWS eu-west-1)\", \"Japan ... Tokyo (AWS ap-northeast-1)\", \"HIPAA ... Oregon (AWS us-west-2)\". Backups go to same-jurisdiction secondary region."
+    canada_region:
+      value: "no"
+      source_url: "https://langfuse.com/security/data-regions"
+      checked: "2026-11-13"
+      note: "Data regions table lists only US, EU, Japan, HIPAA (Oregon): \"All data, user accounts, and infrastructure are completely separated between the regions.\" No Canada."
+    subprocessor_page:
+      value: "https://clickhouse.com/legal/agreements/langfuse-subprocessors"
+      source_url: "https://clickhouse.com/legal/agreements/langfuse-subprocessors"
+      checked: "2026-11-13"
+      note: "langfuse.com/security/subprocessors redirects here. \"ClickHouse and its Affiliates may engage the following entities to process Customer Personal Data.\" Langfuse is now operated by ClickHouse."
+
+- id: helicone
+  name: Helicone
+  category: tracing
+  detect:
+    packages: {python: [helicone, helicone-helpers, helicone-async], npm: ["@helicone/helpers", "@helicone/async", "@helicone/helicone"]}
+    imports: ["helicone", "from helicone", "helicone_helpers", "helicone_async", "@helicone/"]
+    hosts: ["ai-gateway.helicone.ai", "oai.helicone.ai", "anthropic.helicone.ai", "gateway.helicone.ai", "api.helicone.ai"]
+    env: ["HELICONE_API_KEY"]
+    terraform: []
+    k8s_images: ["helicone"]
+  facts:
+    baa_available:
+      value: unknown
+      source_url: "https://www.helicone.ai/pricing"
+      checked: "2026-11-13"
+      note: "Pricing lists Team plan feature \"SOC-2 & HIPAA compliance\" but no Helicone page opened (pricing, docs data-autonomy, terms, privacy) mentions a BAA. HIPAA claim alone does not establish BAA."
+    zero_retention:
+      value: available
+      source_url: "https://docs.helicone.ai/features/advanced-usage/omit-logs"
+      checked: "2026-11-13"
+      note: "Per-request headers omit bodies: \"To omit logging requests, set Helicone-Omit-Request to true.\" Bodies still sent to backend, \"only stored in memory\"; metrics/metadata still stored."
+    default_retention:
+      value: "Plan based: Hobby 7 days, Pro 1 month, Team 3 months, Enterprise forever"
+      source_url: "https://www.helicone.ai/pricing"
+      checked: "2026-11-13"
+      note: "Compare plans table row (columns Hobby | Pro | Team | Enterprise): \"Retention | 7 days | 1 month | 3 months | Forever\"."
+    trains_on_inputs_default:
+      value: unknown
+      source_url: "https://www.helicone.ai/terms"
+      checked: "2026-11-13"
+      note: "Terms, privacy policy, pricing and data-autonomy docs do not mention model training on customer data. Privacy policy last updated Feb 28, 2023; site says Helicone \"is now part of Experiential Labs\"."
+    regions:
+      value: ["United States", "European Union"]
+      source_url: "https://docs.helicone.ai/references/data-autonomy"
+      checked: "2026-11-13"
+      note: "\"Choose between EU and US regions to meet your data residency and compliance requirements.\" Cloud provider regions not named."
+    canada_region:
+      value: "no"
+      source_url: "https://docs.helicone.ai/references/data-autonomy"
+      checked: "2026-11-13"
+      note: "Only two regions offered: \"Choose between EU and US regions to meet your data residency and compliance requirements.\""
+    subprocessor_page:
+      value: unknown
+      source_url: "https://www.helicone.ai/privacy"
+      checked: "2026-11-13"
+      note: "No sub-processor list found. Privacy policy names service providers (Google Analytics, Cloudflare, PostHog, GitHub, CircleCI, Stripe) but links no list; web search found no Helicone subprocessor page or trust center."
+
+- id: arize
+  name: Arize AX / Phoenix cloud
+  category: tracing
+  detect:
+    packages: {python: [arize, arize-otel, arize-phoenix, arize-phoenix-otel, openinference-instrumentation], npm: ["@arizeai/phoenix-client", "@arizeai/phoenix-otel", "@arizeai/openinference-core"]}
+    imports: ["arize", "from arize", "phoenix", "from phoenix", "openinference", "@arizeai/"]
+    hosts: ["otlp.arize.com", "api.arize.com", "app.arize.com", "flight.arize.com", "cloud.arize.com", "otlp.eu-west-1a.arize.com", "api.eu-west-1a.arize.com", "otlp.ca-central-1a.arize.com", "api.ca-central-1a.arize.com", "app.phoenix.arize.com"]
+    env: ["ARIZE_API_KEY", "ARIZE_SPACE_ID", "PHOENIX_API_KEY", "PHOENIX_COLLECTOR_ENDPOINT", "PHOENIX_CLIENT_HEADERS"]
+    terraform: []
+    k8s_images: ["arizephoenix/phoenix"]
+  facts:
+    baa_available:
+      value: unknown
+      source_url: "https://arize.com/pricing/"
+      checked: "2026-11-13"
+      note: "Pricing Security table shows \"HIPAA - -\" (checked only for AX Enterprise column); trust center shows a \"HIPAA Compliant\" badge. No vendor page opened states a BAA is offered. Likely Enterprise-only but unconfirmed."
+    zero_retention:
+      value: unknown
+      source_url: "https://arize.com/pricing/"
+      checked: "2026-11-13"
+      note: "No zero-retention option found on pricing, data regions docs, ToS or privacy policy. Retention is 15 days / 30 days / Custom by plan; self-hosted AX available on Enterprise."
+    default_retention:
+      value: "Plan based: AX Free 15 days, AX Pro 30 days, AX Enterprise custom"
+      source_url: "https://arize.com/pricing/"
+      checked: "2026-11-13"
+      note: "Plan cards: AX Free \"Retention15 days\", AX Pro \"Retention30 days\", AX Enterprise \"RetentionCustom\". Phoenix Cloud retention not listed on this page."
+    trains_on_inputs_default:
+      value: unknown
+      source_url: "https://arize.com/privacy-policy/"
+      checked: "2026-11-13"
+      note: "Only AI features covered: \"We do not use your inputs to AI-powered features to train our models unless you separately consent to such use.\" ToS 5.1 licenses Customer Data \"to maintain, provide, enhance, and improve\"; trace data training not addressed."
+    regions:
+      value: ["United States", "European Union (eu-west-1a)", "Canada (ca-central-1a)"]
+      source_url: "https://arize.com/docs/ax/security-and-settings/compliance/data-regions"
+      checked: "2026-11-13"
+      note: "\"Arize AX runs in the United States, the European Union, and Canada.\" Pricing shows \"Data region US or EU or CA\" on all AX plans. Phoenix Cloud regions not verified."
+    canada_region:
+      value: "yes"
+      source_url: "https://arize.com/docs/ax/security-and-settings/compliance/data-regions"
+      checked: "2026-11-13"
+      note: "\"Your account is provisioned in one of these regions and its data stays there, which lets you meet data residency requirements\". Applies to Arize AX, not verified for Phoenix Cloud."
+    subprocessor_page:
+      value: unknown
+      source_url: "https://arize.com/trust-center/"
+      checked: "2026-11-13"
+      note: "Trust center, privacy policy and ToS opened; none link or contain a sub-processor list. Web search found no Arize-owned subprocessor page."
