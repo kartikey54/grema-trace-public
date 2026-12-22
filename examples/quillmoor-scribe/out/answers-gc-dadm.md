@@ -1,6 +1,6 @@
 # AI due-diligence answers (draft): Directive on Automated Decision-Making, section 6 and Appendix C (requirements)
 
-Scanned: `quillmoor-scribe`. Scope: 19 files scanned; skipped: 0 ignored, 0 binary, 0 over 1 MB, 0 unreadable; no lines cut (limit 4096 characters). Ignore file: none. Registry: builtin (grema-trace 0.3.0, 62 vendors, facts checked 2026-11-13 to 2026-11-13).
+Scanned: `quillmoor-scribe`. Scope: 19 files scanned; skipped: 0 ignored, 0 binary, 0 over 1 MB, 0 unreadable; no lines cut (limit 4096 characters). Ignore file: none. Registry: builtin (grema-trace 0.3.0, 62 vendors, facts checked 2026-11-13 to 2026-12-22).
 
 Commitments: data residency CA, zero retention at AI vendors, no training on customer data.
 
@@ -204,7 +204,7 @@ Draft: the declared commitment is that data stays in Canada.
 - **Pinecone** (vector store): verify (RES-4). Processing region not found in code or declarations. Unattributed region strings in the same files: us-east-1 (backend/app/vectors.py:13). **[needs human confirmation]**
   - Canada region: unknown, verify with vendor; source: https://docs.pinecone.io/guides/indexes/index-configuration (checked 2026-11-13) **[needs human confirmation]**
 - **Langfuse Cloud** (LLM tracing): gap (RES-1). Data region outside the Canada commitment: United States.
-  - Canada region: no; source: https://langfuse.com/security/data-regions (checked 2026-11-13)
+  - Canada region: no; source: https://langfuse.com/security/data-regions (checked 2026-12-22)
 - **Sentry** (error tracking): gap (RES-1). Data region outside the Canada commitment: United States.
   - Canada region: no; source: https://docs.sentry.io/organization/data-storage-location/ (checked 2026-11-13)
 - **PostHog Cloud** (product analytics): gap (RES-1). Data region outside the Canada commitment: United States.

@@ -1,6 +1,6 @@
 # AI due-diligence answers (draft): Generic AI vendor due-diligence questions
 
-Scanned: `quillmoor-scribe`. Scope: 19 files scanned; skipped: 0 ignored, 0 binary, 0 over 1 MB, 0 unreadable; no lines cut (limit 4096 characters). Ignore file: none. Registry: builtin (grema-trace 0.3.0, 62 vendors, facts checked 2026-11-13 to 2026-11-13).
+Scanned: `quillmoor-scribe`. Scope: 19 files scanned; skipped: 0 ignored, 0 binary, 0 over 1 MB, 0 unreadable; no lines cut (limit 4096 characters). Ignore file: none. Registry: builtin (grema-trace 0.3.0, 62 vendors, facts checked 2026-11-13 to 2026-12-22).
 
 Commitments: data residency CA, zero retention at AI vendors, no training on customer data.
 
@@ -63,7 +63,7 @@ Draft: the declared commitment is that data stays in Canada.
 - **Pinecone** (vector store): verify (RES-4). Processing region not found in code or declarations. Unattributed region strings in the same files: us-east-1 (backend/app/vectors.py:13). **[needs human confirmation]**
   - Canada region: unknown, verify with vendor; source: https://docs.pinecone.io/guides/indexes/index-configuration (checked 2026-11-13) **[needs human confirmation]**
 - **Langfuse Cloud** (LLM tracing): gap (RES-1). Data region outside the Canada commitment: United States.
-  - Canada region: no; source: https://langfuse.com/security/data-regions (checked 2026-11-13)
+  - Canada region: no; source: https://langfuse.com/security/data-regions (checked 2026-12-22)
 - **Sentry** (error tracking): gap (RES-1). Data region outside the Canada commitment: United States.
   - Canada region: no; source: https://docs.sentry.io/organization/data-storage-location/ (checked 2026-11-13)
 - **PostHog Cloud** (product analytics): gap (RES-1). Data region outside the Canada commitment: United States.
@@ -77,37 +77,37 @@ Draft: the declared commitment is that data stays in Canada.
 _Answerability: evidence._
 
 Draft: agreement status per vendor. "Declared" means stated in grema-trace.yaml, not verified against a signed document.
-- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-11-13)
-- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-11-13)
+- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
+- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)
 - **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)
-- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-11-13)
-- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-11-13)
-- **Sentry** (error tracking): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://sentry.io/trust/privacy/ (checked 2026-11-13)
-- **PostHog Cloud** (product analytics): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://posthog.com/docs/privacy/hipaa-compliance (checked 2026-11-13)
-- **Intercom** (support): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: enterprise plans only; source: https://www.intercom.com/help/en/articles/8827723-contacts-faqs (checked 2026-11-13)
-- **Amazon Web Services (AWS)** (cloud): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-11-13)
+- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)
+- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)
+- **Sentry** (error tracking): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://sentry.io/trust/privacy/ (checked 2026-12-22)
+- **PostHog Cloud** (product analytics): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://posthog.com/docs/privacy/hipaa-compliance (checked 2026-12-22)
+- **Intercom** (support): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: enterprise plans only; source: https://www.intercom.com/help/en/articles/8827723-contacts-faqs (checked 2026-12-22)
+- **Amazon Web Services (AWS)** (cloud): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
 
 ## training: Is customer or patient data used to train AI models?
 
 _Answerability: evidence._
 
 Draft: training use of inputs per vendor, from registry defaults and declared opt-outs.
-- **AWS Bedrock** (LLM): Trains on inputs by default: no; source: https://aws.amazon.com/bedrock/faqs/ (checked 2026-11-13)
-- **OpenAI API** (LLM): Trains on inputs by default: no; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-11-13). Declared training opt-out: yes **[needs human confirmation]**
-- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): Trains on inputs by default: yes by default, opt-out available; source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html (checked 2026-11-13). Declared training opt-out: yes **[needs human confirmation]**
+- **AWS Bedrock** (LLM): Trains on inputs by default: no; source: https://aws.amazon.com/bedrock/faqs/ (checked 2026-12-22)
+- **OpenAI API** (LLM): Trains on inputs by default: no; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-12-22). Declared training opt-out: yes **[needs human confirmation]**
+- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): Trains on inputs by default: yes by default, opt-out available; source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html (checked 2026-12-22). Declared training opt-out: yes **[needs human confirmation]**
 - **Pinecone** (vector store): Trains on inputs by default: unknown, verify with vendor; source: https://www.pinecone.io/legal/master-subscription-agreement/ (checked 2026-11-13) **[needs human confirmation]**
-- **Langfuse Cloud** (LLM tracing): Trains on inputs by default: no; source: https://langfuse.com/security/privacy-faq (checked 2026-11-13)
+- **Langfuse Cloud** (LLM tracing): Trains on inputs by default: no; source: https://langfuse.com/security/privacy-faq (checked 2026-12-22)
 
 ## retention: How long do AI vendors retain inputs and outputs, and is zero data retention enabled?
 
 _Answerability: evidence._
 
 Draft: retention per vendor.
-- **AWS Bedrock** (LLM): Default retention: model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fable 5.x all traffic); source: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html (checked 2026-11-13); Zero-retention option: available; source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html (checked 2026-11-13)
-- **OpenAI API** (LLM): Default retention: up to 30 days (abuse monitoring logs); application state for stateful features until deleted; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-11-13); Zero-retention option: on request; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-11-13). Declared zero retention not enabled **[needs human confirmation]**
+- **AWS Bedrock** (LLM): Default retention: model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fable 5.x all traffic); source: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html (checked 2026-11-13); Zero-retention option: available; source: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html (checked 2026-12-22)
+- **OpenAI API** (LLM): Default retention: up to 30 days (abuse monitoring logs); application state for stateful features until deleted; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-11-13); Zero-retention option: on request; source: https://developers.openai.com/api/docs/guides/your-data (checked 2026-12-22). Declared zero retention not enabled **[needs human confirmation]**
 - **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): Default retention: Batch transcripts in service-managed bucket deleted at 90-day job expiry; content may also be stored for service improvement unless opted out; source: https://docs.aws.amazon.com/transcribe/latest/dg/input.html (checked 2026-11-13); Zero-retention option: unknown, verify with vendor; source: https://aws.amazon.com/transcribe/faqs/ (checked 2026-11-13) **[needs human confirmation]**. Declared zero retention enabled **[needs human confirmation]**
 - **Pinecone** (vector store): Default retention: Customer data kept for the term of the agreement; deleted after termination per Documentation; source: https://www.pinecone.io/legal/data-processing-addendum/ (checked 2026-11-13); Zero-retention option: unknown, verify with vendor; source: https://www.pinecone.io/legal/master-subscription-agreement/ (checked 2026-11-13) **[needs human confirmation]**
-- **Langfuse Cloud** (LLM tracing): Default retention: Indefinite while account is active unless a project retention policy is set (Pro/Enterprise); source: https://langfuse.com/security/privacy-faq (checked 2026-11-13); Zero-retention option: unknown, verify with vendor; source: https://langfuse.com/docs/administration/data-retention (checked 2026-11-13) **[needs human confirmation]**
+- **Langfuse Cloud** (LLM tracing): Default retention: Indefinite while account is active unless a project retention policy is set (Pro/Enterprise); source: https://langfuse.com/security/privacy-faq (checked 2026-12-22); Zero-retention option: unknown, verify with vendor; source: https://langfuse.com/docs/administration/data-retention (checked 2026-11-13) **[needs human confirmation]**
 
 ## subprocessors: Which sub-processors do you use, and where are their own sub-processor lists published?
 
