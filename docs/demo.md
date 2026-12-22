@@ -41,7 +41,7 @@ vendors:
 ```
 
 The tool checks code against these promises. It never treats a declaration as proof: anything that
-relies on one is marked "(declared)" and, in drafted answers, "[needs human confirmation]".
+relies on one stays open as "said, not approved" and, in drafted answers, "[needs human confirmation]".
 
 ## 3. Scan
 
@@ -50,7 +50,7 @@ grema-trace scan examples/quillmoor-scribe --out register
 ```
 
 ```
-9 vendors detected: 1 covered (1 of them rely on declarations), 3 verify, 5 gap. 3 unrecognized to review.
+9 vendors detected: 0 covered, 4 verify, 5 gap. 5 with something said in grema-trace.yaml that nobody was seen to approve. 3 unrecognized to review.
 Wrote register/vendor-register.md, register/vendor-register.json, register/data-flow.mmd
 ```
 
@@ -67,18 +67,20 @@ fact check dates) and a table. Statuses come from fixed rules in [status-rules.m
 | Sentry | **gap** | US ingest host |
 | PostHog Cloud | **gap** | US host `us.i.posthog.com`; session recording with input masking off |
 | Intercom | **gap** | registry says no Canadian region (RES-3); BAA offered on enterprise plans only, not declared signed |
-| AWS | covered (declared) | BAA declared signed; all regions found are `ca-central-1` |
+| AWS | verify (said, not approved) | all regions found are `ca-central-1`, but the signed BAA is only somebody's word |
 
 Each vendor section lists its reasons, the registry facts with source URL and check date, and the
 evidence as file, line, detector and matched identifier. For OpenAI:
 
 ```
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit
+  the file can type this; check who approved it.
 - gap, RES-5 (registry): A Canadian endpoint or region is in use, but the registry says Canada is
   storage only: processing happens elsewhere. Registry note: Support by region table: "Canada
   ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".
 - gap, RET-2 (declared): Zero-retention commitment, but zero retention is declared not enabled.
-- ok, TRN-1 (declared): Declared that inputs are not used for training.
+- verify, TRN-1 (declared): Said, not approved: inputs are not used for training, in grema-trace.yaml. Anybody
+  who can edit the file can type this; check who approved it.
 ```
 
 That first gap is the kind of thing a manual review tends to miss: the code points at a Canadian
@@ -117,8 +119,8 @@ This drafts answers to Appendix G of the HSCC *Third-Party AI Risk and Supply Ch
 (April 2026). The document opens with its coverage, which is deliberately honest:
 
 ```
-Coverage: 101 questions. 11 evidence-backed (drafted from scan evidence and registry facts), 5 declared
-(rely on grema-trace.yaml, **[needs human confirmation]**), 85 policy-only (not answerable from code).
+Coverage: 101 questions. 11 evidence-backed (drafted from scan evidence and registry facts), 1 declared
+(rely on grema-trace.yaml, **[needs human confirmation]**), 89 policy-only (not answerable from code).
 ```
 
 Policy-only questions (governance, clinical validation, bias, contracts) get "Not answerable from code;

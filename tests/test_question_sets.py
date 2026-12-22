@@ -245,3 +245,12 @@ def test_cli_export(tmp_path, capsys):
     assert data["bundle"]["code_excerpts"] is False
     assert data["answers"]["set"]["id"] == "hscc-ai"
     assert data["register"]["vendors"]
+
+
+def test_hscc_leaves_contract_questions_to_a_lawyer():
+    qs = {str(q["id"]): q["answerability"] for q in load_set("hscc-ai")["questions"]}
+    assert {qs[i] for i in ("2.2", "2.7", "3.52", "3.56")} == {"policy"}
+    # Section 1 is for the buyer itself. Sections 2 and 3 are the 94 questions to a vendor.
+    vendor = [a for i, a in qs.items() if not i.startswith("1.")]
+    assert (len(qs), len(vendor)) == (101, 94)
+    assert (vendor.count("evidence"), vendor.count("declared"), vendor.count("policy")) == (11, 1, 82)

@@ -5,6 +5,7 @@ on (detected or evaluated > registry > declared > none)."""
 from __future__ import annotations
 
 from grema_trace.project import IMPACT_LEVELS
+from grema_trace.status import SAID
 
 MET, PARTIAL, NOT_MET, NA, UNDETERMINED = ("met", "partially met", "not met", "not applicable",
                                            "unable to determine")
@@ -89,14 +90,9 @@ def _declared(reg, q, ctx):
     value = (ctx or {}).get("system", {}).get(key)
     if value is None:
         return _out(UNDETERMINED, f"Not declared (system.{key} in grema-trace.yaml).", [])
-    level = (ctx or {}).get("system", {}).get("impact_level")
-    if value and q.get("levels"):
-        return _out(PARTIAL, f"Declared in place (system.{key}: true), but the declaration does not show that "
-                             f"it meets what Appendix C asks at level {level or '(not declared)'}; not verified "
-                             "against a document.", ["declared"])
-    if value:
-        return _out(MET, f"Declared in grema-trace.yaml (system.{key}: true); not verified against a "
-                         "document.", ["declared"])
+    if value:  # Anybody who can edit the file can type it, so it settles nothing.
+        return _out(UNDETERMINED, f"{SAID} (system.{key}: true in grema-trace.yaml). Check who approved it, "
+                                  "against the document itself.", [])
     return _out(NOT_MET, f"Declared not in place (system.{key}: false).", ["declared"])
 
 

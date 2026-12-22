@@ -26,6 +26,10 @@ The fictional scribe's follow-up flag is declared an impact level II system. Its
 | Disparate-impact ratio | 0.740 | >= 0.80 | outside: finding |
 | PSI drift, current vs baseline | 0.080 | <= 0.20 | within |
 
+*Changed on 22 December 2026: what somebody typed into the project file no longer counts. Quillmoor now reads
+0 met, 3 partially met, 2 not met and 22 unable to determine, no vendor is covered, and the HSCC set has 11
+evidence-backed, 1 declared and 89 policy-only questions. The text below is the state of the sprint.*
+
 `gc-dadm` results on Quillmoor (27 requirements): 1 met, 4 partially met, 2 not met, 0 not applicable,
 20 unable to determine.
 

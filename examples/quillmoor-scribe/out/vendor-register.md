@@ -6,21 +6,21 @@ Evidence lists file paths, line numbers and the matched identifier only (package
 
 Project file: grema-trace.yaml. Commitments: data residency CA, zero retention at AI vendors, no training on customer data.
 
-**9 vendors detected: 1 covered (1 of them rely on declarations), 3 verify, 5 gap.** 3 unrecognized item(s) to review.
+**9 vendors detected: 0 covered, 4 verify, 5 gap. 5 with something said in grema-trace.yaml that nobody was seen to approve.** 3 unrecognized item(s) to review.
 
-Status: **covered** means every applicable rule passed; **verify** means a fact is unknown, conditional or not confirmed; **gap** means no covering agreement or a contradiction with a commitment. "(declared)" means the status relies on statements in grema-trace.yaml. Rules: docs/status-rules.md.
+Status: **covered** means every applicable rule passed; **verify** means a fact is unknown, conditional or not confirmed; **gap** means no covering agreement or a contradiction with a commitment. "(said, not approved)" means somebody typed it into grema-trace.yaml, which proves nothing by itself. Rules: docs/status-rules.md.
 
 | Vendor | Category | Detected in | Agreement available | Retention | Regions | Canada region | Status |
 |---|---|---|---|---|---|---|---|
 | AWS Bedrock | LLM | `backend/app/llm.py:11` (code-marker) | yes | default: model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fabl... | CA (ca-central-1) | yes | verify |
 | OpenAI API | LLM | `backend/pyproject.toml:12` (python-deps), `.env.example:4` (hostname), `backend/app/settings.py:7` (hostname), +6 more | yes; declared signed | default: up to 30 days (abuse monitoring logs); application state for stateful features until deleted; zero... | CA (ca.api.openai.com) | storage only (processing elsewhere) | **gap** |
 | Amazon Transcribe (incl. Transcribe Medical) | speech-to-text | `backend/pyproject.toml:11` (python-deps), `backend/app/transcribe.py:3` (python-import), +1 more | yes; declared signed | default: Batch transcripts in service-managed bucket deleted at 90-day job expiry; content may also be stor... | CA (ca-central-1) | yes | verify (declared; registry fact unknown) |
-| Pinecone | vector store | `backend/pyproject.toml:14` (python-deps), `backend/app/vectors.py:4` (python-import), `backend/app/settings.py:8` (code-env), +2 more | on request; declared signed | default: Customer data kept for the term of the agreement; deleted after termination per Documentation; zer... | not found in code | unknown, verify with vendor | verify |
+| Pinecone | vector store | `backend/pyproject.toml:14` (python-deps), `backend/app/vectors.py:4` (python-import), `backend/app/settings.py:8` (code-env), +2 more | on request; declared signed | default: Customer data kept for the term of the agreement; deleted after termination per Documentation; zer... | not found in code | unknown, verify with vendor | verify (said, not approved) |
 | Langfuse Cloud | LLM tracing | `backend/pyproject.toml:13` (python-deps), `backend/app/llm.py:6` (python-import), `.env.example:9` (hostname), +6 more | yes | default: Indefinite while account is active unless a project retention policy is set (Pro/Enterprise); zero... | US (us.cloud.langfuse.com) | no | **gap** |
 | Sentry | error tracking | `backend/pyproject.toml:16` (python-deps), `web/package.json:9` (npm-deps), `backend/app/telemetry.py:4` (python-import), +12 more | yes; declared signed | default: Errors: 30 days (Developer), 90 days (Team, Business/Enterprise); spans/transactions 30 days; logs... | US (o0.ingest.us.sentry.io) | no | **gap** |
 | PostHog Cloud | product analytics | `backend/pyproject.toml:17` (python-deps), `web/package.json:10` (npm-deps), `backend/app/telemetry.py:3` (python-import), +11 more | yes | default: Events: 1 year (Free); 2 years for paid plans started on/after 2026-11-05 (legacy paid plans 7 yea... | US (us.i.posthog.com) | no | **gap** |
 | Intercom | support | `web/package.json:8` (npm-deps), `web/src/support.ts:1` (js-import), `.env.example:15` (env-file (name)), +1 more | enterprise plans only | default: Retained for the agreement term; deleted within 30 days of written request, or 180 days after term... | not found in code | no | **gap** |
-| Amazon Web Services (AWS) | cloud | `backend/pyproject.toml:10` (python-deps), `backend/app/llm.py:5` (python-import), `k8s/scribe-api.yaml:16` (hostname), +18 more | yes; declared signed | default: unknown, verify with vendor; zero retention: unknown, verify with vendor | CA (ca-central-1) | yes | covered (declared) |
+| Amazon Web Services (AWS) | cloud | `backend/pyproject.toml:10` (python-deps), `backend/app/llm.py:5` (python-import), `k8s/scribe-api.yaml:16` (hostname), +18 more | yes; declared signed | default: unknown, verify with vendor; zero retention: unknown, verify with vendor | CA (ca-central-1) | yes | verify (said, not approved) |
 
 ## Vendor details
 
@@ -53,10 +53,10 @@ Evidence (1):
 
 Why:
 
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 - gap, RES-5 (registry): A Canadian endpoint or region is in use, but the registry says Canada is storage only: processing happens elsewhere. Registry note: Support by region table: "Canada ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".
 - gap, RET-2 (declared): Zero-retention commitment, but zero retention is declared not enabled.
-- ok, TRN-1 (declared): Declared that inputs are not used for training.
+- verify, TRN-1 (declared): Said, not approved: inputs are not used for training, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 
 Regions found: ca.api.openai.com -> Canada (hostname, `.env.example:4`); ca.api.openai.com -> Canada (hostname, `backend/app/settings.py:7`)
 
@@ -88,10 +88,10 @@ Evidence (9):
 
 Why:
 
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 - ok, RES-2 (detected): All known regions are in Canada: CA (detected).
 - verify, RET-8 (declared): Zero retention declared enabled, but the registry does not know whether the vendor offers it (declared; registry fact unknown).
-- ok, TRN-1 (declared): Declared that inputs are not used for training.
+- verify, TRN-1 (declared): Said, not approved: inputs are not used for training, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 
 Regions found: ca-central-1 -> Canada (same-line, `backend/app/transcribe.py:7`)
 
@@ -117,7 +117,7 @@ Evidence (3):
 
 Why:
 
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 - verify, RES-4 (none): Processing region not found in code or declarations. Unattributed region strings in the same files: us-east-1 (backend/app/vectors.py:13).
 
 Declared in grema-trace.yaml: agreement_signed=true
@@ -179,7 +179,7 @@ Evidence (9):
 
 Why:
 
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 - gap, RES-1 (detected): Data region outside the Canada commitment: United States.
 
 Settings that send more data to this vendor:
@@ -285,11 +285,11 @@ Evidence (4):
 - `web/src/support.ts:1` js-import: `@intercom/messenger-js-sdk`
 - `web/src/support.ts:4` code-env (name): `VITE_INTERCOM_APP_ID`
 
-### Amazon Web Services (AWS) (cloud): covered
+### Amazon Web Services (AWS) (cloud): verify
 
 Why:
 
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.
 - ok, RES-2 (detected): All known regions are in Canada: CA (detected).
 
 Regions found: ca-central-1 -> Canada (same-line, `.env.example:2`); ca-central-1 -> Canada (infra, `.github/workflows/deploy.yml:21`); ca-central-1 -> Canada (same-line, `backend/Dockerfile:5`); ca-central-1 -> Canada (same-line, `backend/app/settings.py:5`); ca-central-1 -> Canada (infra, `infra/main.tf:8`); ca-central-1 -> Canada (infra, `infra/variables.tf:3`); ca-central-1 -> Canada (same-line, `k8s/scribe-api.yaml:16`); ca-central-1 -> Canada (infra, `k8s/scribe-api.yaml:21`)

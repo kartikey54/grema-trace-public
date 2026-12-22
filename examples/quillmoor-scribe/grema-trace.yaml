@@ -1,5 +1,5 @@
 # What Quillmoor (fictional) says it has signed, configured and promised.
-# These are declarations: grema-trace marks anything that relies on them.
+# These are declarations: grema-trace keeps them open as "said, not approved".
 commitments:
   data_residency: CA          # "stored and processed in Canada" (customer agreement template)
   ai_zero_retention: true     # "AI vendors keep no copies of visit data"

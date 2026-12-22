@@ -32,7 +32,7 @@ Draft: the code and configuration scan found 4 service(s) in this group.
 - **Sentry** (error tracking): evidence `backend/pyproject.toml:16`, `web/package.json:9`; register status gap.
 - **PostHog Cloud** (product analytics): evidence `backend/pyproject.toml:17`, `web/package.json:10`; register status gap.
 - **Intercom** (support): evidence `web/package.json:8`, `web/src/support.ts:1`; register status gap.
-- **Amazon Web Services (AWS)** (cloud): evidence `backend/pyproject.toml:10`, `backend/app/llm.py:5`; register status covered.
+- **Amazon Web Services (AWS)** (cloud): evidence `backend/pyproject.toml:10`, `backend/app/llm.py:5`; register status verify.
 Detection is heuristic: confirm no service is missing from this list. **[needs human confirmation]**
 
 ## locations: Where is data stored and processed, by vendor?

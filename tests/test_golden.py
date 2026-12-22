@@ -51,10 +51,10 @@ def test_golden(outputs, name):
     assert path.read_text(encoding="utf-8") == outputs[name], f"{name} changed; see tests/test_golden.py"
 
 
-def test_fixture_shows_every_status(outputs):
+def test_fixture_covers_nothing_on_somebodys_word(outputs):
     import json
     data = json.loads(outputs["vendor-register.json"])
-    assert {v["status"] for v in data["vendors"]} == {"covered", "verify", "gap"}
+    assert {v["status"] for v in data["vendors"]} == {"verify", "gap"}
     cats = {v["category"] for v in data["vendors"]}
     assert {"llm", "speech", "vector", "tracing", "errors", "analytics", "support", "cloud"} <= cats
 

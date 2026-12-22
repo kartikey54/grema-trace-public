@@ -3,6 +3,10 @@
 # Recorded 2026-11-13 in an empty working directory holding a copy of examples/quillmoor-scribe
 # (Python 3.12, macOS). Commands and output are real. Long output is trimmed where marked [...];
 # nothing else was edited. Nothing in this session made a network call.
+#
+# Since 22 December 2026 the tool answers differently: what somebody typed into grema-trace.yaml reads "said, not
+# approved", so this example shows 0 covered and 4 verify, and the HSCC set has 1 declared and 89 policy-only
+# questions. See CHANGELOG.md.
 
 $ grema-trace --version
 grema-trace 0.3.0

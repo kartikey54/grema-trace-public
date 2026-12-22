@@ -15,24 +15,23 @@ A set with `assessment: five-state` in its metadata also gets a result per requi
 
 | Result | When |
 |---|---|
-| met | The evidence rule or the declaration supports the requirement |
+| met | The evidence rule supports the requirement |
 | partially met | Part of the requirement is evidenced (for example tested, but a metric is outside its threshold) |
 | not met | The evidence contradicts it (a vendor gap) or the declaration says it is not in place |
 | not applicable | The requirement applies only at impact levels other than the declared one |
-| unable to determine | No evidence the tool can read: policy items, missing declarations, no evaluation configured |
+| unable to determine | No evidence the tool can read: policy items, missing declarations, a declaration that says yes ("said, not approved"), no evaluation configured |
 
 Confidence is the mean weight of the evidence bases the result rests on: detected or evaluated 0.9,
 registry 0.6, declared 0.3, none 0. Levels: high (0.75 or more), medium (0.5 or more), low (above 0),
-none. "unable to determine" always has confidence none. A "met" that rests on a declaration therefore
-shows low confidence, so a reviewer can see it was not evidenced.
+none. "unable to determine" always has confidence none. A `true` in
+`grema-trace.yaml` never gives "met": anybody who can edit the file can type it.
 
 Evidence rules: `vendor_status` (6.3.6, the vendor register's statuses), `ci_check` (6.1.3, a CI vendor
 change check), `evaluation_tested` (6.3.1) and `evaluation_monitored` (6.3.2) from the native evaluation
 below, and `declared` (a `system:` key in `grema-trace.yaml`). 6.2.6 lists the proprietary AI components
 found but cannot decide the requirement. 6.3.1 is met only when every checked metric is within its
 threshold and at least one bias metric (demographic parity or disparate impact) was checked. A `true`
-declaration for a requirement whose Appendix C text differs by level (training, human involvement,
-approval) gives partially met, since a yes/no flag does not show the level-specific requirement.
+declaration gives unable to determine with the reason "Said, not approved"; a `false` gives not met.
 
 The system is declared in `grema-trace.yaml`:
 
@@ -51,7 +50,8 @@ system:
 
 Example: [Quillmoor with gc-dadm](../examples/quillmoor-scribe/out/answers-gc-dadm.md).
 
-Limits: confidence does not yet decay with the age of the evidence; the declared results are not checked
+Limits: the impact level is also only what somebody typed, and at level I it makes 6.3.7 and 6.3.8 not
+applicable; confidence does not yet decay with the age of the evidence; the declared results are not checked
 against documents; the clause paraphrases must be read with the source text.
 
 ## Native evaluation (`grema-trace evaluate`)

@@ -59,15 +59,16 @@ def test_every_appendix_c_row_is_attached_by_level(dadm):
 
 def test_quillmoor_results(reg, dadm, ctx):
     items, data = _by_id(reg, dadm, ctx)
-    assert data["results"] == {"met": 1, "partially met": 4, "not met": 2, "not applicable": 0,
-                               "unable to determine": 20}
+    assert data["results"] == {"met": 0, "partially met": 3, "not met": 2, "not applicable": 0,
+                               "unable to determine": 22}
     assert items["6.3.1"]["result"] == "partially met"  # tested; DPD and DI outside threshold
     assert items["6.3.1"]["confidence"] == {"score": 0.9, "level": "high", "basis": ["evaluated"]}
     assert items["6.3.2"]["result"] == "partially met"  # one drift run, no schedule
     assert items["6.3.6"]["result"] == "not met"  # vendor gaps against the Canada commitment
     assert items["6.3.6"]["confidence"]["level"] == "medium"
     assert items["6.1.3"]["result"] == "partially met"  # CI vendor-change check
-    assert items["6.1.1"]["result"] == "met" and items["6.1.1"]["confidence"]["level"] == "low"
+    assert items["6.1.1"]["result"] == "unable to determine"  # said, not approved
+    assert items["6.1.1"]["confidence"] == {"score": 0.0, "level": "none", "basis": []}
     assert items["6.4.1"]["result"] == "not met"  # declared false
     assert items["6.3.7"]["result"] == "unable to determine"  # applies at II, not declared
     for q in items.values():
@@ -103,15 +104,16 @@ def test_evaluation_within_thresholds_is_met_only_with_a_bias_metric(reg, dadm, 
     assert "no bias metric" in items["6.3.1"]["reason"]
 
 
-def test_generic_declaration_is_partial_where_appendix_c_differs_by_level(reg, dadm, ctx):
+def test_what_somebody_typed_stays_open(reg, dadm, ctx):
     items, _ = _by_id(reg, dadm, ctx)
-    assert items["6.3.13"]["result"] == "partially met"  # has Appendix C levels
-    assert items["6.1.1"]["result"] == "met"  # no level-specific text
+    for qid in ("6.3.13", "6.1.1"):  # with and without level-specific text in Appendix C
+        assert items[qid]["result"] == "unable to determine"
+        assert items[qid]["reason"].startswith("Said, not approved")
 
 
 def test_vendor_status_states(reg):
     q = {"id": "x", "answerability": "evidence", "result": "vendor_status"}
-    covered = {**reg, "vendors": [v for v in reg["vendors"] if v["status"] == "covered"]}
+    covered = {**reg, "vendors": [{**v, "status": "covered"} for v in reg["vendors"][:2]]}
     verify = {**reg, "vendors": [v for v in reg["vendors"] if v["status"] != "gap"]}
     assert assess.assess(covered, q, None)["result"] == "met"
     assert assess.assess(verify, q, None)["result"] == "partially met"
@@ -173,11 +175,11 @@ def test_cli_answers_gc_dadm_runs_on_quillmoor(capsys, tmp_path):
     assert "**Result: not met**" in out
     assert main(["answers", str(FIXTURE), "--set", "gc-dadm", "--format", "json", "--out", str(tmp_path)]) == 0
     data = json.loads((tmp_path / "answers-gc-dadm.json").read_text())
-    assert data["results"]["unable to determine"] == 20
+    assert data["results"]["unable to determine"] == 22
     assert data["system"]["impact_level"] == "II"
 
 
 def test_export_carries_five_state_results(tmp_path):
     assert main(["export", str(FIXTURE), "--set", "gc-dadm", "--format", "json", "--out", str(tmp_path)]) == 0
     data = json.loads((tmp_path / "grema-trace-summary.json").read_text())
-    assert data["answers"]["results"]["met"] == 1
+    assert data["answers"]["results"]["met"] == 0

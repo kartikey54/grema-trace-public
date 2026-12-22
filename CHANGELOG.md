@@ -4,6 +4,12 @@
 
 Precursors for assessing automated decision systems against Government of Canada requirements.
 
+- **A statement in `grema-trace.yaml` never passes a rule any more.** AGR-1, AGR-3, RES-0, RET-1, TRN-1 and a
+  declared region in RES-2 give verify, "said, not approved"; a `system:` key that says `true` gives unable to
+  determine. No scan alone shows a vendor as covered, so expect `diff` to report a worse status once. In the
+  JSON, `said_not_approved` replaces `relies_on_declarations` and `covered_relying_on_declarations`.
+- `scripts/approvals.py`: asks GitHub which account approved each statement. The scan stays offline.
+- `hscc-ai`: 2.2, 2.7, 3.52 and 3.56 ask about contracts and get no draft. 12 of the 94 vendor questions do.
 - Registry: vendor facts read again on 22 December 2026, 20 changed, 2 corrected.
 - `gc-dadm` question set: the Directive on Automated Decision-Making (amended 2025-06-24), every section 6
   requirement (27 clauses, 5 evidence, 7 declared, 15 policy) with the seven Appendix C rows by impact

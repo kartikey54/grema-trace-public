@@ -107,7 +107,7 @@ def build_register(root: str | Path, registry: Registry, project: dict | None = 
             "name": det["name"],
             "category": det["category"],
             "status": st["status"],
-            "relies_on_declarations": st["relies_on_declarations"],
+            "said_not_approved": st["said_not_approved"],
             "declared_unknown": st["declared_unknown"],
             "reasons": st["reasons"],
             "declared": decl,
@@ -138,8 +138,7 @@ def build_register(root: str | Path, registry: Registry, project: dict | None = 
                          "warnings": project.get("warnings", []),
                          "not_evaluated": not_evaluated(commitments)},
         "summary": {"vendors_detected": len(vendors), **counts,
-                    "covered_relying_on_declarations": sum(1 for v in vendors if v["status"] == "covered"
-                                                           and v["relies_on_declarations"]),
+                    "said_not_approved": sum(1 for v in vendors if v["said_not_approved"]),
                     "unrecognized": len(result["unrecognized"]),
                     "declared_not_detected": len(declared_not_detected)},
         "vendors": vendors,

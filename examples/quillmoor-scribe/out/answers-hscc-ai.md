@@ -7,7 +7,7 @@ Commitments: data residency CA, zero retention at AI vendors, no training on cus
 Question set: HSCC Third-Party AI Risk and Supply Chain Transparency Guide, Appendix G (AI vendor questions), Health Sector Coordinating Council (HSCC) Cybersecurity Working Group, 2026-04, version April 2026. Source: https://healthsectorcouncil.org/wp-content/uploads/2026/04/AI-Third-Party-Risk-Guide.pdf
 Reuse: No open licence found; the landing page says all rights reserved. Questions are referenced by their Appendix G number with a short paraphrase in our own words. Read the original wording, including lettered sub-questions, in the source PDF.
 
-Coverage: 101 questions. 11 evidence-backed (drafted from scan evidence and registry facts), 5 declared (rely on grema-trace.yaml, **[needs human confirmation]**), 85 policy-only (not answerable from code).
+Coverage: 101 questions. 11 evidence-backed (drafted from scan evidence and registry facts), 1 declared (rely on grema-trace.yaml, **[needs human confirmation]**), 89 policy-only (not answerable from code).
 
 Drafted from the vendor register for `quillmoor-scribe`. grema-trace covers only the AI vendor and data-handling slice of a security review; it says nothing about your security program. Every answer needs review before it is sent. Items marked **[needs human confirmation]** rely on an unknown fact, a fact without a source, or a declaration. Unknown registry facts read "unknown, verify with vendor". Question topics are paraphrased; read the original wording at the source.
 
@@ -68,19 +68,9 @@ Detection is heuristic: confirm no service is missing from this list. **[needs h
 
 ## 2.2: Signed BAA, its coverage of AI processing, and BAAs with subcontractors
 
-_Answerability: declared (source Appendix G section 2, p. 75)._
+_Answerability: policy (source Appendix G section 2, p. 75)._
 
-**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.
-Draft: agreement status per vendor. "Declared" means stated in grema-trace.yaml, not verified against a signed document.
-- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
-- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)
-- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)
-- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)
-- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)
-- **Sentry** (error tracking): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://sentry.io/trust/privacy/ (checked 2026-12-22)
-- **PostHog Cloud** (product analytics): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://posthog.com/docs/privacy/hipaa-compliance (checked 2026-12-22)
-- **Intercom** (support): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: enterprise plans only; source: https://www.intercom.com/help/en/articles/8827723-contacts-faqs (checked 2026-12-22)
-- **Amazon Web Services (AWS)** (cloud): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
+Not answerable from code; answer from your policies.
 
 ## 2.3: Whether PHI is used to train the model, and how it is anonymised or segregated
 
@@ -122,25 +112,9 @@ Draft: our sub-processors for the scanned product include the 9 vendors below. C
 
 ## 2.7: Data residency requirements, how they are enforced, offshore processing
 
-_Answerability: declared (source Appendix G section 2, p. 76)._
+_Answerability: policy (source Appendix G section 2, p. 76)._
 
-**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.
-Draft: the declared commitment is that data stays in Canada.
-- **AWS Bedrock** (LLM): ok (RES-2). All known regions are in Canada: CA (detected).
-- **OpenAI API** (LLM): gap (RES-5). A Canadian endpoint or region is in use, but the registry says Canada is storage only: processing happens elsewhere. Registry note: Support by region table: "Canada ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".
-  - Canada region: storage only (processing elsewhere); source: https://developers.openai.com/api/docs/guides/data-residency (checked 2026-11-13)
-- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): ok (RES-2). All known regions are in Canada: CA (detected).
-- **Pinecone** (vector store): verify (RES-4). Processing region not found in code or declarations. Unattributed region strings in the same files: us-east-1 (backend/app/vectors.py:13). **[needs human confirmation]**
-  - Canada region: unknown, verify with vendor; source: https://docs.pinecone.io/guides/indexes/index-configuration (checked 2026-11-13) **[needs human confirmation]**
-- **Langfuse Cloud** (LLM tracing): gap (RES-1). Data region outside the Canada commitment: United States.
-  - Canada region: no; source: https://langfuse.com/security/data-regions (checked 2026-12-22)
-- **Sentry** (error tracking): gap (RES-1). Data region outside the Canada commitment: United States.
-  - Canada region: no; source: https://docs.sentry.io/organization/data-storage-location/ (checked 2026-11-13)
-- **PostHog Cloud** (product analytics): gap (RES-1). Data region outside the Canada commitment: United States.
-  - Canada region: no; source: https://posthog.com/subprocessors (checked 2026-11-13)
-- **Intercom** (support): gap (RES-3). Registry says the vendor offers no Canadian region. Registry note: Listed hosting is "USA (us-east-1)", "Dublin, Ireland (eu-west-1), and Sydney, Australia." Canada is not listed.
-  - Canada region: no; source: https://www.intercom.com/help/en/articles/8106177-how-data-is-hosted-and-processed-in-intercom (checked 2026-11-13)
-- **Amazon Web Services (AWS)** (cloud): ok (RES-2). All known regions are in Canada: CA (detected).
+Not answerable from code; answer from your policies.
 
 ## 2.8: Handling of data subject rights such as access, deletion and portability
 
@@ -594,24 +568,14 @@ Draft: the code and configuration scan found 9 service(s) in this group.
 - **Sentry** (error tracking): evidence `backend/pyproject.toml:16`, `web/package.json:9`; register status gap.
 - **PostHog Cloud** (product analytics): evidence `backend/pyproject.toml:17`, `web/package.json:10`; register status gap.
 - **Intercom** (support): evidence `web/package.json:8`, `web/src/support.ts:1`; register status gap.
-- **Amazon Web Services (AWS)** (cloud): evidence `backend/pyproject.toml:10`, `backend/app/llm.py:5`; register status covered.
+- **Amazon Web Services (AWS)** (cloud): evidence `backend/pyproject.toml:10`, `backend/app/llm.py:5`; register status verify.
 Detection is heuristic: confirm no service is missing from this list. **[needs human confirmation]**
 
 ## 3.52: Whether third-party providers are under BAAs
 
-_Answerability: declared (source Appendix G section 3, p. 86)._
+_Answerability: policy (source Appendix G section 3, p. 86)._
 
-**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.
-Draft: agreement status per vendor. "Declared" means stated in grema-trace.yaml, not verified against a signed document.
-- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
-- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)
-- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)
-- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)
-- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)
-- **Sentry** (error tracking): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://sentry.io/trust/privacy/ (checked 2026-12-22)
-- **PostHog Cloud** (product analytics): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://posthog.com/docs/privacy/hipaa-compliance (checked 2026-12-22)
-- **Intercom** (support): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: enterprise plans only; source: https://www.intercom.com/help/en/articles/8827723-contacts-faqs (checked 2026-12-22)
-- **Amazon Web Services (AWS)** (cloud): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
+Not answerable from code; answer from your policies.
 
 ## 3.53: How the vendor assesses and monitors its own vendors
 
@@ -633,15 +597,9 @@ Draft: CI runs `grema-trace diff` against an approved vendor baseline (`.github/
 
 ## 3.56: Data sharing agreements governing AI vendor relationships
 
-_Answerability: declared (source Appendix G section 3, p. 86)._
+_Answerability: policy (source Appendix G section 3, p. 86)._
 
-**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.
-Draft: agreement status per vendor. "Declared" means stated in grema-trace.yaml, not verified against a signed document.
-- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)
-- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)
-- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)
-- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)
-- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)
+Not answerable from code; answer from your policies.
 
 ## 3.57: Validating the performance and security of third-party models
 

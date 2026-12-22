@@ -64,13 +64,13 @@
     "skipped_dirs": []
   },
   "summary": {
-    "covered": 1,
-    "covered_relying_on_declarations": 1,
+    "covered": 0,
     "declared_not_detected": 0,
     "gap": 5,
+    "said_not_approved": 5,
     "unrecognized": 3,
     "vendors_detected": 9,
-    "verify": 3
+    "verify": 4
   },
   "unattributed_regions": [
     {
@@ -255,8 +255,8 @@
           "source": "same-line"
         }
       ],
-      "relies_on_declarations": false,
       "retention_modes": [],
+      "said_not_approved": false,
       "status": "verify"
     },
     {
@@ -404,8 +404,8 @@
       "reasons": [
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Agreement declared signed in grema-trace.yaml.",
+          "level": "verify",
+          "message": "Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "AGR-3"
         },
         {
@@ -422,8 +422,8 @@
         },
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Declared that inputs are not used for training.",
+          "level": "verify",
+          "message": "Said, not approved: inputs are not used for training, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "TRN-1"
         }
       ],
@@ -443,8 +443,8 @@
           "source": "hostname"
         }
       ],
-      "relies_on_declarations": true,
       "retention_modes": [],
+      "said_not_approved": true,
       "status": "gap"
     },
     {
@@ -558,8 +558,8 @@
       "reasons": [
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Agreement declared signed in grema-trace.yaml.",
+          "level": "verify",
+          "message": "Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "AGR-3"
         },
         {
@@ -576,8 +576,8 @@
         },
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Declared that inputs are not used for training.",
+          "level": "verify",
+          "message": "Said, not approved: inputs are not used for training, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "TRN-1"
         }
       ],
@@ -590,8 +590,8 @@
           "source": "same-line"
         }
       ],
-      "relies_on_declarations": true,
       "retention_modes": [],
+      "said_not_approved": true,
       "status": "verify"
     },
     {
@@ -702,8 +702,8 @@
       "reasons": [
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Agreement declared signed in grema-trace.yaml.",
+          "level": "verify",
+          "message": "Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "AGR-3"
         },
         {
@@ -714,8 +714,8 @@
         }
       ],
       "regions": [],
-      "relies_on_declarations": true,
       "retention_modes": [],
+      "said_not_approved": true,
       "status": "verify"
     },
     {
@@ -887,8 +887,8 @@
           "source": "hostname"
         }
       ],
-      "relies_on_declarations": false,
       "retention_modes": [],
+      "said_not_approved": false,
       "status": "gap"
     },
     {
@@ -1095,8 +1095,8 @@
       "reasons": [
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Agreement declared signed in grema-trace.yaml.",
+          "level": "verify",
+          "message": "Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "AGR-3"
         },
         {
@@ -1122,8 +1122,8 @@
           "source": "hostname"
         }
       ],
-      "relies_on_declarations": true,
       "retention_modes": [],
+      "said_not_approved": true,
       "status": "gap"
     },
     {
@@ -1347,8 +1347,8 @@
           "source": "hostname"
         }
       ],
-      "relies_on_declarations": false,
       "retention_modes": [],
+      "said_not_approved": false,
       "status": "gap"
     },
     {
@@ -1456,8 +1456,8 @@
         }
       ],
       "regions": [],
-      "relies_on_declarations": false,
       "retention_modes": [],
+      "said_not_approved": false,
       "status": "gap"
     },
     {
@@ -1699,8 +1699,8 @@
       "reasons": [
         {
           "basis": "declared",
-          "level": "ok",
-          "message": "Agreement declared signed in grema-trace.yaml.",
+          "level": "verify",
+          "message": "Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it.",
           "rule": "AGR-3"
         },
         {
@@ -1768,9 +1768,9 @@
           "source": "infra"
         }
       ],
-      "relies_on_declarations": true,
       "retention_modes": [],
-      "status": "covered"
+      "said_not_approved": true,
+      "status": "verify"
     }
   ],
   "warnings": []
