@@ -4,6 +4,7 @@
 
 Precursors for assessing automated decision systems against Government of Canada requirements.
 
+- Registry: vendor facts read again on 22 December 2026, 20 changed, 2 corrected.
 - `gc-dadm` question set: the Directive on Automated Decision-Making (amended 2025-06-24), every section 6
   requirement (27 clauses, 5 evidence, 7 declared, 15 policy) with the seven Appendix C rows by impact
   level. Sets with `assessment: five-state` give each requirement a result (met, partially met, not met,

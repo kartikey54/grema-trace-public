@@ -31,7 +31,7 @@
     "max_file_bytes": 1048576,
     "max_line_chars": 4096,
     "registry": {
-      "checked_newest": "2026-11-13",
+      "checked_newest": "2026-12-22",
       "checked_oldest": "2026-11-13",
       "source": "builtin",
       "tool_version": "0.3.0",
@@ -153,13 +153,13 @@
       "exposure": [],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"To review, accept, and manage the status of the BAA for your account, sign in to AWS Artifact in the AWS Management Console.\" Amazon Bedrock appears on https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13).",
           "source_url": "https://aws.amazon.com/compliance/hipaa-compliance/",
           "value": "yes"
         },
         "canada_region": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"Canada (Central) ca-central-1 bedrock-runtime.ca-central-1.amazonaws.com\". AWS Data Privacy FAQ: \"We will not move or replicate your content outside of your chosen AWS Region(s) without your agreement.\" Cross-Region inference profiles process outside Canada.",
           "source_url": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html",
           "value": "yes"
@@ -171,7 +171,7 @@
           "value": "model-dependent: none for most models; up to 30 days for some (OpenAI flagged traffic, Claude Fable 5.x all traffic)"
         },
         "regions": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "bedrock-runtime endpoints listed in the general reference. Model availability varies by region; cross-Region inference profiles route requests to other Regions.",
           "source_url": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html",
           "value": [
@@ -206,14 +206,14 @@
           "value": "https://aws.amazon.com/compliance/sub-processors/"
         },
         "trains_on_inputs_default": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"No, AWS and the third-party model providers will not use any inputs to or outputs from Amazon Bedrock to train Amazon Nova, Amazon Titan, or any third-party models.\"",
           "source_url": "https://aws.amazon.com/bedrock/faqs/",
           "value": "no"
         },
         "zero_retention": {
-          "checked": "2026-11-13",
-          "note": "Mode \"none\": \"Zero data retention. No request or response data is written to durable storage by AWS or shared with the model provider.\" Models that require retention need per-account ZDR approval via AWS account team.",
+          "checked": "2026-12-22",
+          "note": "\"Amazon Bedrock doesn't write your inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe\" Mode none now has an exception for content flagged as possible child sexual abuse material, and some models that require retention are blocked in it without extra approval.",
           "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
           "value": "available"
         }
@@ -345,7 +345,7 @@
       "exposure": [],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "API product. Changelog Oct 5: \"Admins of eligible organizations can now accept the standard Business Associate Agreement (BAA) and enable HIPAA compliance support for their organization.\" Eligibility gated; not all endpoints covered.",
           "source_url": "https://developers.openai.com/api/docs/changelog",
           "value": "yes"
@@ -387,13 +387,13 @@
           "value": "https://openai.com/policies/sub-processor-list/"
         },
         "trains_on_inputs_default": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"As of March 1, 2023, data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us).\"",
           "source_url": "https://developers.openai.com/api/docs/guides/your-data",
           "value": "no"
         },
         "zero_retention": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"Currently, these controls are subject to prior approval by OpenAI and acceptance of additional requirements.\" Storage-based features (Files, Assistants, Batches, fine-tuning etc.) are not ZDR eligible.",
           "source_url": "https://developers.openai.com/api/docs/guides/your-data",
           "value": "on_request"
@@ -503,7 +503,7 @@
           "value": "Batch transcripts in service-managed bucket deleted at 90-day job expiry; content may also be stored for service improvement unless opted out"
         },
         "regions": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "Union of batch and streaming endpoint regions; availability differs per mode and for Medical/Call Analytics. FAQ: content \"may be stored in another AWS region\" unless opted out.",
           "source_url": "https://docs.aws.amazon.com/general/latest/gr/transcribe.html",
           "value": [
@@ -541,7 +541,7 @@
           "value": "https://aws.amazon.com/compliance/sub-processors/"
         },
         "trains_on_inputs_default": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"AWS AI services may use and store customer content for service improvement, such as ... model training.\" Amazon Transcribe is on the supported opt-out list.",
           "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html",
           "value": "opt_out"
@@ -646,7 +646,7 @@
       "exposure": [],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"Pinecone is SOC2 Type II certified, HIPAA compliant (with BAA available upon request), and GDPR-ready\". Pricing page: HIPAA is a $190/mo add-on on Standard and included on Enterprise.",
           "source_url": "https://www.pinecone.io/security/",
           "value": "on_request"
@@ -808,19 +808,19 @@
       ],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "Plan and region gated: \"Customers on Pro plan or higher in the HIPAA data region can complete and sign the BAA via Ironclad.\" Requires new account in hipaa.cloud.langfuse.com; not Hobby/Core.",
           "source_url": "https://langfuse.com/security/hipaa",
           "value": "yes"
         },
         "canada_region": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "Data regions table lists only US, EU, Japan, HIPAA (Oregon): \"All data, user accounts, and infrastructure are completely separated between the regions.\" No Canada.",
           "source_url": "https://langfuse.com/security/data-regions",
           "value": "no"
         },
         "default_retention": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"Our Data Retention Policy states that customer data is retained for as long as an account remains active.\" Retention docs: \"Without a retention policy, Langfuse does not automatically delete event data.\"",
           "source_url": "https://langfuse.com/security/privacy-faq",
           "value": "Indefinite while account is active unless a project retention policy is set (Pro/Enterprise)"
@@ -843,7 +843,7 @@
           "value": "https://clickhouse.com/legal/agreements/langfuse-subprocessors"
         },
         "trains_on_inputs_default": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"No. Langfuse does not train or fine-tunes ML/LLM models on Client Data.\" ClickHouse Langfuse Cloud Addendum 3.1 allows use of AI Data for product improvement \"but not to train or fine-tune\", with opt-out.",
           "source_url": "https://langfuse.com/security/privacy-faq",
           "value": "no"
@@ -1045,7 +1045,7 @@
       ],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "Plan-gated: \"Our Business Associate Amendment (BAA) is available to customers on a qualifying plan (Business tier or higher).\" Accepted electronically in-app; BAA text at https://sentry.io/legal/baa/. Not available on Developer/Team plans.",
           "source_url": "https://sentry.io/trust/privacy/",
           "value": "yes"
@@ -1078,7 +1078,7 @@
           "value": "https://sentry.io/legal/subprocessors/"
         },
         "trains_on_inputs_default": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"By default, your data will not be used to train generative AI models unless you give permission.\" Customers \"may opt-in to further use of your data for product improvement.\" Statement covers generative AI models.",
           "source_url": "https://docs.sentry.io/product/ai-in-sentry/ai-privacy-and-security/",
           "value": "no"
@@ -1263,7 +1263,7 @@
       ],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "Cloud only, and only with the Boost, Scale or Enterprise platform package (custom BAA Enterprise only). Quote: \"BAAs are only available to users with a platform package for our standard BAA\". PostHog AI and managed reverse proxy are not covered by BAA.",
           "source_url": "https://posthog.com/docs/privacy/hipaa-compliance",
           "value": "yes"
@@ -1296,7 +1296,7 @@
           "value": "https://posthog.com/subprocessors"
         },
         "trains_on_inputs_default": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"PostHog does train its own models on anonymized data.\" Disable via org setting \"Enable AI training on anonymized data\". FAQ does not state per-region defaults; see notes file.",
           "source_url": "https://posthog.com/docs/posthog-ai/faq",
           "value": "opt_out"
@@ -1393,7 +1393,7 @@
       "exposure": [],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"we can enter into a business associate agreement with your organization.\" \"This requires subscribing to Intercom's Expert plan\" (top tier). Without a BAA, ePHI is prohibited.",
           "source_url": "https://www.intercom.com/help/en/articles/8827723-contacts-faqs",
           "value": "enterprise_only"
@@ -1640,13 +1640,13 @@
       "exposure": [],
       "facts": {
         "baa_available": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"AWS has a standard Business Associate Addendum (BAA) we present to customers for signature.\" Reviewed and accepted self-serve in AWS Artifact in the console. Covers only HIPAA Eligible Services (https://aws.amazon.com/compliance/hipaa-eligible-services-reference/, last updated Oct 15 2026; lists Amazon Bedrock and Amazon SageMaker AI with some exclusions).",
           "source_url": "https://aws.amazon.com/compliance/hipaa-compliance/",
           "value": "yes"
         },
         "canada_region": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"ca-central-1 | Canada (Central) | 3 | Canada\"; \"ca-west-1 | Canada West (Calgary) | 3 | Canada | Required\". Customer selects region; individual service availability per region varies.",
           "source_url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
           "value": "yes"
@@ -1658,7 +1658,7 @@
           "value": "unknown"
         },
         "regions": {
-          "checked": "2026-11-13",
+          "checked": "2026-12-22",
           "note": "\"There are currently 34 Regions.\" Table rows: \"ca-central-1 | Canada (Central) | 3 | Canada | Not required\" and \"ca-west-1 | Canada West (Calgary) | 3 | Canada | Required\" (opt-in).",
           "source_url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
           "value": [
