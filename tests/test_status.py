@@ -1,3 +1,5 @@
+from itertools import product
+
 import pytest
 
 from grema_trace.project import ProjectError, load_project
@@ -57,9 +59,10 @@ def test_agr_unknown_is_verify():
     assert rules(evaluate(det(), vendor(), {}, {})) == {"AGR-8": "verify"}
 
 
-def test_agr_declared_signed_is_covered():
+def test_agr_said_signed_stays_open():
     r = evaluate(det(), vendor(baa_available=True), {"agreement_signed": True}, {})
-    assert r["status"] == "covered" and rules(r) == {"AGR-3": "ok"}
+    assert r["status"] == "verify" and rules(r) == {"AGR-3": "verify"}
+    assert msg(r, "AGR-3").startswith("Said, not approved: agreement signed")
     assert r["reasons"][0]["basis"] == "declared"
 
 
@@ -73,9 +76,9 @@ def test_agr_declared_not_signed_is_gap():
     assert rules(r) == {"AGR-4": "gap"}
 
 
-def test_agr_declared_no_phi_is_ok():
+def test_agr_said_no_phi_stays_open():
     r = evaluate(det(), vendor(baa_available=False), {"phi": False}, {})
-    assert rules(r) == {"AGR-1": "ok"}
+    assert rules(r) == {"AGR-1": "verify"} and "Said, not approved" in msg(r, "AGR-1")
 
 
 # ---- residency rules --------------------------------------------------------
@@ -91,12 +94,12 @@ def test_res_detected_outside_commitment_is_gap():
 
 def test_res_all_inside_is_ok():
     r = evaluate(det(["CA"]), vendor(baa_available=True), SIGNED, CA)
-    assert rules(r) == {"AGR-3": "ok", "RES-2": "ok"} and r["status"] == "covered"
+    assert rules(r) == {"AGR-3": "verify", "RES-2": "ok"} and r["status"] == "verify"
 
 
-def test_res_declared_region_counts():
+def test_res_said_region_stays_open_and_a_wrong_one_is_a_gap():
     r = evaluate(det(), vendor(canada_region="yes"), {"agreement_signed": True, "region": "CA"}, CA)
-    assert rules(r)["RES-2"] == "ok"
+    assert rules(r)["RES-2"] == "verify" and "Said, not approved" in msg(r, "RES-2")
     r = evaluate(det(), vendor(), {"agreement_signed": True, "region": ["US"]}, CA)
     assert rules(r)["RES-1"] == "gap"
 
@@ -136,9 +139,9 @@ def test_no_residency_rule_without_commitment():
 ZDR = {"ai_zero_retention": True}
 
 
-def test_ret_declared_enabled_ok():
+def test_ret_declared_enabled_stays_open():
     v = vendor(zero_retention="available")
-    assert rules(evaluate(det(), v, {**SIGNED, "zero_retention_enabled": True}, ZDR))["RET-1"] == "ok"
+    assert rules(evaluate(det(), v, {**SIGNED, "zero_retention_enabled": True}, ZDR))["RET-1"] == "verify"
 
 
 def test_ret_declared_disabled_gap():
@@ -163,9 +166,9 @@ def test_ret_only_for_ai_processing_categories():
 NT = {"no_training": True}
 
 
-def test_trn_declared_opt_out_ok():
+def test_trn_declared_opt_out_stays_open():
     v = vendor(trains_on_inputs_default="opt_out")
-    assert rules(evaluate(det(), v, {**SIGNED, "training_opt_out": True}, NT))["TRN-1"] == "ok"
+    assert rules(evaluate(det(), v, {**SIGNED, "training_opt_out": True}, NT))["TRN-1"] == "verify"
 
 
 def test_trn_declared_no_opt_out_gap():
@@ -188,7 +191,8 @@ def test_worst_level_wins_and_basis_flag():
     r = evaluate(det(["US"]), vendor(), {"agreement_signed": True}, CA)
     assert r["status"] == "gap"
     r = evaluate(det(["CA"]), vendor(baa_available=True), {"agreement_signed": True}, CA)
-    assert r["status"] == "covered" and r["relies_on_declarations"] is True
+    assert r["status"] == "verify" and r["said_not_approved"] is True
+    assert evaluate(det(["CA"]), vendor(baa_available=True), {}, CA)["said_not_approved"] is False
 
 
 # ---- project file ------------------------------------------------------------
@@ -288,9 +292,9 @@ def test_unknown_never_passes():
     assert all(x["level"] == "verify" for x in r["reasons"])
 
 
-def test_res_declared_no_phi_skips_residency():
+def test_res_said_no_phi_does_not_skip_residency():
     r = evaluate(det(["US"]), vendor(canada_region="no"), {"phi": False}, CA)
-    assert rules(r) == {"AGR-1": "ok", "RES-0": "ok"}
+    assert rules(r) == {"AGR-1": "verify", "RES-0": "verify"}
 
 
 # ---- review findings ---------------------------------------------------------
@@ -350,9 +354,9 @@ def test_declared_region_eu_with_unknown_regions_fact_is_verify():
     assert rules(r)["RES-10"] == "verify"
 
 
-def test_declared_region_with_known_canada_fact_is_ok():
+def test_said_region_with_known_canada_fact_stays_open():
     r = evaluate(det(), vendor(baa_available=True, canada_region="yes"), {**SIGNED, "region": ["CA"]}, CA)
-    assert rules(r)["RES-2"] == "ok" and r["status"] == "covered"
+    assert rules(r)["RES-2"] == "verify" and r["status"] == "verify"
 
 
 def test_declared_canada_contradicts_registry_no_is_gap():
@@ -387,10 +391,10 @@ def test_declared_zero_retention_with_unknown_fact_is_verify():
     assert "(declared; registry fact unknown)" in msg(r, "RET-8")
 
 
-def test_declared_zero_retention_with_known_option_is_ok():
+def test_said_zero_retention_with_known_option_stays_open():
     r = evaluate(det(), vendor(baa_available=True, zero_retention="on_request"),
                  {**SIGNED, "zero_retention_enabled": True}, ZDR)
-    assert rules(r)["RET-1"] == "ok"
+    assert rules(r)["RET-1"] == "verify" and "Said, not approved" in msg(r, "RET-1")
 
 
 def test_storing_mode_in_code_is_gap_even_when_declared():
@@ -422,7 +426,23 @@ def test_declared_region_not_in_registry_regions_is_verify():
     assert rules(r)["RES-10"] == "verify" and r["status"] == "verify"
 
 
-def test_declared_region_listed_in_registry_regions_is_ok():
+def test_said_region_listed_in_registry_regions_stays_open():
     v = vendor(baa_available=True, regions=["United States", "Japan"])
     r = evaluate(det(), v, {**SIGNED, "region": ["JP"]}, {"data_residency": "JP"})
-    assert rules(r)["RES-2"] == "ok"
+    assert rules(r)["RES-2"] == "verify"
+
+
+def test_nothing_typed_into_the_project_file_covers_a_vendor():
+    """All the ways to say that everything is fine, for every kind of vendor the registry could describe."""
+    promises = {"data_residency": "CA", "ai_zero_retention": True, "no_training": True}
+    everything = [dict(zip(("agreement_signed", "phi", "region", "zero_retention_enabled", "training_opt_out"), v,
+                           strict=True))
+                  for v in product((True, None), (False, None), (["CA"], None), (True, None), (True, None))]
+    for baa, zdr, trains, canada in product(("yes", "no", "on_request", "unknown"), ("default", "yes", "unknown"),
+                                            ("no", "yes", "unknown"), ("yes", "no", "unknown")):
+        v = vendor(baa_available=baa, zero_retention=zdr, trains_on_inputs_default=trains, canada_region=canada)
+        for said in everything:
+            said = {k: x for k, x in said.items() if x is not None}
+            r = evaluate(det(["CA"]), v, said, promises)
+            assert r["status"] != "covered", (baa, zdr, trains, canada, said)
+            assert not [x for x in r["reasons"] if x["basis"] == "declared" and x["level"] == "ok"]

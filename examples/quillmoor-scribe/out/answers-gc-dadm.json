@@ -18,11 +18,9 @@
       ],
       "answerability": "declared",
       "confidence": {
-        "basis": [
-          "declared"
-        ],
-        "level": "low",
-        "score": 0.3
+        "basis": [],
+        "level": "none",
+        "score": 0.0
       },
       "id": "6.1.1",
       "impact_levels": [],
@@ -30,8 +28,8 @@
         "system.aia_published"
       ],
       "needs_human_confirmation": true,
-      "reason": "Declared in grema-trace.yaml (system.aia_published: true); not verified against a document.",
-      "result": "met",
+      "reason": "Said, not approved (system.aia_published: true in grema-trace.yaml). Check who approved it, against the document itself.",
+      "result": "unable to determine",
       "section": "6.1 Algorithmic impact assessment",
       "template": "system_declaration",
       "topic": "Algorithmic Impact Assessment completed, approved and its final results published on the Open Government Portal before production"
@@ -388,7 +386,7 @@
         "commitments.no_training"
       ],
       "needs_human_confirmation": true,
-      "reason": "The vendor register shows 1 covered, 3 to verify, 5 gap(s) among 9 services: data goes to services that contradict a declared commitment or lack a required safeguard.",
+      "reason": "The vendor register shows 0 covered, 4 to verify, 5 gap(s) among 9 services: data goes to services that contradict a declared commitment or lack a required safeguard.",
       "result": "not met",
       "section": "6.3 Quality assurance (data governance)",
       "template": "residency",
@@ -542,11 +540,9 @@
       ],
       "answerability": "declared",
       "confidence": {
-        "basis": [
-          "declared"
-        ],
-        "level": "low",
-        "score": 0.3
+        "basis": [],
+        "level": "none",
+        "score": 0.0
       },
       "id": "6.3.13",
       "impact_levels": [],
@@ -554,8 +550,8 @@
         "system.human_involvement"
       ],
       "needs_human_confirmation": true,
-      "reason": "Declared in place (system.human_involvement: true), but the declaration does not show that it meets what Appendix C asks at level II; not verified against a document.",
-      "result": "partially met",
+      "reason": "Said, not approved (system.human_involvement: true in grema-trace.yaml). Check who approved it, against the document itself.",
+      "result": "unable to determine",
       "section": "6.3 Quality assurance (human involvement)",
       "template": "system_declaration",
       "topic": "The system allows for human involvement (Appendix C, Ensuring human involvement)"
@@ -651,11 +647,11 @@
     }
   ],
   "results": {
-    "met": 1,
+    "met": 0,
     "not applicable": 0,
     "not met": 2,
-    "partially met": 4,
-    "unable to determine": 20
+    "partially met": 3,
+    "unable to determine": 22
   },
   "scanned": "quillmoor-scribe",
   "schema_version": "1.0",

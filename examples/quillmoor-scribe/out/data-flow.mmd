@@ -25,7 +25,7 @@ flowchart LR
   app -->|gap| v_sentry
   app -->|gap| v_posthog
   app -->|gap| v_intercom
-  app -->|covered| v_aws
+  app -->|verify| v_aws
   classDef covered fill:#e6f4ea,stroke:#1e7d32,color:#0b3d12
   classDef verify fill:#fff4e5,stroke:#b26a00,color:#4a2c00
   classDef gap fill:#fdecea,stroke:#c62828,color:#5c0f0f
@@ -37,7 +37,7 @@ flowchart LR
   class v_sentry gap
   class v_posthog gap
   class v_intercom gap
-  class v_aws covered
+  class v_aws verify
   linkStyle 0 stroke:#b26a00,stroke-width:2px,stroke-dasharray:5 3
   linkStyle 1 stroke:#c62828,stroke-width:2px,stroke-dasharray:5 3
   linkStyle 2 stroke:#b26a00,stroke-width:2px,stroke-dasharray:5 3
@@ -46,4 +46,4 @@ flowchart LR
   linkStyle 5 stroke:#c62828,stroke-width:2px,stroke-dasharray:5 3
   linkStyle 6 stroke:#c62828,stroke-width:2px,stroke-dasharray:5 3
   linkStyle 7 stroke:#c62828,stroke-width:2px,stroke-dasharray:5 3
-  linkStyle 8 stroke:#1e7d32,stroke-width:2px
+  linkStyle 8 stroke:#b26a00,stroke-width:2px,stroke-dasharray:5 3

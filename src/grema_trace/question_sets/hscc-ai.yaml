@@ -59,12 +59,7 @@ questions:
 - id: '2.2'
   topic: Signed BAA, its coverage of AI processing, and BAAs with subcontractors
   section: Appendix G section 2, p. 75
-  answerability: declared
-  template: agreements
-  inputs:
-  - facts.baa_available
-  - declared.agreement_signed
-  - declared.phi
+  answerability: policy
 - id: '2.3'
   topic: Whether PHI is used to train the model, and how it is anonymised or segregated
   section: Appendix G section 2, p. 75
@@ -93,13 +88,7 @@ questions:
 - id: '2.7'
   topic: Data residency requirements, how they are enforced, offshore processing
   section: Appendix G section 2, p. 76
-  answerability: declared
-  template: residency
-  inputs:
-  - commitments.data_residency
-  - vendors.reasons
-  - vendors.regions
-  - facts.canada_region
+  answerability: policy
 - id: '2.8'
   topic: Handling of data subject rights such as access, deletion and portability
   section: Appendix G section 2, p. 76
@@ -425,12 +414,7 @@ questions:
 - id: '3.52'
   topic: Whether third-party providers are under BAAs
   section: Appendix G section 3, p. 86
-  answerability: declared
-  template: agreements
-  inputs:
-  - facts.baa_available
-  - declared.agreement_signed
-  - declared.phi
+  answerability: policy
 - id: '3.53'
   topic: How the vendor assesses and monitors its own vendors
   section: Appendix G section 3, p. 86
@@ -449,12 +433,7 @@ questions:
 - id: '3.56'
   topic: Data sharing agreements governing AI vendor relationships
   section: Appendix G section 3, p. 86
-  answerability: declared
-  template: agreements
-  inputs:
-  - facts.baa_available
-  - declared.agreement_signed
-  categories: *id001
+  answerability: policy
 - id: '3.57'
   topic: Validating the performance and security of third-party models
   section: Appendix G section 3, p. 86

@@ -1,6 +1,7 @@
 """Status rules. Each rule yields a reason with a level (ok, verify, gap); the
 vendor status is the worst level: any gap -> gap, else any verify -> verify,
-else covered. The rules are documented in docs/status-rules.md."""
+else covered. A statement in the project file never passes a rule, because anybody
+who can edit the file can type it. The rules are documented in docs/status-rules.md."""
 
 from __future__ import annotations
 
@@ -41,6 +42,8 @@ def token(fact: dict | None) -> str:
 
 
 DECLARED_UNKNOWN = "(declared; registry fact unknown)"
+SAID = "Said, not approved"
+_HOW = " in grema-trace.yaml. Anybody who can edit the file can type this; check who approved it."
 
 
 def _r(rule, level, basis, message):
@@ -66,8 +69,7 @@ def _agreement(detection, reg, decl):
         doubt = _phi_doubt(detection, decl)
         if doubt:
             return _r("AGR-1", "verify", "declared", f"Declared as not receiving patient data, {doubt}.")
-        return _r("AGR-1", "ok", "declared",
-                  "Declared as not receiving patient data, so no agreement is required. Confirm this holds.")
+        return _r("AGR-1", "verify", "declared", f"{SAID}: receives no patient data, so needs no agreement,{_HOW}")
     signed = decl.get("agreement_signed")
     if signed is True and baa == "no":
         return _r("AGR-2", "verify", "declared",
@@ -77,7 +79,7 @@ def _agreement(detection, reg, decl):
                   f"Agreement declared signed, but the registry does not know whether one is offered "
                   f"{DECLARED_UNKNOWN}. Confirm the signed agreement covers this service.")
     if signed is True:
-        return _r("AGR-3", "ok", "declared", "Agreement declared signed in grema-trace.yaml.")
+        return _r("AGR-3", "verify", "declared", f"{SAID}: agreement signed,{_HOW}")
     if signed is False:
         return _r("AGR-4", "gap", "declared", "Declared that no agreement is in place.")
     if baa == "no":
@@ -103,9 +105,8 @@ def _residency(detection, reg, decl, commit, hints):
         doubt = _phi_doubt(detection, decl)
         if doubt:
             return _r("RES-0", "verify", "declared", f"Declared as not receiving patient data, {doubt}.")
-        return _r("RES-0", "ok", "declared",
-                  "Declared as not receiving patient data; the residency commitment is read as covering patient "
-                  "data. Confirm both.")
+        return _r("RES-0", "verify", "declared",
+                  f"{SAID}: receives no patient data, so the residency commitment does not apply,{_HOW}")
     detected, declared = _geos(detection, decl)
     geos = sorted(set(detected) | set(declared))
     target = geo_label(commit)
@@ -152,7 +153,9 @@ def _residency(detection, reg, decl, commit, hints):
                       f"Region declared as {', '.join(declared)}, but the registry's regions for this vendor do not "
                       f"list {geo_label(commit)}. Confirm the vendor offers and you use that region."
                       + _note(relied))
-        return _r("RES-2", "ok", basis, f"All known regions are in {target}: {', '.join(geos)} ({basis}).")
+        if not detected:
+            return _r("RES-2", "verify", "declared", f"{SAID}: region {', '.join(geos)},{_HOW}")
+        return _r("RES-2", "ok", "detected", f"All known regions are in {target}: {', '.join(geos)} (detected).")
     if commit == "CA" and canada == "no":
         return _r("RES-3", "gap", "registry", "Registry says the vendor offers no Canadian region." + note)
     if commit == "CA" and canada == "storage_only":
@@ -198,7 +201,7 @@ def _retention(detection, reg, decl):
                   f"Zero retention declared enabled, but the registry does not know whether the vendor offers it "
                   f"{DECLARED_UNKNOWN}.")
     if enabled is True:
-        return _r("RET-1", "ok", "declared", "Zero retention declared enabled.")
+        return _r("RET-1", "verify", "declared", f"{SAID}: zero retention enabled,{_HOW}")
     if enabled is False:
         return _r("RET-2", "gap", "declared", "Zero-retention commitment, but zero retention is declared not enabled.")
     zdr = tri(zfact)
@@ -235,7 +238,7 @@ def _training(reg, decl):
                   f"Declared that inputs are not used for training, but the registry does not know the vendor's "
                   f"training default {DECLARED_UNKNOWN}.")
     if opt is True:
-        return _r("TRN-1", "ok", "declared", "Declared that inputs are not used for training.")
+        return _r("TRN-1", "verify", "declared", f"{SAID}: inputs are not used for training,{_HOW}")
     if opt is False:
         return _r("TRN-1", "gap", "declared", "No-training commitment, but no training opt-out is declared.")
     trains = tri(reg["facts"].get("trains_on_inputs_default"))
@@ -271,6 +274,6 @@ def evaluate(detection: dict, reg: dict, decl: dict, commitments: dict, hints: l
     return {
         "status": STATUS_FOR[worst],
         "reasons": reasons,
-        "relies_on_declarations": any(r["basis"] == "declared" and r["level"] == "ok" for r in reasons),
+        "said_not_approved": any(r["message"].startswith(SAID) for r in reasons),
         "declared_unknown": any(DECLARED_UNKNOWN in r["message"] for r in reasons),
     }

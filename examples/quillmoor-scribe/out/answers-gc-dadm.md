@@ -17,17 +17,17 @@ System: Quillmoor follow-up flag; impact level: II (declared).
 
 | Result | Requirements |
 |---|---|
-| met | 1 |
-| partially met | 4 |
+| met | 0 |
+| partially met | 3 |
 | not met | 2 |
 | not applicable | 0 |
-| unable to determine | 20 |
+| unable to determine | 22 |
 
 Confidence comes from the evidence basis of each result: detected or evaluated (0.9), registry (0.6), declared (0.3), none (0). The score is the mean over the facts the result rests on.
 
 | Requirement | Result | Confidence |
 |---|---|---|
-| 6.1.1 | met | low (0.30) |
+| 6.1.1 | unable to determine | none (0.00) |
 | 6.1.2 | unable to determine | none (0.00) |
 | 6.1.3 | partially met | high (0.90) |
 | 6.2.1 | unable to determine | none (0.00) |
@@ -49,7 +49,7 @@ Confidence comes from the evidence basis of each result: detected or evaluated (
 | 6.3.10 | unable to determine | none (0.00) |
 | 6.3.11 | unable to determine | none (0.00) |
 | 6.3.12 | unable to determine | none (0.00) |
-| 6.3.13 | partially met | low (0.30) |
+| 6.3.13 | unable to determine | none (0.00) |
 | 6.3.14 | unable to determine | none (0.00) |
 | 6.4.1 | not met | low (0.30) |
 | 6.5.1 | unable to determine | none (0.00) |
@@ -59,7 +59,7 @@ Confidence comes from the evidence basis of each result: detected or evaluated (
 
 _Answerability: declared (source 6.1 Algorithmic impact assessment)._
 
-**Result: met** (confidence low, 0.30; basis: declared). Declared in grema-trace.yaml (system.aia_published: true); not verified against a document.
+**Result: unable to determine** (confidence none, 0.00; basis: none). Said, not approved (system.aia_published: true in grema-trace.yaml). Check who approved it, against the document itself.
 
 **[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.
 Draft: grema-trace.yaml declares `system.aia_published: true` for Quillmoor follow-up flag. Attach the supporting record. **[needs human confirmation]**
@@ -194,7 +194,7 @@ Not answerable from code; answer from your policies.
 
 _Answerability: evidence (source 6.3 Quality assurance (data governance))._
 
-**Result: not met** (confidence medium, 0.54; basis: declared, detected, none, registry). The vendor register shows 1 covered, 3 to verify, 5 gap(s) among 9 services: data goes to services that contradict a declared commitment or lack a required safeguard.
+**Result: not met** (confidence medium, 0.54; basis: declared, detected, none, registry). The vendor register shows 0 covered, 4 to verify, 5 gap(s) among 9 services: data goes to services that contradict a declared commitment or lack a required safeguard.
 
 Draft: the declared commitment is that data stays in Canada.
 - **AWS Bedrock** (LLM): ok (RES-2). All known regions are in Canada: CA (detected).
@@ -271,7 +271,7 @@ Not answerable from code; answer from your policies.
 
 _Answerability: declared (source 6.3 Quality assurance (human involvement))._
 
-**Result: partially met** (confidence low, 0.30; basis: declared). Declared in place (system.human_involvement: true), but the declaration does not show that it meets what Appendix C asks at level II; not verified against a document.
+**Result: unable to determine** (confidence none, 0.00; basis: none). Said, not approved (system.human_involvement: true in grema-trace.yaml). Check who approved it, against the document itself.
 
 Requirement at the declared impact level II: Same as level I.
 **[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.

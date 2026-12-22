@@ -1,9 +1,9 @@
 {
   "commitments_note": "Commitments: data residency CA, zero retention at AI vendors, no training on customer data.",
   "coverage": {
-    "declared": 5,
+    "declared": 1,
     "evidence": 11,
-    "policy": 85
+    "policy": 89
   },
   "generator": {
     "name": "grema-trace",
@@ -121,28 +121,14 @@
     },
     {
       "answer": [
-        "**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.",
-        "Draft: agreement status per vendor. \"Declared\" means stated in grema-trace.yaml, not verified against a signed document.",
-        "- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)",
-        "- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)",
-        "- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)",
-        "- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)",
-        "- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)",
-        "- **Sentry** (error tracking): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://sentry.io/trust/privacy/ (checked 2026-12-22)",
-        "- **PostHog Cloud** (product analytics): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://posthog.com/docs/privacy/hipaa-compliance (checked 2026-12-22)",
-        "- **Intercom** (support): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: enterprise plans only; source: https://www.intercom.com/help/en/articles/8827723-contacts-faqs (checked 2026-12-22)",
-        "- **Amazon Web Services (AWS)** (cloud): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)"
+        "Not answerable from code; answer from your policies."
       ],
-      "answerability": "declared",
+      "answerability": "policy",
       "id": "2.2",
-      "inputs": [
-        "facts.baa_available",
-        "declared.agreement_signed",
-        "declared.phi"
-      ],
-      "needs_human_confirmation": true,
+      "inputs": [],
+      "needs_human_confirmation": false,
       "section": "Appendix G section 2, p. 75",
-      "template": "agreements",
+      "template": null,
       "topic": "Signed BAA, its coverage of AI processing, and BAAs with subcontractors"
     },
     {
@@ -215,35 +201,14 @@
     },
     {
       "answer": [
-        "**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.",
-        "Draft: the declared commitment is that data stays in Canada.",
-        "- **AWS Bedrock** (LLM): ok (RES-2). All known regions are in Canada: CA (detected).",
-        "- **OpenAI API** (LLM): gap (RES-5). A Canadian endpoint or region is in use, but the registry says Canada is storage only: processing happens elsewhere. Registry note: Support by region table: \"Canada ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No\".",
-        "  - Canada region: storage only (processing elsewhere); source: https://developers.openai.com/api/docs/guides/data-residency (checked 2026-11-13)",
-        "- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): ok (RES-2). All known regions are in Canada: CA (detected).",
-        "- **Pinecone** (vector store): verify (RES-4). Processing region not found in code or declarations. Unattributed region strings in the same files: us-east-1 (backend/app/vectors.py:13). **[needs human confirmation]**",
-        "  - Canada region: unknown, verify with vendor; source: https://docs.pinecone.io/guides/indexes/index-configuration (checked 2026-11-13) **[needs human confirmation]**",
-        "- **Langfuse Cloud** (LLM tracing): gap (RES-1). Data region outside the Canada commitment: United States.",
-        "  - Canada region: no; source: https://langfuse.com/security/data-regions (checked 2026-12-22)",
-        "- **Sentry** (error tracking): gap (RES-1). Data region outside the Canada commitment: United States.",
-        "  - Canada region: no; source: https://docs.sentry.io/organization/data-storage-location/ (checked 2026-11-13)",
-        "- **PostHog Cloud** (product analytics): gap (RES-1). Data region outside the Canada commitment: United States.",
-        "  - Canada region: no; source: https://posthog.com/subprocessors (checked 2026-11-13)",
-        "- **Intercom** (support): gap (RES-3). Registry says the vendor offers no Canadian region. Registry note: Listed hosting is \"USA (us-east-1)\", \"Dublin, Ireland (eu-west-1), and Sydney, Australia.\" Canada is not listed.",
-        "  - Canada region: no; source: https://www.intercom.com/help/en/articles/8106177-how-data-is-hosted-and-processed-in-intercom (checked 2026-11-13)",
-        "- **Amazon Web Services (AWS)** (cloud): ok (RES-2). All known regions are in Canada: CA (detected)."
+        "Not answerable from code; answer from your policies."
       ],
-      "answerability": "declared",
+      "answerability": "policy",
       "id": "2.7",
-      "inputs": [
-        "commitments.data_residency",
-        "vendors.reasons",
-        "vendors.regions",
-        "facts.canada_region"
-      ],
-      "needs_human_confirmation": true,
+      "inputs": [],
+      "needs_human_confirmation": false,
       "section": "Appendix G section 2, p. 76",
-      "template": "residency",
+      "template": null,
       "topic": "Data residency requirements, how they are enforced, offshore processing"
     },
     {
@@ -1126,7 +1091,7 @@
         "- **Sentry** (error tracking): evidence `backend/pyproject.toml:16`, `web/package.json:9`; register status gap.",
         "- **PostHog Cloud** (product analytics): evidence `backend/pyproject.toml:17`, `web/package.json:10`; register status gap.",
         "- **Intercom** (support): evidence `web/package.json:8`, `web/src/support.ts:1`; register status gap.",
-        "- **Amazon Web Services (AWS)** (cloud): evidence `backend/pyproject.toml:10`, `backend/app/llm.py:5`; register status covered.",
+        "- **Amazon Web Services (AWS)** (cloud): evidence `backend/pyproject.toml:10`, `backend/app/llm.py:5`; register status verify.",
         "Detection is heuristic: confirm no service is missing from this list. **[needs human confirmation]**"
       ],
       "answerability": "evidence",
@@ -1143,28 +1108,14 @@
     },
     {
       "answer": [
-        "**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.",
-        "Draft: agreement status per vendor. \"Declared\" means stated in grema-trace.yaml, not verified against a signed document.",
-        "- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)",
-        "- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)",
-        "- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)",
-        "- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)",
-        "- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)",
-        "- **Sentry** (error tracking): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://sentry.io/trust/privacy/ (checked 2026-12-22)",
-        "- **PostHog Cloud** (product analytics): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://posthog.com/docs/privacy/hipaa-compliance (checked 2026-12-22)",
-        "- **Intercom** (support): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: enterprise plans only; source: https://www.intercom.com/help/en/articles/8827723-contacts-faqs (checked 2026-12-22)",
-        "- **Amazon Web Services (AWS)** (cloud): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)"
+        "Not answerable from code; answer from your policies."
       ],
-      "answerability": "declared",
+      "answerability": "policy",
       "id": "3.52",
-      "inputs": [
-        "facts.baa_available",
-        "declared.agreement_signed",
-        "declared.phi"
-      ],
-      "needs_human_confirmation": true,
+      "inputs": [],
+      "needs_human_confirmation": false,
       "section": "Appendix G section 3, p. 86",
-      "template": "agreements",
+      "template": null,
       "topic": "Whether third-party providers are under BAAs"
     },
     {
@@ -1207,23 +1158,14 @@
     },
     {
       "answer": [
-        "**[needs human confirmation]** This answer relies on statements in grema-trace.yaml (what the company says it has signed, configured or promised), not on scan evidence.",
-        "Draft: agreement status per vendor. \"Declared\" means stated in grema-trace.yaml, not verified against a signed document.",
-        "- **AWS Bedrock** (LLM): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-compliance/ (checked 2026-12-22)",
-        "- **OpenAI API** (LLM): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://developers.openai.com/api/docs/changelog (checked 2026-12-22)",
-        "- **Amazon Transcribe (incl. Transcribe Medical)** (speech-to-text): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/ (checked 2026-11-13)",
-        "- **Pinecone** (vector store): agreement declared signed **[needs human confirmation]**. Agreement (BAA) offered: on request; source: https://www.pinecone.io/security/ (checked 2026-12-22)",
-        "- **Langfuse Cloud** (LLM tracing): no agreement declared **[needs human confirmation]**. Agreement (BAA) offered: yes; source: https://langfuse.com/security/hipaa (checked 2026-12-22)"
+        "Not answerable from code; answer from your policies."
       ],
-      "answerability": "declared",
+      "answerability": "policy",
       "id": "3.56",
-      "inputs": [
-        "facts.baa_available",
-        "declared.agreement_signed"
-      ],
-      "needs_human_confirmation": true,
+      "inputs": [],
+      "needs_human_confirmation": false,
       "section": "Appendix G section 3, p. 86",
-      "template": "agreements",
+      "template": null,
       "topic": "Data sharing agreements governing AI vendor relationships"
     },
     {

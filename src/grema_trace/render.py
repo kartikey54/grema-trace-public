@@ -134,18 +134,18 @@ def retention_text(vendor: dict) -> str:
 def status_text(vendor: dict) -> str:
     s = vendor["status"]
     out = f"**{s}**" if s == "gap" else s
-    if s == "covered" and vendor.get("relies_on_declarations"):
-        out += " (declared)"
-    elif vendor.get("declared_unknown"):
+    if vendor.get("declared_unknown"):
         out += " (declared; registry fact unknown)"
+    elif s == "verify" and vendor.get("said_not_approved"):
+        out += " (said, not approved)"
     return out
 
 
 def summary_line(reg: dict) -> str:
     s = reg["summary"]
-    dec = s.get("covered_relying_on_declarations", 0)
-    covered = f"{s['covered']} covered" + (f" ({dec} of them rely on declarations)" if dec else "")
-    return f"{s['vendors_detected']} vendors detected: {covered}, {s['verify']} verify, {s['gap']} gap."
+    said = s.get("said_not_approved", 0)
+    return (f"{s['vendors_detected']} vendors detected: {s['covered']} covered, {s['verify']} verify, {s['gap']} gap."
+            + (f" {said} with something said in grema-trace.yaml that nobody was seen to approve." if said else ""))
 
 
 def _commitments_text(c: dict) -> str:
@@ -246,7 +246,8 @@ def render_markdown(reg: dict) -> str:
     out += ["", f"**{summary_line(reg)}** {s['unrecognized']} unrecognized item(s) to review.", ""]
     out.append("Status: **covered** means every applicable rule passed; **verify** means a fact is unknown, "
                "conditional or not confirmed; **gap** means no covering agreement or a contradiction with a "
-               "commitment. \"(declared)\" means the status relies on statements in grema-trace.yaml. "
+               "commitment. \"(said, not approved)\" means somebody typed it into grema-trace.yaml, "
+               "which proves nothing by itself. "
                "Rules: docs/status-rules.md.")
     out += ["", "| Vendor | Category | Detected in | Agreement available | Retention | Regions | Canada region "
                 "| Status |", "|---|---|---|---|---|---|---|---|"]
