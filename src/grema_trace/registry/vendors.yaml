@@ -129,7 +129,7 @@
       value: on_request
       source_url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring
       checked: '2026-12-22'
-      note: '"For models first made available on or after January 15, 2027, Modified Abuse Monitoring will no longer be available." New condition: modified abuse monitoring can be requested only for models made available before 15 January 2027.'
+      note: '"For models first made available on or after January 15, 2027, Modified Abuse Monitoring will no longer be available." New condition: modified abuse monitoring can be requested only for models made available before 15 January 2027. It is not a named ZDR; stateful features (Responses API, Assistants threads, stored completions, files) still persist data.'
     default_retention:
       value: unknown
       source_url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
@@ -220,7 +220,7 @@
       value: on_request
       source_url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
       checked: '2026-12-22'
-      note: '"Anthropic now offers three data handling arrangements for the Claude API: legacy zero data retention (Legacy ZDR) , HIPAA readiness , and Enterprise Frontier Safeguards (EFS ZDR) ." The on-request ZDR is now called Legacy ZDR, and the new EFS ZDR arrangement is in beta and is not HIPAA eligible.'
+      note: '"Anthropic now offers three data handling arrangements for the Claude API: legacy zero data retention (Legacy ZDR) , HIPAA readiness , and Enterprise Frontier Safeguards (EFS ZDR) ." The on-request ZDR is now called Legacy ZDR, and the new EFS ZDR arrangement is in beta and is not HIPAA eligible. Legacy ZDR is still requested per organization. Covered Models still require 30-day retention unless the organization qualifies.'
     default_retention:
       value: 30 days (flagged content up to 2 years)
       source_url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
@@ -2833,6 +2833,8 @@
     - pipecat.services.xai
     hosts:
     - api.x.ai
+    - api.grok.com
+    - us.api.grok.com
     env:
     - XAI_API_KEY
   facts:
