@@ -2,7 +2,7 @@
 
 grema-trace gives every detected vendor one status:
 
-- **covered**: every rule that applies passed.
+- **covered**: every rule that applies passed. No scan reaches this by itself, because every vendor needs an agreement and code does not show one.
 - **verify**: nothing contradicts a commitment, but at least one fact is unknown, conditional, or offered but not confirmed as in place.
 - **gap**: no covering agreement, or something contradicts a commitment the company has made.
 
@@ -10,8 +10,8 @@ Each rule produces a reason with a level (`ok`, `verify`, `gap`) and a basis (`r
 
 Inputs:
 
-- **Registry facts** from `vendors.yaml` (with source URL and check date). A fact value is read as yes, no, unknown, or conditional (any other text, for example `enterprise_only` or `on_request`). A few tokens have a specific meaning: `storage_only` for `canada_region`, `opt_out` for `trains_on_inputs_default`, `default` for `zero_retention`. An unknown fact never passes a rule: it yields verify (or gap where another fact already fails). This holds for declarations too: a declaration never makes a vendor covered when the registry fact it relies on is unknown. Such a vendor is verify and marked "(declared; registry fact unknown)".
-- **Declarations** from `grema-trace.yaml` in the scanned directory (or `--project FILE`). Declarations are the company's own statements. A status that relies on one is marked "declared" in the register and "needs human confirmation" in the drafted answers.
+- **Registry facts** from `vendors.yaml` (with source URL and check date). A fact value is read as yes, no, unknown, or conditional (any other text, for example `enterprise_only` or `on_request`). A few tokens have a specific meaning: `storage_only` for `canada_region`, `opt_out` for `trains_on_inputs_default`, `default` for `zero_retention`. An unknown fact never passes a rule: it yields verify (or gap where another fact already fails). A declaration that relies on an unknown fact is verify and marked "(declared; registry fact unknown)".
+- **Declarations** from `grema-trace.yaml` in the scanned directory (or `--project FILE`). Declarations are the company's own statements. Anybody who can edit the file can type them, so none ever passes a rule: it reads "said, not approved" and stays open (verify). A statement against the vendor (`false`) still counts as a gap. `scripts/approvals.py` asks GitHub which account approved a statement; the scan does not read its result.
 - **Detections**: regions found in code and infrastructure (see README).
 
 ## Project file
@@ -66,10 +66,10 @@ vendors seen in real repositories that have not been researched yet. All their f
 
 | Rule | Condition | Level |
 |---|---|---|
-| AGR-1 | Declared `phi: false` | ok (declared); verify if the code sends extra data to the vendor (an exposure setting) or `agreement_signed: false` is also declared |
+| AGR-1 | Declared `phi: false` | verify, "said, not approved"; the message changes if the code sends extra data to the vendor (an exposure setting) or `agreement_signed: false` is also declared |
 | AGR-2 | Declared signed, but registry says no agreement is offered | verify |
 | AGR-9 | Declared `agreement_signed: true`, but registry `baa_available` is unknown | verify, "(declared; registry fact unknown)" |
-| AGR-3 | Declared `agreement_signed: true` and registry `baa_available` is known | ok (declared) |
+| AGR-3 | Declared `agreement_signed: true` and registry `baa_available` is known | verify, "said, not approved" |
 | AGR-4 | Declared `agreement_signed: false` | gap |
 | AGR-5 | Not declared; registry `baa_available` is no | gap |
 | AGR-6 | Not declared; registry `baa_available` is yes | verify |
@@ -82,7 +82,7 @@ Known regions are the union of detected regions and the declared `region`. Detec
 
 | Rule | Condition | Level |
 |---|---|---|
-| RES-0 | Declared `phi: false` (the commitment is read as covering patient data) | ok (declared); verify on the same contradictions as AGR-1 |
+| RES-0 | Declared `phi: false` (the commitment is read as covering patient data) | verify, "said, not approved", or the same contradictions as AGR-1 |
 | RES-8 | A region is declared and the code shows a region in another country (contradiction) | gap, both shown |
 | RES-9 | Declared region CA with a CA commitment, but registry `canada_region` is no (contradiction) | gap, both shown |
 | RES-1 | Any known region is outside the commitment | gap |
@@ -90,7 +90,7 @@ Known regions are the union of detected regions and the declared `region`. Detec
 | RES-6 | Known regions are all inside a CA commitment, but registry `canada_region` is no (contradiction to check) | verify |
 | RES-7 | Known regions are inside the commitment, but some region strings could not be placed in a country | verify |
 | RES-10 | Known regions come only from declarations, and the registry fact they rely on is unknown (`canada_region` for a CA commitment, `regions` otherwise), or, for a commitment other than CA, the registry `regions` do not name the committed country | verify |
-| RES-2 | Known regions exist and all are inside the commitment | ok |
+| RES-2 | Known regions exist and all are inside the commitment | ok when the code shows a region; verify, "said, not approved", when it is only declared |
 | RES-3 | No known region; commitment is CA and registry `canada_region` is no or `storage_only` | gap |
 | RES-4 | No known region otherwise | verify |
 
@@ -105,7 +105,7 @@ RES-4 lists region strings found in the same files that could not be attributed 
 | RET-9 | The code calls a mode that stores data (for example Google Speech-to-Text `long_running_recognize`, Azure batch transcription), declared or not | gap, call and registry note shown |
 | RET-7 | Declared `zero_retention_enabled: true`, but registry `zero_retention` is no (contradiction) | gap, both shown |
 | RET-8 | Declared `zero_retention_enabled: true`, but registry `zero_retention` is unknown | verify, "(declared; registry fact unknown)" |
-| RET-1 | Declared `zero_retention_enabled: true` and the registry knows the option | ok (declared) |
+| RET-1 | Declared `zero_retention_enabled: true` and the registry knows the option | verify, "said, not approved" |
 | RET-2 | Declared `zero_retention_enabled: false` | gap |
 | RET-3 | Not declared; registry `zero_retention` is no | gap |
 | RET-5 | Not declared; registry `zero_retention` is `default` and the fact carries `applies_to: all_modes` | ok |
@@ -122,16 +122,16 @@ only when the cited source says so plainly; no shipped vendor carries it today.
 | Rule | Condition | Level |
 |---|---|---|
 | TRN-5 | Declared `training_opt_out: true`, but registry `trains_on_inputs_default` is unknown | verify, "(declared; registry fact unknown)" |
-| TRN-1 | Declared `training_opt_out: true` (ok) or `false` (gap) | ok or gap |
+| TRN-1 | Declared `training_opt_out: true` or `false` | verify, "said, not approved", or gap |
 | TRN-2 | Not declared; registry `trains_on_inputs_default` is no | ok |
 | TRN-3 | Not declared; registry `trains_on_inputs_default` is yes or `opt_out` (trains unless you opt out) | gap |
 | TRN-4 | Not declared; registry unknown or conditional | verify |
 
 Rules in each table are checked in the order listed; the first that applies is the result.
 
-The headline counts how many covered vendors rely on declarations ("3 covered (2 of them rely on
-declarations)"). A repository can ship its own `grema-trace.yaml`, so read those with care: a declared
-`phi: false` alone turns off the agreement and residency rules for that vendor.
+The headline counts the vendors with something said and not approved. A repository can ship its own
+`grema-trace.yaml`, so read it with care: a declared `phi: false` replaces the agreement and residency rules for
+that vendor, so a gap there reads verify.
 
 ## What does not affect status
 

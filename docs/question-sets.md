@@ -27,7 +27,7 @@ Each question has one answerability level:
 
 | Set id | Source | Date | Reuse terms | Questions | Evidence | Declared | Policy |
 |---|---|---|---|---|---|---|---|
-| `hscc-ai` | Health Sector Coordinating Council (HSCC) Cybersecurity Working Group, *Third-Party AI Risk and Supply Chain Transparency Guide*, Appendix G "AI Vendor Assessment Questions for Procurement and GRC" (PDF pp. 74-88). [PDF](https://healthsectorcouncil.org/wp-content/uploads/2026/04/AI-Third-Party-Risk-Guide.pdf), [landing page](https://healthsectorcouncil.org/ai-cyber-thirdparty/) | April 2026 | No open licence. The landing page says "All rights reserved"; the PDF has no licence statement. Referenced by question number with our own paraphrase. | 101 | 11 | 5 | 85 |
+| `hscc-ai` | Health Sector Coordinating Council (HSCC) Cybersecurity Working Group, *Third-Party AI Risk and Supply Chain Transparency Guide*, Appendix G "AI Vendor Assessment Questions for Procurement and GRC" (PDF pp. 74-88). [PDF](https://healthsectorcouncil.org/wp-content/uploads/2026/04/AI-Third-Party-Risk-Guide.pdf), [landing page](https://healthsectorcouncil.org/ai-cyber-thirdparty/) | April 2026 | No open licence. The landing page says "All rights reserved"; the PDF has no licence statement. Referenced by question number with our own paraphrase. | 101 | 11 | 1 | 89 |
 | `chcanys-ai` | Community Health Care Association of New York State (CHCANYS), *AI Vendor Vetting* (questions to ask vendors). [PDF](https://www.chcanys.org/sites/default/files/AI%20Vendor%20Vetting.pdf), [resource page](https://www.chcanys.org/chc-resources/clinical-technology-resources/health-it/artificial-intelligence) | Undated (retrieved 2026-11) | No licence or copyright notice found, so reuse terms are undefined. Referenced by section and position with our own paraphrase. | 33 | 4 | 0 | 29 |
 | `generic` | The ten generic questions written for grema-trace. | 2026-11 | Apache-2.0, like the repository. | 10 | 9 | 1 | 0 |
 | `gc-dadm` | Treasury Board of Canada Secretariat, *Directive on Automated Decision-Making*, section 6 (6.1 to 6.5) and Appendix C (impact level requirements). [Source](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592) | Amended 2025-06-24 | Crown copyright. Referenced by clause number with our own paraphrase. | 27 | 5 | 7 | 15 |
@@ -45,13 +45,13 @@ the source, so the ids are section initials plus position: DSP (Data Security an
 Performance and Transparency), IS (Integration and Scalability), TMS (Training, Maintenance, and
 Support), EC (Ethics and Compliance), IR (Incident Response).
 
-Evidence-backed and declared questions in `hscc-ai`: 2.1 (AI services and model type), 2.2 (BAAs incl.
-subcontractors, declared), 2.3 (training on PHI), 2.6 (who can access data: sub-processors), 2.7
-(residency, declared), 2.10 (retention), 2.11 (BAAs with external LLM providers, declared), 2.19 (data in
+Evidence-backed and declared questions in `hscc-ai`: 2.1 (AI services and model type), 2.3 (training on PHI), 2.6 (who can access data: sub-processors),
+2.10 (retention), 2.11 (BAAs with external LLM providers, declared), 2.19 (data in
 prompt logs: tracing and telemetry exposure), 3.2 (AI component inventory), 3.4 (keeping the inventory
-current: CI check), 3.24 (multitenant generative AI services), 3.51 (third-party models and APIs), 3.52
-(third parties under BAAs, declared), 3.55 (how AI providers are monitored: CI check), 3.56 (data
-sharing agreements with AI vendors, declared), 3.64 (disclosure of LLM use). Even for these, the draft
+current: CI check), 3.24 (multitenant generative AI services), 3.51 (third-party models and APIs), 3.55
+(how AI providers are monitored: CI check), 3.64 (disclosure of LLM use). That is 12 of the 94 questions in
+sections 2 and 3, which go to a vendor. 2.2, 2.7, 3.52 and 3.56 ask what contracts say, so they get no draft:
+a lawyer answers them. Even for these, the draft
 covers only the vendor and data-flow part of the question.
 
 ### Copyright

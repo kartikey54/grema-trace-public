@@ -13,10 +13,11 @@ which promises customers that data stays in Canada:
 
 ```
 $ grema-trace scan examples/quillmoor-scribe --out register
-9 vendors detected: 1 covered (1 of them rely on declarations), 3 verify, 5 gap. 3 unrecognized to review.
+9 vendors detected: 0 covered, 4 verify, 5 gap. 5 with something said in grema-trace.yaml that nobody was seen to approve. 3 unrecognized to review.
 
 ### OpenAI API (LLM): gap
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit
+  the file can type this; check who approved it.
 - gap, RES-5 (registry): A Canadian endpoint or region is in use, but the registry says Canada is
   storage only: processing happens elsewhere. Registry note: Support by region table: "Canada
   ca.api.openai.com Text, Audio, Voice, Image * Storage Yes Processing No".
@@ -108,7 +109,7 @@ Canada residency commitment, a zero-retention promise and a no-training promise
 [answers](examples/quillmoor-scribe/out/answers.md)):
 
 ```
-9 vendors detected: 1 covered (1 of them rely on declarations), 3 verify, 5 gap. 3 unrecognized to review.
+9 vendors detected: 0 covered, 4 verify, 5 gap. 5 with something said in grema-trace.yaml that nobody was seen to approve. 3 unrecognized to review.
 ```
 
 | Vendor | Category | Regions | Canada region | Status |
@@ -121,13 +122,14 @@ Canada residency commitment, a zero-retention promise and a no-training promise
 | Sentry | error tracking | US (o0.ingest.us.sentry.io) | no | **gap** |
 | PostHog Cloud | product analytics | US (us.i.posthog.com) | no | **gap** |
 | Intercom | support | not found in code | no | **gap** |
-| Amazon Web Services (AWS) | cloud | CA (ca-central-1) | yes | covered (declared) |
+| Amazon Web Services (AWS) | cloud | CA (ca-central-1) | yes | verify (said, not approved) |
 
 (Columns trimmed here; the real table also shows evidence, agreement and retention.) Each vendor gets its
 reasons, for example for OpenAI:
 
 ```
-- ok, AGR-3 (declared): Agreement declared signed in grema-trace.yaml.
+- verify, AGR-3 (declared): Said, not approved: agreement signed, in grema-trace.yaml. Anybody who can edit
+  the file can type this; check who approved it.
 - gap, RES-5 (registry): A Canadian endpoint or region is in use, but the registry says Canada is
   storage only: processing happens elsewhere. Registry note: ...
 - gap, RET-2 (declared): Zero-retention commitment, but zero retention is declared not enabled.
@@ -150,7 +152,7 @@ see [docs/evaluate-and-review.md](docs/evaluate-and-review.md)). List them with
 Each question is marked `evidence` (drafted from file-and-line evidence and sourced registry facts),
 `declared` (relies on `grema-trace.yaml`, marked "needs human confirmation") or `policy` (not answerable
 from code; no draft). The document opens with that coverage count. Of the 101 HSCC questions, 11 are
-evidence-backed, 5 declared and 85 policy-only: the tool covers only the AI vendor and data-handling
+evidence-backed, 1 declared and 89 policy-only (12 of the 94 that go to a vendor get a draft): the tool covers only the AI vendor and data-handling
 slice of a security review, and never states that the company complies with anything. Third-party
 question wording is not copied; each question is referenced by its source number with a paraphrase.
 Details, sources and reuse terms: [docs/question-sets.md](docs/question-sets.md).
@@ -170,7 +172,7 @@ Each detected vendor gets **covered**, **verify** or **gap** from a fixed set of
 ([docs/status-rules.md](docs/status-rules.md), each rule tested):
 
 - **Agreement**: no agreement offered and none declared signed is a gap; offered but not declared signed,
-  or unknown, is verify; declared signed passes when the registry knows an agreement is offered.
+  or unknown, is verify; declared signed is "said, not approved", which is also verify.
 - **Residency** (if you declare `data_residency`): a detected or declared region outside the commitment is
   a gap; no region found is verify (or a gap when the registry says no Canadian region exists). A declared
   region that contradicts the code or the registry is a gap.
@@ -179,10 +181,12 @@ Each detected vendor gets **covered**, **verify** or **gap** from a fixed set of
   `zero_retention: default` alone is verify, because many vendors store data in batch or asynchronous
   modes.
 
-An unknown registry fact never passes a rule, and a declaration never makes a vendor covered when the
-registry fact it relies on is unknown ("verify (declared; registry fact unknown)"). A status that depends
-on your own declarations is shown as "covered (declared)", the headline counts them, and the drafted
-answers mark them "needs human confirmation". With no commitments declared, the register says that the
+An unknown registry fact never passes a rule, and neither does a statement in `grema-trace.yaml`: anybody who
+can edit the file can type it. It is shown as "said, not approved" and stays open, the headline counts it, and
+the drafted answers mark it "needs human confirmation". Every vendor needs an agreement, and no scan can see
+one, so **a scan alone never shows a vendor as covered**. To see who approved a statement, run
+`python scripts/approvals.py OWNER/REPO --approver LOGIN`. It is a separate script because it asks GitHub; the
+scan itself stays offline. With no commitments declared, the register says that the
 residency, retention and training rules were not evaluated.
 
 Declarations live in `grema-trace.yaml` at the root of the scanned repository:
@@ -253,8 +257,8 @@ including one passed with `--registry`. Full-line comments are skipped.
   to stores data, unless the registry says so.
 - Registry facts are a snapshot with sources and check dates. Vendors change terms; re-verify before you
   rely on them.
-- Declarations in `grema-trace.yaml` are taken at face value and flagged as such. A repository can ship
-  its own `grema-trace.yaml`; read its declarations before trusting a covered status.
+- Statements in `grema-trace.yaml` are never taken as proof, but they do change what is shown: a gap that
+  somebody says is settled reads "verify", not "gap". A repository can ship its own file, so read it.
 - Redaction of `--show-snippets` excerpts is pattern-based and can miss a secret in an unusual shape,
   which is why excerpts are off by default.
 
