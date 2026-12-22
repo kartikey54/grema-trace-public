@@ -41,18 +41,20 @@ walk-through of every command is in [docs/demo.md](docs/demo.md), and a raw term
 
 ## 60-second quickstart
 
+Install from this repository only. The tool is not on PyPI or npm, so a package with this name there is not ours.
+
 Needs Python 3.10 or newer (`python3 --version`; the macOS system Python 3.9 is too old). With
 [uv](https://docs.astral.sh/uv/):
 
 ```sh
-git clone https://github.com/kartikey54/grema-trace-public && cd grema-trace
+git clone https://github.com/kartikey54/grema-trace-public && cd grema-trace-public
 uvx --from . grema-trace scan examples/quillmoor-scribe --out /tmp/register
 ```
 
 Or with pip:
 
 ```sh
-git clone https://github.com/kartikey54/grema-trace-public && cd grema-trace
+git clone https://github.com/kartikey54/grema-trace-public && cd grema-trace-public
 python3 -m venv .venv && .venv/bin/pip install .
 .venv/bin/grema-trace scan examples/quillmoor-scribe --out /tmp/register
 .venv/bin/grema-trace scan path/to/your/repo --out register

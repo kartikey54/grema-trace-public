@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
-      - run: uvx --from grema-trace grema-trace diff --baseline out/vendor-register.json .
+      - run: uvx --from git+https://github.com/kartikey54/grema-trace-public@0280a904410fee7c9890bebec47498c5438e189b grema-trace diff --baseline out/vendor-register.json .
   deploy:
     needs: vendor-check
     runs-on: ubuntu-latest

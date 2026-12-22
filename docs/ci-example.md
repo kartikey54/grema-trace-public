@@ -35,12 +35,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
       - name: Fail on vendors not in the approved baseline
-        run: uvx --from grema-trace==0.1.0 grema-trace diff --baseline compliance/vendor-register.json .
+        run: uvx --from git+https://github.com/kartikey54/grema-trace-public@0280a904410fee7c9890bebec47498c5438e189b grema-trace diff --baseline compliance/vendor-register.json .
 ```
 
-Until the package is published, install from the repository instead, for example
-`uvx --from git+https://github.com/OWNER/grema-trace@v0.1.0 grema-trace diff ...`. Pin a version: a newer
-registry can recognize more vendors and change results.
+The tool is not on PyPI. Never install it by name alone: a package called `grema-trace` there would not be
+ours. Install from this repository and pin a commit, as above. A newer registry can recognize more vendors
+and change results, so move the pin on purpose.
 
 Example failure:
 
@@ -62,5 +62,5 @@ Changes not in the approved baseline (2):
 ## Other CI systems
 
 The command is plain: any CI that can run Python 3.10+ can run
-`pip install grema-trace && grema-trace diff --baseline compliance/vendor-register.json .` and use the exit
-code. It makes no network calls once installed.
+`pip install git+https://github.com/kartikey54/grema-trace-public@0280a904410fee7c9890bebec47498c5438e189b`
+and then `grema-trace diff --baseline compliance/vendor-register.json .`, and use the exit code. It makes no network calls once installed.
